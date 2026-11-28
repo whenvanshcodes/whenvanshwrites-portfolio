@@ -7,7 +7,7 @@
   },
   "scripts": {
     "install:ci": "bash scripts/install-pnpm.sh",
-    "dev": "next dev --webpack --hostname 127.0.0.1",
+    "dev": "node scripts/sync-next-markup.mjs && next dev --webpack --hostname 127.0.0.1",
     "build": "node scripts/sync-next-markup.mjs && next build",
     "start": "next start --hostname 127.0.0.1",
     "lint": "eslint . --ignore-pattern dist --ignore-pattern .next",
