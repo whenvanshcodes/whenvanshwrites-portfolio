@@ -24,3 +24,6 @@
 .entry-gate .entry-path{display:flex;flex-direction:column;align-items:flex-start;gap:0;grid-template-rows:none;grid-template-columns:none}
 .entry-gate .entry-path .premium-portal-art{align-self:center}
 .entry-path .entry-route{margin-top:auto;width:100%}
+@media(hover:hover){.entry-gate .entry-path:hover{transform:perspective(1000px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) translateY(-5px)}}
+.premium-case-page{min-height:100vh}.premium-case-page .folio-introduction h1{font-size:clamp(38px,7vw,86px);line-height:1.05}.premium-case-page .folio-case-images figure{margin:0}.premium-case-page .folio-case-images img{display:block;width:100%;height:auto;border:1px solid var(--fe-line);border-radius:12px}.premium-case-page figcaption{font-size:12px;color:var(--fe-muted);margin:8px 0 24px}.premium-case-links{display:flex;gap:20px;flex-wrap:wrap;padding:24px 0 48px}
+.premium-village-tools[open]{max-height:65vh;overflow:auto}.premium-map-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:5px;padding:9px;border-radius:8px;background:var(--fe-sage)}.premium-map-grid button{border:1px solid var(--fe-line);border-radius:6px;background:var(--fe-raised);font-size:11px;text-decoration:none;margin:0;padding:7px 4px}
