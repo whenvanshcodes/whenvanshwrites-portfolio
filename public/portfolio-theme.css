@@ -1,3 +1,2 @@
-/* Shared by the entry, professional portfolio, village, game and owner studio. */
-:root,.entry-gate,.experience-loading,.folio-editorial,.admin-vansh{--fe-paper:#f4f7fb;--fe-ink:#102237;--fe-muted:#4d6075;--fe-line:#c4cfdd;--fe-accent:#1d4ed8;--fe-sage:#e1ebfa;--fe-blue:#e6eef7;--fe-raised:#ffffff;}
-body.night,.folio-night{--fe-paper:#0c1422;--fe-ink:#e6edf7;--fe-muted:#a5b6cb;--fe-line:#344258;--fe-accent:#73b9ff;--fe-sage:#142b48;--fe-blue:#17283d;--fe-raised:#111e30}
+:root,.entry-gate,.experience-loading,.folio-editorial,.admin-vansh{--fe-paper:#f5f1e7;--fe-ink:#26372c;--fe-muted:#596658;--fe-line:#cfcbbd;--fe-accent:#45634c;--fe-sage:#dce4d3;--fe-blue:#e7e1d3;--fe-raised:#fffaf0}
+body.night,.folio-night{--fe-paper:#202722;--fe-ink:#f3ead8;--fe-muted:#b7c2a9;--fe-line:#485447;--fe-accent:#dbc38d;--fe-sage:#303f32;--fe-blue:#303a32;--fe-raised:#28332b}

@@ -1,0 +1,26 @@
+.entry-gate,.folio-editorial,.folio-modal{font-family:'DM Sans',sans-serif}
+.entry-gate,.folio-editorial{background:radial-gradient(ellipse at 80% 0%,var(--fe-sage),transparent 55%),var(--fe-paper)}
+.entry-intro h1,.entry-path strong,.folio-introduction h1,.folio-introduction h2,.folio-section-title h2,.folio-modal h2{font-family:'Fraunces',Georgia,serif!important;font-weight:500!important;letter-spacing:-.045em}
+.entry-intro h1{font-size:clamp(48px,7vw,100px)!important;line-height:.97}
+.entry-intro{margin-top:clamp(28px,6vh,76px)}
+.premium-wordmark{display:flex;align-items:center;gap:12px}.premium-wordmark b{font:500 25px/1 'Fraunces',serif;border:1px solid var(--fe-line);padding:8px;border-radius:50%}
+.entry-gate .entry-path{border-radius:20px;min-height:350px;padding:24px;isolation:isolate;box-shadow:0 16px 45px #26372c12;transition:transform .45s cubic-bezier(.2,.7,.2,1),box-shadow .45s}
+.entry-gate .entry-path:hover{transform:perspective(1000px) rotateX(2deg) rotateY(-2deg) translateY(-6px);box-shadow:0 24px 60px #26372c24}
+.entry-gate .portal-selected{transform:scale(1.025);opacity:.82}
+.premium-portal-art{width:100%;height:clamp(120px,18vh,210px);display:block;filter:drop-shadow(0 12px 8px #26372c20);transition:transform .6s;overflow:visible}
+.entry-path:hover .premium-portal-art{transform:translateY(-5px) scale(1.04)}
+.entry-path strong{margin-top:8px}.entry-path p{margin:8px 0 16px}.entry-path-number{max-width:100%}.premium-resume{align-self:center;margin-top:16px;color:var(--fe-accent)!important}
+.portal-car{offset-path:path('M85 137 Q175 81 237 137 T389 132');animation:portal-drive 9s linear infinite alternate}.portal-cloud{animation:portal-drift 8s ease-in-out infinite alternate}
+@keyframes portal-drive{to{offset-distance:100%}}@keyframes portal-drift{to{transform:translateX(35px)}}
+.folio-night .portal-window{fill:#ffe8a6;filter:drop-shadow(0 0 5px #ffdb80)}
+.folio-project-image{border-radius:12px;overflow:hidden;transition:transform .4s;transform-origin:center}.folio-project:hover .folio-project-image{transform:perspective(800px) rotateX(2deg) scale(.985)}
+.folio-project-grid .folio-project:nth-child(3n+2) .folio-project-image{background:var(--fe-sage)}
+.folio-project-grid .folio-project:nth-child(3n+3) .folio-project-image{background:var(--fe-blue)}
+.premium-case-flow{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:20px 0}.premium-case-flow span{border:1px solid var(--fe-line);border-radius:8px;padding:10px 14px;background:var(--fe-sage)}
+.premium-lab{padding:36px 0;border-top:1px solid var(--fe-line)}.premium-lab-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px}.premium-lab-grid>div{border:1px solid var(--fe-line);border-radius:12px;padding:20px;background:var(--fe-raised)}.premium-lab-grid button{border:1px solid var(--fe-line);padding:8px;border-radius:6px}.premium-bars{display:flex;align-items:flex-end;gap:8px;height:100px;margin:15px 0}.premium-bars i{flex:1;background:var(--fe-accent);border-radius:4px 4px 0 0;transition:height .3s}
+.premium-village-tools{position:fixed;bottom:16px;right:16px;z-index:80;max-width:min(320px,80vw);background:var(--fe-raised);color:var(--fe-ink);border:1px solid var(--fe-line);border-radius:12px;padding:10px;font:13px 'DM Sans',sans-serif;box-shadow:0 8px 30px #0002}.premium-village-tools summary{cursor:pointer}.premium-village-tools button,.premium-village-tools a{display:block;margin:6px 0;padding:5px;color:inherit;text-decoration:underline}.premium-village-tools p{margin:8px 0}
+@media(max-width:650px){.entry-gate .entry-path{min-height:270px;padding:16px}.premium-portal-art{height:125px}.entry-intro h1{font-size:clamp(40px,11vw,66px)!important}.premium-village-tools{bottom:70px;right:8px}}
+@media(prefers-reduced-motion:reduce){.portal-car,.portal-cloud{animation:none}.entry-path,.premium-portal-art,.folio-project-image,.premium-bars i{transition:none!important;transform:none!important}}
+.entry-gate .entry-path{display:flex;flex-direction:column;align-items:flex-start;gap:0;grid-template-rows:none;grid-template-columns:none}
+.entry-gate .entry-path .premium-portal-art{align-self:center}
+.entry-path .entry-route{margin-top:auto;width:100%}
