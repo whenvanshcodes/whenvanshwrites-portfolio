@@ -2,7 +2,7 @@
 
 Last reviewed: 28 November 2026  
 Branch: `portfolio-immersive-v4`  
-Reviewed base commit: `b497fb1f3193de042f091dd7d4355da4e36e60a8` (this audit batch is not yet committed)
+Reviewed source baseline: `b497fb1f3193de042f091dd7d4355da4e36e60a8`; audit changes are committed on this branch
 
 This is a source and test audit, not a claim that the live site has been visually verified. “Implemented” means relevant code is present. “Tested” is reserved for behavior exercised by a recorded check. Deployment and live verification require an accessible Vercel deployment for this exact commit.
 
