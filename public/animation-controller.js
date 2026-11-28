@@ -1,7 +1,7 @@
 'use strict';
 (function(){
 const map=document.querySelector('.world-main'),svg=document.querySelector('.landscape'),pro=document.getElementById('professional');let visible=true,lastSleep;
-function syncAmbient(){const asleep=paused||document.hidden||dialog.open||document.body.classList.contains('professional-mode')||document.body.classList.contains('entry-choice-open')||!visible;if(lastSleep===asleep)return;lastSleep=asleep;if(document.body.classList.contains('ambient-sleep')!==asleep)document.body.classList.toggle('ambient-sleep',asleep);if(asleep)svg?.pauseAnimations?.();else svg?.unpauseAnimations?.();}
+function syncAmbient(){const asleep=paused||document.hidden||dialog.open||document.body.classList.contains('professional-mode')||document.body.classList.contains('entry-choice-open')||(document.body.classList.contains('village-immersive')&&!document.body.classList.contains('driving'))||!visible;if(lastSleep===asleep)return;lastSleep=asleep;if(document.body.classList.contains('ambient-sleep')!==asleep)document.body.classList.toggle('ambient-sleep',asleep);if(asleep)svg?.pauseAnimations?.();else svg?.unpauseAnimations?.();}
 if('IntersectionObserver'in window&&map)new IntersectionObserver(entries=>{visible=entries[0].isIntersecting;syncAmbient();},{threshold:.05}).observe(map);
 new MutationObserver(syncAmbient).observe(document.body,{attributes:true,attributeFilter:['class']});document.addEventListener('visibilitychange',syncAmbient);new MutationObserver(syncAmbient).observe(dialog,{attributes:true,attributeFilter:['open']});
 const oldUpdateMotion=updateMotion;updateMotion=function(...args){oldUpdateMotion(...args);syncAmbient();};
