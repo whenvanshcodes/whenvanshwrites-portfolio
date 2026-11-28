@@ -76,3 +76,61 @@ body #portfolio-root .premium-side-destinations summary{padding:10px 0;cursor:po
 body #portfolio-root .profile-scroll .profile-music-player{margin:12px 0}
 body #portfolio-root .profile .passport-button,body #portfolio-root .profile .contact{min-height:44px}
 body #portfolio-root .sky-day-glow,body #portfolio-root .sky-night-glow{opacity:.55}
+/* Final layout contract: explicit named areas override legacy rally/desktop grids.
+   Never reserve a tall track for the small drive invitation. */
+body:not(.professional-mode):not(.driving) #portfolio-root>.world-main{
+ display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"header header" "nav nav" "map map" "drive zoom" "guide guide" "caption caption";grid-template-rows:auto auto auto auto auto auto;align-content:start;align-items:start;gap:12px;min-height:0;height:auto;padding-top:22px
+}
+body:not(.professional-mode):not(.driving) #portfolio-root>.world-main>.world-header{grid-area:header;position:relative;inset:auto;min-height:0;margin:0}
+body:not(.professional-mode):not(.driving) #portfolio-root>.world-main>.destination-nav{grid-area:nav;position:relative;inset:auto;min-height:0;margin:0}
+body:not(.professional-mode):not(.driving) #portfolio-root>.world-main>#viewport{grid-area:map;position:relative;inset:auto!important;display:block;width:100%;height:clamp(340px,calc(100svh - 210px),720px);min-height:0;max-height:none;aspect-ratio:auto;margin:0;border-radius:18px}
+body:not(.professional-mode):not(.driving) #portfolio-root>.world-main>#drive-hud{grid-area:drive;position:relative;inset:auto;min-height:0;height:auto;padding:0;margin:0;align-self:center}
+body:not(.professional-mode):not(.driving) #portfolio-root>.world-main>.world-bottom{grid-area:zoom;position:relative;inset:auto;align-self:center;justify-self:end;margin:0}
+body:not(.professional-mode):not(.driving) #portfolio-root>.world-main>#premium-guide-slot{grid-area:guide}
+body:not(.professional-mode):not(.driving) #portfolio-root>.world-main>.world-caption{grid-area:caption;margin:0}
+body:not(.driving) #portfolio-root>.world-main>[hidden]{display:none!important}
+body #portfolio-root .world-header .heading-star,body #portfolio-root .world-header em{color:var(--fe-green)}
+body #portfolio-root .world-header .eyebrow{color:var(--fe-accent)}
+body #portfolio-root .online-dot{background:var(--fe-green);box-shadow:0 0 0 3px var(--fe-green-soft)}
+body #portfolio-root .viewport{background:radial-gradient(ellipse at 50% 45%,var(--fe-green-soft),transparent 68%),var(--fe-blue);border-color:var(--fe-line)}
+body #portfolio-root .landmark-plaque{background:var(--fe-raised);border-color:var(--fe-line);box-shadow:0 4px 12px #0003}
+body #portfolio-root .landmark:is(:hover,:focus-visible) .landmark-plaque,body #portfolio-root .landmark.explored .landmark-plaque{border-color:var(--fe-green-line);color:var(--fe-green)}
+body #portfolio-root .profile{border-radius:18px;border-color:var(--fe-line);background:var(--fe-raised);box-shadow:0 10px 30px #0000000d}
+body #portfolio-root .profile-scroll{scrollbar-width:thin;scrollbar-color:var(--fe-line) transparent}
+body #portfolio-root .profile .name-row em{color:var(--fe-green)}
+body #portfolio-root .profile .profile-fast-links{gap:6px}
+body #portfolio-root .profile-foot{color:var(--fe-muted);border-color:var(--fe-line)}
+body #portfolio-root .profile-music-player{border-color:var(--fe-green-line);background:var(--fe-green-soft)}
+body #portfolio-root .profile-music-player :is(small,p){color:var(--fe-muted)}
+body #portfolio-root .destination-nav .destination-start{flex:0 0 auto;min-width:160px;background:var(--fe-accent);color:var(--fe-paper);border-color:transparent}
+body #portfolio-root .destination-nav label{flex:1;max-width:420px}
+body #portfolio-root .destination-nav .view-switch{margin-left:auto}
+body:not(.driving) #portfolio-root #start-driving{background:var(--fe-green-soft);color:var(--fe-green);border:1px solid var(--fe-green-line)}
+body #portfolio-root .premium-village-tools{border-color:var(--fe-line);background:var(--fe-raised)}
+body #portfolio-root .premium-village-tools summary{color:var(--fe-green);font-weight:600}
+body #portfolio-root .premium-map-grid button:hover{border-color:var(--fe-green-line);color:var(--fe-green)}
+/* A compact, readable guestbook rather than a giant full-bleed form. */
+body #portfolio-root .word-content{max-width:1150px;margin-inline:auto;padding-inline:clamp(14px,2.5vw,34px)}
+body #portfolio-root .visitor-notebook{padding:clamp(18px,3vw,36px);margin:28px 0;border:1px solid var(--fe-line);border-radius:18px;background:var(--fe-raised);box-shadow:0 12px 34px #0000000a}
+body #portfolio-root .notebook-intro{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(20px,4vw,55px);align-items:start}
+body #portfolio-root .notebook-intro h2{font-size:clamp(28px,3.2vw,43px);line-height:1.15;letter-spacing:-.045em;font-weight:650}
+body #portfolio-root .notebook-intro h2 em,body #portfolio-root .word-heading h2 em{color:var(--fe-green);font-style:normal}
+body #portfolio-root .notebook-intro small,body #portfolio-root .notebook-intro p{color:var(--fe-muted)}
+body #portfolio-root .notebook-intro form{gap:10px;min-width:0}
+body #portfolio-root .notebook-intro :is(input:not([type=checkbox]),textarea){background:var(--fe-paper);color:var(--fe-ink);border:1px solid var(--fe-line);border-radius:9px}
+body #portfolio-root .notebook-intro :is(input,textarea):focus{border-color:var(--fe-accent);outline:2px solid var(--fe-sage);outline-offset:2px}
+body #portfolio-root .notebook-intro button[type=submit],body #portfolio-root .word-input-row button[type=submit]{background:var(--fe-green-soft);border:1px solid var(--fe-green-line);color:var(--fe-green);border-radius:9px;font-weight:650;min-height:44px}
+body #portfolio-root .notebook-toolbar{margin-top:18px}
+body #portfolio-root .note-board{margin-top:18px}
+body #portfolio-root .visitor-note{border-color:var(--fe-green-line)}
+body #portfolio-root .word-heading{padding-top:18px}
+@media(max-width:700px){
+ body:not(.professional-mode):not(.driving) #portfolio-root>.world-main{padding:14px 12px 20px;gap:9px}
+ body:not(.professional-mode):not(.driving) #portfolio-root>.world-main>#viewport{height:clamp(280px,50svh,440px);min-height:0;border-radius:14px}
+ body #portfolio-root .destination-nav .destination-start{min-width:0;flex:0 1 auto}
+ body #portfolio-root .destination-nav label{max-width:none;min-width:105px}
+ body #portfolio-root .destination-nav .view-switch{margin-left:0}
+ body #portfolio-root .notebook-intro{grid-template-columns:1fr;gap:18px}
+ body #portfolio-root .visitor-notebook{padding:16px;margin:18px 0}
+ body #portfolio-root .notebook-intro h2{font-size:30px}
+}
