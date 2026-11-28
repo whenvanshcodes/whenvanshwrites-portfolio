@@ -87,7 +87,8 @@ export default function Desktop() {
         <span aria-hidden="true">{icon}</span>{name}
       </button>)}
     </div>
-    <div className="vb-os-windows">
+    {!windows.length && <div className="vb-os-home"><div className="vb-os-home-intro"><small>WELCOME BACK / VB WORKSPACE</small><h2>A desk for curious work.</h2><p>Explore selected projects, writing and experiments. Choose an app above or start with a featured case study.</p><div className="vb-os-home-actions"><button onClick={() => open('Projects')}>Explore selected work ↗</button><Link href="/recruiter">Recruiter overview ↗</Link><Link href="/village">Enter the 3D world ↗</Link></div></div><div className="vb-os-home-work"><div><small>START HERE</small><span>SELECTED WORK / 0{Math.min(3, projectDefaults.filter(project => project.featured).length)}</span></div><div className="vb-os-home-projects">{projectDefaults.filter(project => project.featured).slice(0, 3).map((project, index) => <Link key={project.id} href={'/work/' + project.id}><small>0{index + 1} / {project.tag}</small><strong>{project.title}</strong><span>{project.summary}</span><b>Open case study ↗</b></Link>)}</div></div></div>}
+    <div className={'vb-os-windows' + (windows.length ? ' has-windows' : '')}>
       {windows.map(window => <section key={window.name} hidden={window.min} role="dialog" aria-label={window.name + ' application'} aria-modal="false" className={'vb-os-window' + (window.max ? ' vb-os-max' : '')} style={{ left: window.x, top: window.y, zIndex: window.z }} onPointerDown={() => patch(window.name, { z: ++top.current })}>
         <header tabIndex={0} aria-label={window.name + ' window title bar. Use arrow keys to move.'} onKeyDown={event => moveByKeyboard(event, window)} onPointerDown={(event: PointerEvent<HTMLElement>) => {
           if (window.max || (event.target instanceof HTMLElement && event.target.closest('button'))) return;
@@ -111,7 +112,7 @@ export default function Desktop() {
     </div>
     <nav aria-label="Open applications" className="vb-os-dock">
       {windows.map(window => <button key={window.name} onClick={() => open(window.name)} aria-pressed={!window.min} aria-label={(window.min ? 'Restore ' : 'Focus ') + window.name}>{window.name}{window.min ? ' · minimized' : ''}</button>)}
-      {!windows.length && <small>Choose an application to begin.</small>}
+      {!windows.length && <small>VB OS · Choose an application</small>}
     </nav>
   </section>;
 }

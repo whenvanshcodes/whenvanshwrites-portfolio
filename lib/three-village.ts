@@ -21,15 +21,23 @@ function geometryGroup(data:Float32Array,mats:Mats){
  }return group;
 }
 function mesh(box:T.BufferGeometry,mat:T.Material,x:number,y:number,z:number,parent:T.Object3D){const m=new T.Mesh(box,mat);m.position.set(x,y,z);m.castShadow=true;m.receiveShadow=true;parent.add(m);return m;}
-function makeVehicle(){
+type VehicleStyle='coupe'|'rally'|'van'|'roadster';
+function makeVehicle(style:VehicleStyle='coupe'){
  const root=new T.Group(),body=new T.Group();root.add(body);
- const paint=new T.MeshPhysicalMaterial({color:0x2475d7,metalness:.45,roughness:.23,clearcoat:1}),glass=new T.MeshPhysicalMaterial({color:0x172b43,roughness:.13,metalness:.2,clearcoat:1}),rubber=new T.MeshStandardMaterial({color:0x1a2028,roughness:.94}),alloy=new T.MeshStandardMaterial({color:0xc3d2dd,metalness:.8,roughness:.26}),light=new T.MeshStandardMaterial({color:0xfff5d5,emissive:0xffe9b0,emissiveIntensity:.4}),tail=new T.MeshStandardMaterial({color:0xf32139,emissive:0xf32139,emissiveIntensity:.4});
- mesh(new T.BoxGeometry(.52,.19,.91),paint,0,.25,0,body);mesh(new T.BoxGeometry(.43,.22,.43),glass,0,.43,-.06,body);mesh(new T.BoxGeometry(.45,.05,.45),paint,0,.565,-.06,body);mesh(new T.BoxGeometry(.5,.05,.18),paint,0,.33,.32,body);
- const wheels:T.Group[]=[],steering:T.Group[]=[];
- for(const x of [-.27,.27])for(const z of [-.29,.29]){const pivot=new T.Group();pivot.position.set(x,.16,z);root.add(pivot);const spin=new T.Group();pivot.add(spin);const tire=mesh(new T.CylinderGeometry(.16,.16,.12,16),rubber,0,0,0,spin);tire.rotation.z=Math.PI/2;const rim=mesh(new T.CylinderGeometry(.092,.092,.125,12),alloy,0,0,0,spin);rim.rotation.z=Math.PI/2;wheels.push(spin);if(z>0)steering.push(pivot);}
- for(const x of [-.17,.17]){mesh(new T.BoxGeometry(.12,.075,.025),light,x,.29,.46,body);mesh(new T.BoxGeometry(.12,.065,.025),tail,x,.28,-.46,body);}
- const lamps=new T.Group();root.add(lamps);const head=new T.SpotLight(0xfff1ce,7,16,.35,.65,1.5);head.position.set(0,.38,.45);head.target.position.set(0,0,9);lamps.add(head,head.target);
- return {root,body,wheels,steering,head,tail,light};
+ const paintColour={coupe:0x2475d7,rally:0x0c9b78,van:0xe1a84b,roadster:0x8a62d8}[style];
+ const paint=new T.MeshPhysicalMaterial({color:paintColour,metalness:.45,roughness:.23,clearcoat:1}),glass=new T.MeshPhysicalMaterial({color:0x172b43,roughness:.13,metalness:.2,clearcoat:1}),rubber=new T.MeshStandardMaterial({color:0x1a2028,roughness:.94}),alloy=new T.MeshStandardMaterial({color:0xc3d2dd,metalness:.8,roughness:.26}),light=new T.MeshStandardMaterial({color:0xfff5d5,emissive:0xffe9b0,emissiveIntensity:.4}),tail=new T.MeshStandardMaterial({color:0xf32139,emissive:0xf32139,emissiveIntensity:.4});
+ const isVan=style==='van',isRoadster=style==='roadster',length=isVan?1.08:.91,width=isVan?.58:.52,roofH=isVan?.66:isRoadster?.47:.565;
+ mesh(new T.BoxGeometry(width,.19,length),paint,0,.25,0,body);
+ if(isVan){mesh(new T.BoxGeometry(.47,.43,.62),glass,0,.56,-.04,body);mesh(new T.BoxGeometry(.58,.06,.66),paint,0,.81,-.04,body);mesh(new T.BoxGeometry(.035,.38,.025),paint,-.255,.56,.2,body);mesh(new T.BoxGeometry(.035,.38,.025),paint,.255,.56,.2,body);}
+ else {mesh(new T.BoxGeometry(isRoadster?.41:.43,isRoadster?.15:.22,isRoadster?.42:.43),glass,0,isRoadster?.39:.43,-.06,body);mesh(new T.BoxGeometry(isRoadster?.42:.04,.05,isRoadster?.43:.45),paint,0,roofH,-.06,body);}
+ mesh(new T.BoxGeometry(width-.02,.05,.18),paint,0,.33,length/2-.06,body);
+ const wheels:T.Group[]=[],steering:T.Group[]=[],axleX=width/2+.01,axleZ=length*.32,wheelRadius=isVan?.17:.145;
+ for(const x of [-axleX,axleX])for(const z of [-axleZ,axleZ]){const pivot=new T.Group();pivot.position.set(x,.16,z);root.add(pivot);const spin=new T.Group();pivot.add(spin);const tire=mesh(new T.CylinderGeometry(wheelRadius,wheelRadius,.12,16),rubber,0,0,0,spin);tire.rotation.z=Math.PI/2;const rim=mesh(new T.CylinderGeometry(wheelRadius*.58,wheelRadius*.58,.125,12),alloy,0,0,0,spin);rim.rotation.z=Math.PI/2;wheels.push(spin);if(z>0)steering.push(pivot);}
+ for(const x of [-.17,.17]){mesh(new T.BoxGeometry(.12,.075,.025),light,x,.29,length/2+.01,body);mesh(new T.BoxGeometry(.12,.065,.025),tail,x,.28,-length/2-.01,body);}
+ if(style==='rally'){mesh(new T.BoxGeometry(.58,.045,.08),paint,0,.46,-.53,body);for(const x of [-.2,.2])mesh(new T.BoxGeometry(.035,.16,.035),paint,x,.39,-.49,body);mesh(new T.BoxGeometry(.12,.22,.78),new T.MeshStandardMaterial({color:0xe9f3ff}),0,.255,.02,body);}
+ if(style==='roadster'){mesh(new T.BoxGeometry(.16,.12,.07),paint,0,.36,-.24,body);}
+ const lamps=new T.Group();root.add(lamps);const head=new T.SpotLight(0xfff1ce,7,16,.35,.65,1.5);head.position.set(0,.38,length/2);head.target.position.set(0,0,9);lamps.add(head,head.target);
+ return {root,body,wheels,steering,head,tail,light,style};
 }
 export function createThreeVillage(canvas:HTMLCanvasElement){
  const renderer=new T.WebGLRenderer({canvas,alpha:true,antialias:!isMobile(),powerPreference:isMobile()?'low-power':'high-performance'});renderer.setPixelRatio(1);renderer.outputColorSpace=T.SRGBColorSpace;renderer.toneMapping=T.ACESFilmicToneMapping;renderer.toneMappingExposure=.9;renderer.shadowMap.enabled=true;renderer.shadowMap.autoUpdate=false;renderer.shadowMap.needsUpdate=true;renderer.shadowMap.type=T.PCFShadowMap;renderer.setClearColor(0x000000,0);
@@ -38,21 +46,22 @@ export function createThreeVillage(canvas:HTMLCanvasElement){
  const sky=new T.HemisphereLight(0xd8ecff,0x52664e,1.15);scene.add(sky);
  const sun=new T.DirectionalLight(0xffe4bd,2.15);sun.position.set(-24,45,22);sun.castShadow=true;sun.shadow.mapSize.set(isMobile()?1024:2048,isMobile()?1024:2048);Object.assign(sun.shadow.camera,{left:-43,right:43,top:43,bottom:-43,near:1,far:120});sun.shadow.normalBias=.025;sun.shadow.bias=-.00015;scene.add(sun);
  const terrainMat=new T.MeshStandardMaterial({color:0x8da889,map:mats.grassMap,roughness:1});const terrainGeo=new T.PlaneGeometry(220,220,32,32);terrainGeo.rotateX(-Math.PI/2);const pos=terrainGeo.attributes.position;for(let i=0;i<pos.count;i++){const x=pos.getX(i),z=pos.getZ(i);const distance=Math.max(0,Math.abs(x)-34,Math.abs(z)-31);pos.setY(i,-.065+Math.min(10,distance*.12)*(.65+.28*Math.sin(x*.12)*Math.cos(z*.13)));}terrainGeo.computeVertexNormals();const uv=terrainGeo.attributes.uv;for(let i=0;i<uv.count;i++)uv.setXY(i,uv.getX(i)*42,uv.getY(i)*42);const terrain=new T.Mesh(terrainGeo,terrainMat);terrain.receiveShadow=true;world.add(terrain);
- const car=makeVehicle();world.add(car.root);
+ const cars:Record<VehicleStyle,ReturnType<typeof makeVehicle>>={coupe:makeVehicle('coupe'),rally:makeVehicle('rally'),van:makeVehicle('van'),roadster:makeVehicle('roadster')};for(const [style,vehicle] of Object.entries(cars)){world.add(vehicle.root);vehicle.root.visible=style==='coupe';vehicle.root.traverse(o=>{if(o instanceof T.Mesh)o.castShadow=false;});}let car=cars.coupe;
  // An always-synchronized contact shadow anchors the vehicle even when the expensive
  // environment shadow map is refreshed less frequently.
  car.root.traverse(o=>{if(o instanceof T.Mesh)o.castShadow=false;});
  const contactCanvas=document.createElement('canvas');contactCanvas.width=contactCanvas.height=64;const cc=contactCanvas.getContext('2d')!;const cg=cc.createRadialGradient(32,32,7,32,32,31);cg.addColorStop(0,'rgba(10,19,25,.5)');cg.addColorStop(1,'rgba(10,19,25,0)');cc.fillStyle=cg;cc.fillRect(0,0,64,64);const contactTexture=new T.CanvasTexture(contactCanvas);
- const contact=new T.Mesh(new T.PlaneGeometry(.95,1.35),new T.MeshBasicMaterial({map:contactTexture,transparent:true,depthWrite:false}));contact.rotation.x=-Math.PI/2;contact.position.y=.003;car.root.add(contact);
+ const contact=new T.Mesh(new T.PlaneGeometry(.95,1.35),new T.MeshBasicMaterial({map:contactTexture,transparent:true,depthWrite:false}));contact.rotation.x=-Math.PI/2;contact.position.y=.003;for(const vehicle of Object.values(cars)){const shadow=contact.clone();shadow.position.y=.003;vehicle.root.add(shadow);}
 
  const pedestrians=[] as T.Group[];for(let i=0;i<5;i++){const person=new T.Group();const coat=new T.MeshStandardMaterial({color:[0x4775a0,0x85ae93,0xb9755c,0x546b90,0xd6bc7a][i]});mesh(new T.CapsuleGeometry(.12,.32,3,8),coat,0,.35,0,person);mesh(new T.SphereGeometry(.105,10,8),new T.MeshStandardMaterial({color:0xd0a68b}),0,.67,0,person);world.add(person);pedestrians.push(person);}
- const traffic=makeVehicle();world.add(traffic.root);traffic.head.visible=false;let trafficState={angle:2.2,speed:.13};
+ const traffic=makeVehicle('rally');world.add(traffic.root);traffic.head.visible=false;let trafficState={angle:2.2,speed:.13};
 
  const marker=new T.Group(),markerMat=new T.MeshStandardMaterial({color:0x3dd998,emissive:0x2bb87d,emissiveIntensity:.5});const ring=mesh(new T.TorusGeometry(1.65,.045,8,48),markerMat,0,.12,0,marker);ring.rotation.x=Math.PI/2;mesh(new T.ConeGeometry(.25,.6,8),markerMat,0,3.8,0,marker);world.add(marker);
  const guideGeometry=new T.BufferGeometry(),guide=new T.Line(guideGeometry,new T.LineBasicMaterial({color:0x20dba1,transparent:true,opacity:.95,depthTest:false}));guide.renderOrder=15;world.add(guide);let lastGuide='',lastGuideX=Infinity,lastGuideZ=Infinity;
  const gate=mesh(new T.TorusGeometry(.8,.07,8,24),markerMat,0,.12,0,world);gate.rotation.x=Math.PI/2;
  const ortho=new T.OrthographicCamera(-1,1,1,-1,.1,300),persp=new T.PerspectiveCamera(45,1,.05,250);let frames=0,camera:T.Camera=ortho,last=0,lastHeading=0,lastW=0,lastH=0,lastNight=false;const v=new T.Vector3();
- function draw(cam:Camera,night:boolean,time:number,motion:boolean,drive:DriveState|null=null,interior:string|null=null,weather=0,parking:string|null=null){
+ function draw(cam:Camera,night:boolean,time:number,motion:boolean,drive:DriveState|null=null,interior:string|null=null,weather=0,parking:string|null=null,vehicleStyle:VehicleStyle='coupe'){
+  const selected=cars[vehicleStyle]||cars.coupe;if(selected!==car){car.root.visible=false;car=selected;car.root.visible=true;renderer.shadowMap.needsUpdate=true;}
   if(!canvas.width||!canvas.height)return;if(canvas.width!==lastW||canvas.height!==lastH){lastW=canvas.width;lastH=canvas.height;renderer.setSize(lastW,lastH,false);}
   if(interior!==activeRoom){renderer.shadowMap.needsUpdate=true;activeRoom=interior;for(const room of rooms.values())room.visible=false;world.visible=!interior;if(interior){let room=rooms.get(interior);if(!room){room=geometryGroup(makeInterior(interior),mats);rooms.set(interior,room);scene.add(room);}room.visible=true;}}
   const aspect=lastW/lastH,b=cameraBasis(cam,aspect);const target=new T.Vector3(...cam.target);const eye=new T.Vector3(...b.eye);
