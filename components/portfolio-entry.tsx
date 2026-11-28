@@ -9,7 +9,7 @@ type VillageProps={onReady?:()=>void;onError?:()=>void};
 declare global{interface Window{__portfolioEntryManaged?:boolean;}}
 export default function PortfolioEntry({initialMode=null}:{initialMode?:Mode|null}){const[night,toggleTheme]=usePortfolioTheme();
  const[mode,setMode]=useState<Mode|null>(initialMode==='professional'?'professional':null),[pending,setPending]=useState<Mode|null>(null),[error,setError]=useState('');
- const[Work,setWork]=useState<ComponentType<WorkProps>|null>(initialMode==='professional'?ProfessionalWork:null),[Village,setVillage]=useState<ComponentType<VillageProps>|null>(null),[villageReady,setVillageReady]=useState(false),[villageFailed,setVillageFailed]=useState(false);
+ const[Work,setWork]=useState<ComponentType<WorkProps>|null>(()=>initialMode==='professional'?ProfessionalWork:null),[Village,setVillage]=useState<ComponentType<VillageProps>|null>(null),[villageReady,setVillageReady]=useState(false),[villageFailed,setVillageFailed]=useState(false);
  const entry=useRef<HTMLHeadingElement>(null);
  const choose=useCallback(async(next:Mode)=>{setError('');setPending(next);window.__portfolioEntryManaged=true;window.dispatchEvent(new Event('lab:park'));
   try{if(next==='professional'&&!Work){const module=await import('./professional-work');setWork(()=>module.default);}if(next==='fun'&&!Village){const module=await import('./portfolio-shell');setVillage(()=>module.default);}setMode(next);try{localStorage.setItem('vb-last-route',next);}catch{}const url=new URL(location.href);url.pathname=next==='professional'?'/work':'/village';url.searchParams.delete('view');history.replaceState(null,'',url);setPending(null);}catch{setPending(null);setError('This view couldn’t load. Check your connection and try again.');}
