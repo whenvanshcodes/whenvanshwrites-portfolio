@@ -1,0 +1,10 @@
+import assert from 'node:assert/strict';
+import {createVehicleWorld} from '../lib/rapier-village.ts';
+import {newDrive,emptyInput} from '../lib/village-drive.ts';
+let s=newDrive(),world=await createVehicleWorld(s);
+for(let i=0;i<120;i++)s=world.step(s,{...emptyInput(),gas:true},1/60);
+assert(s.speed>1);assert(Math.hypot(s.x+24,s.z+13)>2);const heading=s.heading;
+for(let i=0;i<60;i++)s=world.step(s,{...emptyInput(),gas:true,right:true},1/60);
+assert(Math.abs(s.heading-heading)>.1);assert(Number.isFinite(s.rideHeight));world.dispose();
+let r=newDrive(),reverse=await createVehicleWorld(r);for(let i=0;i<90;i++)r=reverse.step(r,{...emptyInput(),reverse:true},1/60);assert(r.x< -24);reverse.dispose();
+console.log('PASS Rapier WASM vehicle acceleration, steering, suspension and reverse');

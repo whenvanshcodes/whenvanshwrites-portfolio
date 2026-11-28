@@ -32,6 +32,7 @@ export class Mesh{
  segment(a:Vec,b:Vec,width:number,c:Vec,e=0){const d=unit([b[0]-a[0],0,b[2]-a[2]]),p:Vec=[-d[2]*width/2,0,d[0]*width/2];this.quad([a[0]+p[0],a[1],a[2]+p[2]],[b[0]+p[0],b[1],b[2]+p[2]],[b[0]-p[0],b[1],b[2]-p[2]],[a[0]-p[0],a[1],a[2]-p[2]],c,e);}
  roof(x:number,y:number,z:number,w:number,d:number,h:number,c:Vec){const a:Vec=[x-w/2,y,z-d/2],b:Vec=[x+w/2,y,z-d/2],cc:Vec=[x+w/2,y,z+d/2],dd:Vec=[x-w/2,y,z+d/2],r1:Vec=[x,y+h,z-d/2],r2:Vec=[x,y+h,z+d/2];this.quad(a,dd,r2,r1,c);this.quad(b,r1,r2,cc,c);this.tri(a,r1,b,c);this.tri(dd,cc,r2,c);}
 }
+const lightFrame=rgb('d7e4e7');
 const blue=rgb('537fbb'),glass=rgb('72b6c8'),white=rgb('e4e9e5'),mint=rgb('75b59b'),road=rgb('53677d'),wood=rgb('8e684a'),amber=rgb('fcd68d'),navy=rgb('233a57');
 function ring(mesh:Mesh,rx:number,rz:number,width:number,c:Vec,y:number){let prev:Vec=[rx,y,0];for(let i=1;i<=96;i++){const t=i*Math.PI*2/96;const next:Vec=[rx*Math.cos(t),y,rz*Math.sin(t)];mesh.segment(prev,next,width,c);prev=next;}}
 function windows(m:Mesh,x:number,z:number,w:number,h:number,d:number,colour=glass){for(let i=-1;i<=1;i++){m.box(x+i*w*.27,.65,z+d/2+.026,w*.19,h*.45,.035,colour,1);}m.box(x,.04,z+d/2+.05,w*.23,.64,.05,navy);}
@@ -41,7 +42,7 @@ function building(m:Mesh,id:string,x:number,z:number){const w=id==='best'?4.5:2.
  if(id==='observatory'){m.prism(x,.2,z,1.3,1.25,white,16);m.prism(x,1.45,z,1.45,.38,blue,24,.78);m.prism(x,1.83,z,1.12,.5,blue,24,.15);m.box(x+.25,2.1,z,1.25,.3,.34,navy);m.box(x,.3,z+1.29,.46,.9,.04,glass,1);return}
  if(id==='data'){m.box(x,.2,z,w,1.45,d,glass);m.roof(x,1.65,z,w+.12,d+.12,.65,rgb('98d6d3'));for(let i=-1;i<=1;i++){m.box(x+i*.8,.2,z+d/2+.025,.07,1.45,.06,white);m.box(x-w/2-.03,.2,z+i*.65,.06,1.45,.07,white);}for(let i=0;i<4;i++)m.box(x-1+i*.65,.3,z+.35,.25,.35+i*.18,.25,mint,1);return}
  const walls=id==='writing'||id==='book'?rgb('b89676'):id==='music'?rgb('455b91'):id==='game'?rgb('7e8c9c'):id==='workshop'?rgb('9eabb1'):white;
- m.box(x,.2,z,w,h,d,walls);
+ m.box(x,.2,z,w,h,d,walls);for(const side of [-1,1])for(let i=-1;i<=1;i++){m.box(x+side*(w/2+.025),.63,z+i*d*.27,.04,.65,.33,glass,1);m.box(x+side*(w/2+.049),.61,z+i*d*.27,.025,.035,.38,lightFrame);}
  if(id==='founder'||id==='best'||id==='photo'){m.box(x,.2+h,z,w+.23,.16,d+.23,navy);m.box(x,.38,z+d/2+.022,w*.78,h*.74,.045,glass,1);for(let i=-1;i<=1;i++)m.box(x+i*w*.25,.38,z+d/2+.06,.045,h*.74,.055,white);if(id==='best'){m.box(x,.2+h+.16,z,1.6,.65,1.2,blue);m.prism(x,2.98,z,.85,.65,mint,4,.08);}}
  else if(id==='game'){m.box(x,.2+h,z,w+.3,.18,d+.25,navy);m.box(x,.2,z+d/2+.035,1.9,1.15,.055,road);for(let i=0;i<5;i++)m.box(x,.4+i*.18,z+d/2+.067,1.85,.04,.03,rgb('a9bdcb'));}
  else if(id==='music'){m.box(x,.2+h,z,w+.28,.16,d+.28,navy);m.box(x,1.13,z+d/2+.045,w*.86,.3,.04,rgb('a0c8ff'),1);m.prism(x,1.91,z,.6,.14,navy,24);m.prism(x,2.05,z,.2,.035,mint,16,1,1,1);windows(m,x,z,w,h,d,amber);}
@@ -51,13 +52,17 @@ function building(m:Mesh,id:string,x:number,z:number){const w=id==='best'?4.5:2.
 }
 function tree(m:Mesh,x:number,z:number,s=1){m.prism(x,.02,z,.10*s,.65*s,wood,6);m.prism(x,.38*s,z,.53*s,.9*s,mint,8,.12);m.prism(x,.75*s,z,.4*s,.75*s,rgb('467a68'),8,.08);}
 export function makeScene(){const m=new Mesh();
- m.box(0,-2.4,0,68,2.2,62,rgb('425b67'));m.box(0,-.2,0,68,.2,62,rgb('9fbe94'),3);
+ m.box(0,-.25,0,68,.25,62,rgb('9fbe94'),3);
  // Meandering river, a lake and a connected district road network.
  const river:Vec[]=riverPath.map(([x,z])=>[x,.012,z]);
  for(let i=1;i<river.length;i++){m.segment(river[i-1],river[i],3.7,rgb('7a927a'));m.segment([river[i-1][0],.022,river[i-1][2]],[river[i][0],.022,river[i][2]],3.1,rgb('397fac'),2);}
  m.prism(-22,.025,22,5.2,.02,rgb('397fac'),38,1,.68,2);
  for(const path of roads)for(let i=1;i<path.length;i++){const a=path[i-1],b=path[i],p:Vec=[a[0],.04,a[1]],q:Vec=[b[0],.04,b[1]];m.segment(p,q,3,rgb('c4cdc4'));m.segment([p[0],.06,p[2]],[q[0],.06,q[2]],2.3,road);const length=Math.hypot(q[0]-p[0],q[2]-p[2]);for(let j=0;j<length;j+=1.5){const f=j/length,g=Math.min(1,(j+.65)/length);m.segment([p[0]+(q[0]-p[0])*f,.071,p[2]+(q[2]-p[2])*f],[p[0]+(q[0]-p[0])*g,.071,p[2]+(q[2]-p[2])*g],.07,white);}}
- for(const d of destinations)building(m,d.id,d.x,d.z);
+ // Join road strips with rounded asphalt junctions, then connect destination approaches.
+ for(const path of roads)for(const [x,z] of path){m.prism(x,.035,z,1.5,.015,rgb('c4cdc4'),20);m.prism(x,.056,z,1.15,.014,road,20);}
+ for(const d of destinations){let px:number=d.x,pz:number=d.z,best=Infinity;for(const path of roads)for(let i=1;i<path.length;i++){const a=path[i-1],b=path[i],dx=b[0]-a[0],dz=b[1]-a[1],t=Math.max(0,Math.min(1,((d.x-a[0])*dx+(d.z-a[1])*dz)/(dx*dx+dz*dz))),x=a[0]+dx*t,z=a[1]+dz*t,dist=Math.hypot(x-d.x,z-d.z);if(dist<best){best=dist;px=x;pz=z;}}
+ const direction=Math.atan2(pz-d.z,px-d.x),endX=d.x+Math.cos(direction)*2.5,endZ=d.z+Math.sin(direction)*2.5;m.segment([px,.045,pz],[endX,.045,endZ],1.4,rgb('88979a'));m.box(endX,.035,endZ,1.65,.03,1.55,rgb('77878e'));m.box(endX,.071,endZ,.08,.008,1.2,white);building(m,d.id,d.x,d.z);}
+
  for(let i=0;i<145;i++){const x=((i*137)%650)/10-32.5,z=((i*211)%580)/10-29;if(buildings.some(([a,b])=>Math.hypot(a-x,b-z)<3)||roadDistance(x,z)<2.3||Math.hypot(x+22,z-22)<6)continue;tree(m,x,z,.7+(i%5)*.24);}
  for(const path of roads)for(let i=1;i<path.length;i++){const a=path[i-1],b=path[i],x=(a[0]+b[0])/2,z=(a[1]+b[1])/2+1.7;if(roadDistance(x,z)<1.3)continue;m.prism(x,.02,z,.07,1.5,navy,6);m.box(x,1.5,z,.28,.2,.28,amber,1);}
  m.prism(-29,0,-25,3.2,2.2,rgb('91af94'),12,.35);m.prism(28,0,-24,4,3,rgb('8ba68f'),12,.25);
