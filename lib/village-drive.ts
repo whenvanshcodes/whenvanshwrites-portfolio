@@ -2,24 +2,26 @@
 export const ROAD_X=11,ROAD_Z=9,ROAD_HALF_WIDTH=1.15,TAU=Math.PI*2;
 export const roads=[ [[-24,-13],[-16,-20],[-5,-18],[8,-21],[21,-15],[26,-4],[23,10],[14,19],[0,22],[-15,17],[-25,7],[-24,-13]], [[-24,-13],[-11,-9],[0,-9],[11,-9],[26,-4]], [[-25,7],[-12,6],[0,6],[10,5],[23,10]], [[-5,-18],[-4,-9],[-4,6],[0,22]], [[14,19],[12,11],[10,5],[11,-9],[21,-15]], [[-15,17],[-12,6],[-11,-9],[-16,-20]] ] as const;
 export const checkpoints=[[-16,-20],[8,-21],[26,-4],[23,10],[14,19],[-15,17],[-25,7],[-24,-13]] as const;
+export const riverPath=[[-33,-27],[-19,-23],[-10,-11],[-2,-5],[6,3],[18,6],[30,24]] as const;
 export const buildings=[[-19,-6],[-7,-14],[18,-9],[-18,1],[2,0],[16,1],[27,13],[-9,13],[4,14],[-28,-1],[9,25],[4,-25]] as const;
 export type DriveInput={gas:boolean;brake:boolean;left:boolean;right:boolean;boost:boolean;reverse?:boolean;handbrake?:boolean};
 export const emptyInput=():DriveInput=>({gas:false,brake:false,left:false,right:false,boost:false,reverse:false,handbrake:false});
 export type DriveMode='free'|'rally'|'trial'|'drift'|'hunt'|'night';
-export type DriveState={x:number;z:number;heading:number;vx:number;vz:number;angle:number;offset:number;speed:number;elapsed:number;progress:number;lap:number;checkpoint:number;collisions:number;finished:boolean;started:boolean;targetLaps:number;boost:number;mode:DriveMode;score:number;surface:'road'|'grass'};
+export type DriveState={x:number;z:number;heading:number;vx:number;vz:number;angle:number;offset:number;speed:number;elapsed:number;progress:number;lap:number;checkpoint:number;collisions:number;finished:boolean;started:boolean;targetLaps:number;boost:number;mode:DriveMode;score:number;surface:'road'|'grass'|'water'};
 export const newDrive=(targetLaps=1,mode:DriveMode='free'):DriveState=>({x:-24,z:-13,heading:Math.atan2(8,-7),vx:0,vz:0,angle:0,offset:0,speed:0,elapsed:0,progress:0,lap:0,checkpoint:0,collisions:0,finished:false,started:false,targetLaps,boost:1,mode,score:0,surface:'road'});
 export function roadPose(angle:number,offset=0){const path=roads[0],n=path.length-1,t=((angle/TAU*n)%n+n)%n,i=Math.floor(t),f=t-i,a=path[i],b=path[i+1],dx=b[0]-a[0],dz=b[1]-a[1],len=Math.hypot(dx,dz);return{x:a[0]+dx*f+dz/len*offset,z:a[1]+dz*f-dx/len*offset,heading:Math.atan2(dx,dz),lengthPerRadian:len*n/TAU};}
 export function roadDistance(x:number,z:number){let min=Infinity;for(const path of roads)for(let i=1;i<path.length;i++){const a=path[i-1],b=path[i],dx=b[0]-a[0],dz=b[1]-a[1],t=Math.max(0,Math.min(1,((x-a[0])*dx+(z-a[1])*dz)/(dx*dx+dz*dz)));min=Math.min(min,Math.hypot(x-a[0]-t*dx,z-a[1]-t*dz));}return min;}
+export function waterAt(x:number,z:number){if(roadDistance(x,z)<1.5)return false;if(Math.hypot(x+22,(z-22)/.68)<5.2)return true;for(let i=1;i<riverPath.length;i++){const a=riverPath[i-1],b=riverPath[i],dx=b[0]-a[0],dz=b[1]-a[1],t=Math.max(0,Math.min(1,((x-a[0])*dx+(z-a[1])*dz)/(dx*dx+dz*dz)));if(Math.hypot(x-a[0]-t*dx,z-a[1]-t*dz)<1.5)return true;}return false;}
 export function advanceDrive(previous:DriveState,input:DriveInput,dt:number):DriveState{
  const s={...previous};dt=Math.max(0,Math.min(.08,dt));if(!dt||s.finished)return s;
- s.surface=roadDistance(s.x,s.z)<1.28?'road':'grass';const traction=s.surface==='road'?1:.58;
+ s.surface=waterAt(s.x,s.z)?'water':roadDistance(s.x,s.z)<1.28?'road':'grass';const traction=s.surface==='road'?1:s.surface==='water'?.28:.8;
  if(input.gas||input.reverse)s.started=true;
  if(s.started)s.elapsed+=dt;
  const forward=Math.sin(s.heading)*s.vx+Math.cos(s.heading)*s.vz,steer=Number(input.right)-Number(input.left);
- s.heading+=steer*Math.min(1,Math.abs(forward)/1.3)*Math.sign(forward||1)*dt*(input.handbrake?2.7:1.8);
+ s.heading+=steer*Math.min(1,Math.abs(forward)/.65)*Math.sign(forward||1)*dt*(input.handbrake?2.7:1.4)/(1+Math.abs(forward)*.035);
  const throttle=input.gas?1:input.reverse?-0.65:0,accel=(input.boost&&s.boost>0?10:6)*traction;
  s.vx+=Math.sin(s.heading)*throttle*accel*dt;s.vz+=Math.cos(s.heading)*throttle*accel*dt;
- const side=s.vx*Math.cos(s.heading)-s.vz*Math.sin(s.heading),grip=1-Math.exp(-dt*(input.handbrake?1.5:7)*traction);
+ const side=s.vx*Math.cos(s.heading)-s.vz*Math.sin(s.heading),grip=1-Math.exp(-dt*(input.handbrake?1.5:12)*traction);
  s.vx-=Math.cos(s.heading)*side*grip;s.vz+=Math.sin(s.heading)*side*grip;
  const drag=Math.exp(-dt*(input.brake?9:input.handbrake?2.2:throttle?.38:1.2));s.vx*=drag;s.vz*=drag;
  const max=(input.boost&&s.boost>0?17:12)*traction,mag=Math.hypot(s.vx,s.vz);if(mag>max){s.vx*=max/mag;s.vz*=max/mag;}

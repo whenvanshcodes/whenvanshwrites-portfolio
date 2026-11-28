@@ -1,4 +1,4 @@
-import {roads,buildings,roadDistance} from './village-drive.ts';
+import {roads,buildings,roadDistance,riverPath} from './village-drive.ts';
 /** Procedural WebGL diorama. No external models, network textures, or rendering dependency. */
 export type Vec=[number,number,number];
 export type Camera={azimuth:number;elevation:number;zoom:number;target:Vec;perspective?:number};
@@ -29,7 +29,7 @@ export class Mesh{
  quad(a:Vec,b:Vec,c:Vec,d:Vec,colour:Vec,emission=0){this.tri(a,b,c,colour,emission);this.tri(a,c,d,colour,emission);}
  box(x:number,y:number,z:number,w:number,h:number,d:number,c:Vec,e=0){const a:Vec=[x-w/2,y,z-d/2],b:Vec=[x+w/2,y,z-d/2],cc:Vec=[x+w/2,y,z+d/2],dd:Vec=[x-w/2,y,z+d/2];const top=(p:Vec):Vec=>[p[0],p[1]+h,p[2]];this.quad(a,top(a),top(b),b,c,e);this.quad(b,top(b),top(cc),cc,c,e);this.quad(cc,top(cc),top(dd),dd,c,e);this.quad(dd,top(dd),top(a),a,c,e);this.quad(top(a),top(dd),top(cc),top(b),c,e);}
  prism(x:number,y:number,z:number,r:number,h:number,c:Vec,sides=24,topScale=1,depthScale=1,e=0){for(let i=0;i<sides;i++){const a=i*2*Math.PI/sides,b=(i+1)*2*Math.PI/sides;const p:Vec=[x+Math.cos(a)*r,y,z+Math.sin(a)*r*depthScale],q:Vec=[x+Math.cos(b)*r,y,z+Math.sin(b)*r*depthScale],u:Vec=[x+Math.cos(a)*r*topScale,y+h,z+Math.sin(a)*r*topScale*depthScale],v:Vec=[x+Math.cos(b)*r*topScale,y+h,z+Math.sin(b)*r*topScale*depthScale];this.quad(p,u,v,q,c,e);this.tri([x,y+h,z],v,u,c,e);}}
- segment(a:Vec,b:Vec,width:number,c:Vec){const d=unit([b[0]-a[0],0,b[2]-a[2]]),p:Vec=[-d[2]*width/2,0,d[0]*width/2];this.quad([a[0]+p[0],a[1],a[2]+p[2]],[b[0]+p[0],b[1],b[2]+p[2]],[b[0]-p[0],b[1],b[2]-p[2]],[a[0]-p[0],a[1],a[2]-p[2]],c);}
+ segment(a:Vec,b:Vec,width:number,c:Vec,e=0){const d=unit([b[0]-a[0],0,b[2]-a[2]]),p:Vec=[-d[2]*width/2,0,d[0]*width/2];this.quad([a[0]+p[0],a[1],a[2]+p[2]],[b[0]+p[0],b[1],b[2]+p[2]],[b[0]-p[0],b[1],b[2]-p[2]],[a[0]-p[0],a[1],a[2]-p[2]],c,e);}
  roof(x:number,y:number,z:number,w:number,d:number,h:number,c:Vec){const a:Vec=[x-w/2,y,z-d/2],b:Vec=[x+w/2,y,z-d/2],cc:Vec=[x+w/2,y,z+d/2],dd:Vec=[x-w/2,y,z+d/2],r1:Vec=[x,y+h,z-d/2],r2:Vec=[x,y+h,z+d/2];this.quad(a,dd,r2,r1,c);this.quad(b,r1,r2,cc,c);this.tri(a,r1,b,c);this.tri(dd,cc,r2,c);}
 }
 const blue=rgb('537fbb'),glass=rgb('72b6c8'),white=rgb('e4e9e5'),mint=rgb('75b59b'),road=rgb('53677d'),wood=rgb('8e684a'),amber=rgb('fcd68d'),navy=rgb('233a57');
@@ -51,11 +51,11 @@ function building(m:Mesh,id:string,x:number,z:number){const w=id==='best'?4.5:2.
 }
 function tree(m:Mesh,x:number,z:number,s=1){m.prism(x,.02,z,.10*s,.65*s,wood,6);m.prism(x,.38*s,z,.53*s,.9*s,mint,8,.12);m.prism(x,.75*s,z,.4*s,.75*s,rgb('467a68'),8,.08);}
 export function makeScene(){const m=new Mesh();
- m.box(0,-2.4,0,68,2.2,62,rgb('425b67'));m.box(0,-.2,0,68,.2,62,rgb('b5cdb4'));
+ m.box(0,-2.4,0,68,2.2,62,rgb('425b67'));m.box(0,-.2,0,68,.2,62,rgb('9fbe94'),3);
  // Meandering river, a lake and a connected district road network.
- const river:Vec[]=[[-33,.012,-27],[-19,.012,-23],[-10,.012,-11],[-2,.012,-5],[6,.012,3],[18,.012,6],[30,.012,24]];
- for(let i=1;i<river.length;i++)m.segment(river[i-1],river[i],3.1,rgb('5f9fc6'));
- m.prism(-22,.025,22,5.2,.02,rgb('73b5d0'),38,1,.68);
+ const river:Vec[]=riverPath.map(([x,z])=>[x,.012,z]);
+ for(let i=1;i<river.length;i++){m.segment(river[i-1],river[i],3.7,rgb('7a927a'));m.segment([river[i-1][0],.022,river[i-1][2]],[river[i][0],.022,river[i][2]],3.1,rgb('397fac'),2);}
+ m.prism(-22,.025,22,5.2,.02,rgb('397fac'),38,1,.68,2);
  for(const path of roads)for(let i=1;i<path.length;i++){const a=path[i-1],b=path[i],p:Vec=[a[0],.04,a[1]],q:Vec=[b[0],.04,b[1]];m.segment(p,q,3,rgb('c4cdc4'));m.segment([p[0],.06,p[2]],[q[0],.06,q[2]],2.3,road);const length=Math.hypot(q[0]-p[0],q[2]-p[2]);for(let j=0;j<length;j+=1.5){const f=j/length,g=Math.min(1,(j+.65)/length);m.segment([p[0]+(q[0]-p[0])*f,.071,p[2]+(q[2]-p[2])*f],[p[0]+(q[0]-p[0])*g,.071,p[2]+(q[2]-p[2])*g],.07,white);}}
  for(const d of destinations)building(m,d.id,d.x,d.z);
  for(let i=0;i<145;i++){const x=((i*137)%650)/10-32.5,z=((i*211)%580)/10-29;if(buildings.some(([a,b])=>Math.hypot(a-x,b-z)<3)||roadDistance(x,z)<2.3||Math.hypot(x+22,z-22)<6)continue;tree(m,x,z,.7+(i%5)*.24);}
@@ -78,10 +78,17 @@ export function drawCar(m:Mesh,x:number,z:number,heading:number,player=false){
 }
 export function makeInterior(id:string){
  const m=new Mesh(),floor=rgb('c5d2d2'),panel=rgb('a9b9c9'),dark=rgb('314b69'),light=rgb('e5edf2');
- m.box(0,-.12,0,7,.2,5.8,floor);m.box(0,.08,-2.85,7,3.1,.16,panel);m.box(-3.42,.08,0,.16,3.1,5.8,panel);
+ m.box(0,-.12,0,7,.2,5.8,rgb('c7b69f'));m.box(0,.08,-2.85,7,3.1,.16,panel);m.box(-3.42,.08,0,.16,3.1,5.8,panel);
  for(let i=0;i<6;i++)m.box(-2.9+i*1.15,.1,0,.04,.015,5.5,dark);
- m.box(1.1,1.05,-2.72,2.8,1.65,.08,glass,1);m.box(1.1,1.83,-2.62,.05,1.65,.05,light);
- const desk=(x:number,z:number)=>{m.box(x,.72,z,2.1,.13,1,wood);for(const a of [-1,1])for(const b of [-1,1])m.box(x+a*.85,.1,z+b*.36,.13,.62,.13,dark);};
+ m.box(1.1,1.05,-2.72,2.8,1.65,.08,glass,1);m.box(1.1,1.05,-2.62,.05,1.65,.05,light);m.box(1.1,1.85,-2.62,2.8,.05,.05,light);
+ // Furnished cutaway: baseboards, wall panels, rug, shelving, lamps and plants.
+ m.box(0,.08,-2.68,7,.13,.08,light);m.box(-3.28,.08,0,.08,.13,5.8,light);
+ m.box(0,.09,.7,4.7,.025,3.4,rgb('7a95a4'));m.box(0,.12,.7,4.3,.015,3,rgb('d6e1df'));
+ for(let k=0;k<4;k++){m.box(-3.24,.8+k*.55,-.2,.035,.045,4.8,light);}
+ for(const [x,z] of [[2.7,-2],[-2.7,2]]){m.prism(x,.1,z,.25,.46,wood,12,.8);m.prism(x,.55,z,.44,.65,mint,9,.2);}
+ m.box(-2.4,.1,-1.85,1.15,.85,.85,dark);m.box(-2.4,.95,-1.85,1.2,.07,.9,wood);m.prism(-2.4,1.02,-1.85,.07,.6,dark,12);m.prism(-2.4,1.6,-1.85,.28,.2,amber,16,.7,1,1);
+ m.box(-1.3,1.15,-2.66,.95,.8,.045,navy);m.box(-1.3,1.23,-2.61,.78,.65,.025,mint);
+ const desk=(x:number,z:number)=>{m.box(x,.72,z,2.1,.13,1,wood);m.box(x,.13,z+.75,.72,.64,.68,dark);m.box(x,.77,z+1.03,.72,.58,.12,blue);m.box(x+.65,.86,z,.65,.045,.36,light);m.prism(x-.65,.86,z+.16,.1,.18,amber,12);for(const a of [-1,1])for(const b of [-1,1])m.box(x+a*.85,.1,z+b*.36,.13,.62,.13,dark);};
  if(['book','writing'].includes(id)){for(let k=0;k<3;k++){m.box(-2.6, .2+k*.86,-1.8,1.3,.1,1,dark);for(let j=0;j<6;j++)m.box(-3.12+j*.18,.3+k*.86,-1.8,.12,.58,.4,j%2?mint:blue);}desk(.5,-.8);m.box(.5,.85,-.7,.8,.06,.5,light);}
  else if(id==='music'){for(let i=0;i<4;i++){m.box(-2.6+i*1.6,.25,-1.85,1.3,.9,.6,dark);m.box(-2.6+i*1.6,1.15,-1.85,1.1,.1,.55,mint);m.prism(-2.6+i*1.6,1.25,-1.85,.4,.04,navy,24);}desk(.5,.8);m.prism(.5,.9,.8,.34,.05,navy,24);}
  else if(id==='photo'||id==='creator'){for(let i=0;i<4;i++){m.box(-2.6+i*1.65,1.1,-2.66,1.25,1,.07,dark);m.box(-2.6+i*1.65,1.2,-2.57,1.05,.8,.05,i%2?mint:blue);}}
