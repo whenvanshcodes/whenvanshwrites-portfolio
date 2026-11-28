@@ -19,8 +19,12 @@ export async function contentOverrides() {
   }
 }
 
+export const privateProjectIds = new Set(['operations','growth','billing']);
+export function publicOverrides(overrides:Record<string,any>) {
+  return Object.fromEntries(Object.entries(overrides).filter(([key]) => !((key.startsWith('project:') || key.startsWith('thinking:')) && privateProjectIds.has(key.split(':')[1]))));
+}
 export async function resolvedPortfolio() {
-  const o = await contentOverrides();
+  const o = publicOverrides(await contentOverrides());
   const p = new Map<string, any>(seeds.map(item => [item.id, item]));
   for (const [k, v] of Object.entries(o)) {
     if (k.startsWith('project:')) p.set(k.slice(8), v);

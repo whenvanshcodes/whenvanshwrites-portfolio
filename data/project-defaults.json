@@ -54,33 +54,34 @@
   {
     "id": "operations",
     "number": "03",
-    "title": "Operational workflow automation",
+    "title": "Enterprise operations ERP",
     "room": "founder",
     "tag": "SYSTEMS & OPERATIONS",
-    "summary": "Structured trackers, automated workflows and reporting to reduce repetitive work and improve cross-team handoffs.",
+    "summary": "A unified workspace for leads, tasks, approvals and team operations, with synchronized records.",
     "stack": [
-      "Automation",
-      "Databases",
+      "Next.js",
+      "Supabase",
+      "Google Sheets",
       "Workflow design"
     ],
-    "intro": "An anonymized startup operations case study, centered on reducing repetitive manual work.",
-    "question": "Which recurring manual steps can become a clearer, more dependable operating process?",
+    "intro": "An internal enterprise operations platform built for a company. Identifying details and company data are intentionally excluded.",
+    "question": "How can teams coordinate lead follow-ups, tasks, approvals and reporting without scattered trackers?",
     "work": [
-      "Found and defined the problem, analyzed data, researched the context, and designed a workflow or recommendation.",
-      "Helped build a structured database or tracker, automated workflows, and a reporting dashboard.",
-      "Coordinated people and implementation, including clearer processes and handoffs."
+      "Designed role-based workspaces and lead-to-task workflows.",
+      "Connected operational records and spreadsheet synchronization.",
+      "Designed approval, follow-up and reporting workflows."
     ],
-    "evidence": "The work reached a working version, with attention to adoption as well as the system itself.",
-    "outcome": "Reported outcomes included faster work, fewer errors or missed items, an adopted process, and easier decisions. Company details and numerical results remain private.",
+    "evidence": "Workflow descriptions use anonymized examples; private records and screenshots are excluded.",
+    "outcome": "A working operational system; business impact metrics are private.",
     "featured": true
   },
   {
     "id": "growth",
     "number": "04",
-    "title": "Growth analysis & product prioritisation",
+    "title": "Marketplace SEO & growth strategy",
     "room": "founder",
-    "tag": "BUSINESS ANALYSIS",
-    "summary": "Research and business analysis supporting growth recommendations and product decisions at an early-stage startup.",
+    "tag": "TECHNICAL SEO / GROWTH",
+    "summary": "Search discovery, curated landing pages, metadata and content strategy for a company.",
     "stack": [
       "Product management",
       "Growth analysis"
@@ -88,34 +89,37 @@
     "intro": "An anonymized view of growth analysis and product management carried out as part of startup work.",
     "question": "What can a startup learn from the market before choosing where to focus its growth efforts?",
     "work": [
-      "Contributed growth analysis and product management.",
-      "Worked across business analysis and startup execution, connecting research with recommendations."
+      "Investigated indexing and discoverability issues.",
+      "Designed structured metadata and curated location and topic landing pages.",
+      "Connected editorial content with search discovery and growth strategy."
     ],
-    "evidence": "This entry focuses on the research work and the business questions behind it. Private company findings are not reproduced.",
-    "outcome": "Research connected market questions with recommendations for an early-stage startup.",
-    "featured": false
+    "evidence": "Technical and content strategy only; private data and brand identifiers are excluded.",
+    "outcome": "A growth-oriented roadmap and technical improvements; ranking metrics are private.",
+    "featured": true
   },
   {
     "id": "billing",
     "number": "05",
-    "title": "Billing & settlement workflows",
+    "title": "Automated billing & settlement system",
     "room": "founder",
     "tag": "FINANCE OPERATIONS",
-    "summary": "Internal billing processes connecting structured records, workflow design and cross-team execution.",
+    "summary": "Structured billing records, receipt generation and finance workflow automation.",
     "stack": [
-      "Workflow design",
-      "Billing systems",
-      "Operations"
+      "Google Apps Script",
+      "Google Sheets",
+      "Google Docs",
+      "Workflow design"
     ],
     "intro": "An anonymized startup workstream covering billing and finance workflows.",
     "question": "How can billing information and finance handoffs become easier to manage across a team?",
     "work": [
-      "Contributed to billing and finance workflows alongside automation, databases, and cross-team operations.",
-      "Connected business process needs with the design and implementation of internal systems."
+      "Designed structured billing and settlement records.",
+      "Built receipt-generation and communications workflows.",
+      "Connected operational status with finance handoffs."
     ],
     "evidence": "The public entry describes the scope of the contribution while keeping internal financial information private.",
     "outcome": "Connected business process needs, internal data, and implementation across billing and finance workflows.",
-    "featured": false
+    "featured": true
   },
   {
     "id": "city",
@@ -259,5 +263,26 @@
     "evidence": "The public overview describes the analytical focus. Detailed source data, methods and findings have not been published.",
     "outcome": "An operations and performance analysis project organized around business questions and decision support.",
     "featured": false
+  },
+  {
+    "id": "somil",
+    "number": "12",
+    "title": "Somil Beats",
+    "room": "founder",
+    "tag": "CREATIVE WEB EXPERIENCE",
+    "summary": "A personal music-focused web project.",
+    "stack": [
+      "Web development",
+      "Product design"
+    ],
+    "intro": "A creative digital experience for music.",
+    "question": "How can a music project have a distinctive digital home?",
+    "work": [
+      "Built a dedicated web experience for a music project."
+    ],
+    "evidence": "Explore the public website to see the experience.",
+    "outcome": "A published creative web project.",
+    "website": "https://somil-beats.vercel.app/",
+    "featured": true
   }
 ]

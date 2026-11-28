@@ -138,7 +138,7 @@ function musicHouseEdit(){
 }
 async function openMusicHouse(trigger){await musicHouseFetch();musicHouseDraw(trigger);}
 function musicHouseMaybePrompt(){
-  if(musicHouseSongs.length!==2)return;
+  if(window.__portfolioEntryManaged||musicHouseSongs.length!==2)return;
   try{if(sessionStorage.getItem('music-village-prompt-seen')==='1')return;sessionStorage.setItem('music-village-prompt-seen','1');}catch{}
   const first=musicHouseSongs[0];
   dialog.classList.add('music-prompt-dialog');

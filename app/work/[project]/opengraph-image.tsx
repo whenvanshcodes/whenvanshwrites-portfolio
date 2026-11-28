@@ -1,0 +1,5 @@
+import {ImageResponse} from 'next/og';
+import projects from '../../../data/project-defaults.json';
+export const size={width:1200,height:630};
+export const contentType='image/png';
+export default async function Image({params}:{params:Promise<{project:string}>}){const {project}=await params;const p=projects.find(x=>x.id===project);return new ImageResponse(<div style={{width:'100%',height:'100%',display:'flex',flexDirection:'column',justifyContent:'space-between',background:'#f6f9ff',color:'#101c32',padding:70}}><div style={{display:'flex',fontSize:24,letterSpacing:3}}>VB. / THE CURIOUS OPERATOR</div><div style={{display:'flex',flexDirection:'column',gap:24}}><div style={{display:'flex',fontSize:24,color:'#2359d7'}}>CASE STUDY / {p?.number||'00'} / {p?.tag||'SELECTED WORK'}</div><div style={{display:'flex',fontSize:72,fontWeight:600,lineHeight:1.05}}>{p?.title||'Selected work'}</div></div><div style={{display:'flex',fontSize:24,borderTop:'1px solid #d8e2f0',paddingTop:24}}>VANSH BHATI · ANALYST / BUILDER / WRITER</div></div>,size)}

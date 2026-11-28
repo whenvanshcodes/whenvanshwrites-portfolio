@@ -1,9 +1,10 @@
 export const dynamic = 'force-dynamic';
 import { json, isOwner, sameOrigin, supabaseAdmin } from '../../../lib/portfolio-api';
-import { contentOverrides, validateContent } from '../../../lib/portfolio-content';
+import { contentOverrides, publicOverrides, validateContent } from '../../../lib/portfolio-content';
 
-export async function GET() {
-  return json({ content: await contentOverrides() });
+export async function GET(request?: Request) {
+  const content = await contentOverrides();
+  return json({ content: request && await isOwner(request) ? content : publicOverrides(content) });
 }
 
 export async function PUT(request: Request) {

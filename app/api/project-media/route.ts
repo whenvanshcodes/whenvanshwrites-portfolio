@@ -7,10 +7,11 @@ import {
   clean,
   imageType,
 } from '../../../lib/portfolio-api';
-import { resolvedPortfolio } from '../../../lib/portfolio-content';
+import { resolvedPortfolio, privateProjectIds } from '../../../lib/portfolio-content';
 import previews from '../../../data/project-previews.json';
 
-export async function GET() {
+export async function GET(request?:Request) {
+  const owner = request ? await isOwner(request) : false;
   const supabase = supabaseAdmin();
   const [mediaRes, hiddenRes] = await Promise.all([
     supabase
@@ -22,7 +23,7 @@ export async function GET() {
 
   const hidden = new Set((hiddenRes.data || []).map(p => p.key.slice('media:hidden:'.length)));
   const screenshots = [
-    ...(mediaRes.data || []).map((p: any) => ({
+    ...(mediaRes.data || []).filter(p => owner || !privateProjectIds.has(p.project_id)).map((p: any) => ({
       ...p,
       kind: 'screenshot',
       url: '/api/project-media/' + p.id,

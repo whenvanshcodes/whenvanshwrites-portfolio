@@ -27,9 +27,9 @@ body.driving #rally-mini svg{height:60px}
 body.driving #park-enter{bottom:110px;max-width:calc(100% - 32px)}
 body.driving #race-banner{top:50%;left:50%;max-width:85%;white-space:normal;font-size:26px}
 body.driving .practice-guide{position:absolute;top:calc(100% + 14px);left:14px;width:min(260px,calc(100vw - 180px));max-height:145px;overflow:auto;margin:0;padding:12px;background:var(--paper,#fbfaee);border:1px solid var(--line);border-radius:10px;z-index:9;font-size:11px}
-/* The invitation is before the illustration, so driving never requires a scroll. */
-body:not(.professional-mode):not(.driving) .world-main>.drive-hud{grid-row:3;padding:9px 14px}
-body:not(.professional-mode):not(.driving) .world-main>.viewport{grid-row:4}
+/* The premium map uses the illustration before the compact driving toolbar. */
+body:not(.professional-mode):not(.driving) .world-main>.drive-hud{grid-row:4;padding:9px 14px}
+body:not(.professional-mode):not(.driving) .world-main>.viewport{grid-row:3}
 body:not(.professional-mode):not(.driving) .drive-idle strong{font-size:19px}
 body:not(.professional-mode):not(.driving) #start-driving{font-size:13px;min-height:44px;padding:8px 14px;border:1px solid var(--line);border-radius:10px}
 @media(min-width:701px){body:not(.professional-mode):not(.driving) .world-main>.viewport{height:clamp(450px,72dvh,820px);max-height:none;aspect-ratio:auto}}

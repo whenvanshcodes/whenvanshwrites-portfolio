@@ -281,8 +281,8 @@ const req = (method, b, auth = false, origin = 'https://lab.test') => {
   console.log('PASS owner-only reasoning notes, length validation, timestamp and persistence');
 
   const previews = (await (await media.GET()).json()).screenshots.filter(s => s.kind === 'preview');
-  assert.equal(previews.length, 12);
-  assert(previews.every(s => s.url.startsWith('/project-previews/') && s.note));
+  assert.equal(previews.length, 16);
+  assert(previews.every(s => (s.url.startsWith('/project-previews/') || s.url.startsWith('https://raw.githubusercontent.com/whenvanshcodes/WVL/')) && s.note));
 
   const previewId = previews[0].id;
   authUser = null;
@@ -292,7 +292,7 @@ const req = (method, b, auth = false, origin = 'https://lab.test') => {
   assert(!(await (await media.GET()).json()).screenshots.some(s => s.id === previewId));
   assert.equal(objects.size, 0);
 
-  console.log('PASS 12 bundled previews, labelled metadata, owner-only hiding and uploaded screenshot preservation');
+  console.log('PASS 16 bundled previews, labelled metadata, owner-only hiding and uploaded screenshot preservation');
   console.log('PASS owner permissions, content validation/persistence, PM archive, safe dynamic resume, screenshot upload/list/serve/delete and image rejection');
 })().catch(e => {
   console.error(e);
