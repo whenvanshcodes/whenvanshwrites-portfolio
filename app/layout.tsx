@@ -36,6 +36,7 @@ export default function RootLayout({
         <link rel="stylesheet" href="/portfolio-theme.css"/>
         <link rel="stylesheet" href="/entry-editorial.css"/>
         <link rel="stylesheet" href="/premium-v2.css"/>
+        <link rel="stylesheet" href="/release.css"/>
               <script
           type="text/javascript"
           dangerouslySetInnerHTML={{
