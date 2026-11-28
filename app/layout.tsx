@@ -1,15 +1,13 @@
 import type { Metadata } from "next";
 import "./globals.css";
+import PublicDirectory from "../components/public-directory";
+import AskVB from "../components/ask-vb";
 
 export const metadata: Metadata = {
   title: "Vansh Bhati — The Curious Operator",
   description: "Data analysis, business analysis and practical solutions for startups. Explore Vansh Bhati’s work and illustrated village.",
-  metadataBase: new URL(
-    process.env.NEXT_PUBLIC_SITE_URL ||
-      (process.env.VERCEL_PROJECT_PRODUCTION_URL
-        ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
-        : 'https://whenvanshcodes.is-a.dev')
-  ),
+  metadataBase: new URL('https://whenvanshcodes.is-a.dev'),
+  verification: {google: process.env.GOOGLE_SITE_VERIFICATION},
   openGraph: {title:'Vansh Bhati — The Curious Operator',description:'Data analysis, business analysis and practical solutions for startups.',type:'website',images:[{url:'/portfolio-preview.png',width:1200,height:630,alt:'Vansh Bhati’s illustrated portfolio village'}]},
   twitter: {card:'summary_large_image',title:'Vansh Bhati — The Curious Operator',description:'Data analysis, business analysis and practical solutions for startups.',images:['/portfolio-preview.png']},
   icons: {
@@ -49,7 +47,7 @@ export default function RootLayout({
           }}
         />
       </head>
-      <body className="antialiased">{children}</body>
+      <body className="antialiased">{children}<PublicDirectory/><AskVB/></body>
     </html>
   );
 }
