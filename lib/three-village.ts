@@ -1,7 +1,7 @@
 /** Three.js world renderer, sharing destinations and coordinates with the existing simulation. */
 import * as T from 'three';
 import {makeScene,makeInterior,destinations,cameraBasis,type Camera,type Vec} from './village-diorama';
-import {roadPose,checkpoints,type DriveState} from './village-drive';
+import {roadPose,trafficPose,checkpoints,type DriveState} from './village-drive';
 const isMobile=()=>matchMedia('(max-width:700px)').matches;
 function texture(kind:'grass'|'water'){
  const c=document.createElement('canvas');c.width=c.height=128;const ctx=c.getContext('2d')!,data=ctx.createImageData(128,128);
@@ -59,10 +59,10 @@ export function createThreeVillage(canvas:HTMLCanvasElement){
   if(night!==lastNight||last===0){renderer.shadowMap.needsUpdate=true;lastNight=night;sky.color.set(night?0x7d9bc7:0xd8ecff);sky.groundColor.set(night?0x21352e:0x6c7861);sky.intensity=night?.65:1.15;sun.color.set(night?0x8dafff:0xffe4bd);sun.intensity=night?.8:2.15;mats.glass.emissiveIntensity=night?.65:0;car.head.intensity=night?16:0;car.light.emissiveIntensity=night?2:.4;}
   scene.fog=interior||!cam.perspective?null:new T.FogExp2(night?0x14233a:0xc5dbe9,weather?.021:.004);
   const dt=last?Math.min(.1,(time-last)/1000):0;last=time;if(motion){mats.waterNormal.offset.x=(time*.000014)%1;mats.waterNormal.offset.y=(time*.000007)%1;}
-  const p=drive||roadPose(motion?time*.00016:.4);car.root.position.set(p.x,!drive||drive.surface==='road'?.072:.012,p.z);car.root.rotation.y=p.heading;const speed=drive?.speed??2;for(const w of car.wheels)w.rotation.x+=speed*dt/.16;const turn=T.MathUtils.clamp(Math.atan2(Math.sin(p.heading-lastHeading),Math.cos(p.heading-lastHeading))*8,-.55,.55);lastHeading=p.heading;for(const w of car.steering)w.rotation.y=T.MathUtils.lerp(w.rotation.y,turn,.3);car.body.rotation.z=T.MathUtils.lerp(car.body.rotation.z,-turn*.12,.2);car.body.position.y=motion?Math.sin(time*.013)*Math.min(.012,speed*.0008)+Math.max(-.018,Math.min(.018,(drive?.rideHeight||0)*.18)):0;
+  const p=drive||trafficPose(motion?time*.00016:.4);car.root.position.set(p.x,!drive||drive.surface==='road'?.072:.012,p.z);car.root.rotation.y=p.heading;const speed=drive?.speed??2;for(const w of car.wheels)w.rotation.x+=speed*dt/.16;const turn=T.MathUtils.clamp(Math.atan2(Math.sin(p.heading-lastHeading),Math.cos(p.heading-lastHeading))*8,-.55,.55);lastHeading=p.heading;for(const w of car.steering)w.rotation.y=T.MathUtils.lerp(w.rotation.y,turn,.3);car.body.rotation.z=T.MathUtils.lerp(car.body.rotation.z,-turn*.12,.2);car.body.position.y=motion?Math.sin(time*.013)*Math.min(.012,speed*.0008)+Math.max(-.018,Math.min(.018,(drive?.rideHeight||0)*.18)):0;
   const place=destinations.find(d=>d.id===parking);marker.visible=!!(drive&&place);if(place)marker.position.set(place.x,0,place.z);gate.visible=!!(drive&&!drive.finished&&['rally','trial','hunt'].includes(drive.mode));if(gate.visible&&drive){const c=checkpoints[drive.checkpoint];gate.position.set(c[0],.12,c[1]);}
   for(let i=0;i<pedestrians.length;i++){const p=roadPose((motion?time*.000045:0)+i*1.1,1.8);pedestrians[i].position.set(p.x,.02+Math.sin(time*.005+i)*.025,p.z);pedestrians[i].rotation.y=p.heading;}
-  const other=roadPose((motion?time*.00009:0)+2.2,-.45);traffic.root.position.set(other.x,.02,other.z);traffic.root.rotation.y=other.heading;for(const wheel of traffic.wheels)wheel.rotation.x+=dt*8;
+  const other=trafficPose((motion?time*.00009:0)+2.2,-.45);traffic.root.position.set(other.x,.02,other.z);traffic.root.rotation.y=other.heading;for(const wheel of traffic.wheels)wheel.rotation.x+=dt*8;
   if(++frames%(isMobile()?18:10)===0)renderer.shadowMap.needsUpdate=true;
   renderer.render(scene,camera);
  }
