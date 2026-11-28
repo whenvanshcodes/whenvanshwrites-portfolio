@@ -37,3 +37,25 @@ export function advanceDrive(previous:DriveState,input:DriveInput,dt:number):Dri
  if(['rally','trial','hunt'].includes(s.mode)){const gate=checkpoints[s.checkpoint];if(Math.hypot(s.x-gate[0],s.z-gate[1])<2.8){s.checkpoint++;if(s.checkpoint===checkpoints.length){s.checkpoint=0;s.lap++;if(s.lap>=s.targetLaps){s.finished=true;s.vx=s.vz=s.speed=0;}}}}
  return s;
 }
+
+/** Ambient traffic follows a curved main-road route; player vehicles receive priority. */
+export type TrafficState={angle:number;speed:number};
+export function advanceTraffic(state:TrafficState,dt:number,obstacles:readonly {x:number;z:number}[]=[]):TrafficState{
+ dt=Math.max(0,Math.min(.1,dt));const p=trafficPose(state.angle,-.42),ahead=trafficPose(state.angle+.06,-.42);
+ const curvature=Math.abs(Math.atan2(Math.sin(ahead.heading-p.heading),Math.cos(ahead.heading-p.heading)));
+ const target=obstacles.some(o=>Math.hypot(ahead.x-o.x,ahead.z-o.z)<2.8||Math.hypot(p.x-o.x,p.z-o.z)<1.8)?0:Math.max(.035,.20-curvature*.35);
+ const speed=state.speed+(target-state.speed)*(1-Math.exp(-dt*(target===0?9:3)));
+ return {angle:(state.angle+speed*dt)%TAU,speed};
+}
+
+/** Route guide over the connected street graph. Endpoints are approached off the
+ * street only through the final parking leg, outside the building collider. */
+export function routeTo(x:number,z:number,dx:number,dz:number):{x:number;z:number}[]{
+ const nodes=new Map<string,{x:number;z:number;links:Map<string,number>}>(),key=(a:number,b:number)=>a+','+b;
+ for(const road of roads){for(const [a,b] of road){const k=key(a,b);if(!nodes.has(k))nodes.set(k,{x:a,z:b,links:new Map()});}for(let i=1;i<road.length;i++){const [ax,az]=road[i-1],[bx,bz]=road[i],a=key(ax,az),b=key(bx,bz),length=Math.hypot(ax-bx,az-bz);nodes.get(a)!.links.set(b,length);nodes.get(b)!.links.set(a,length);}}
+ const closest=(a:number,b:number)=>[...nodes.entries()].sort(([,u],[,v])=>Math.hypot(u.x-a,u.z-b)-Math.hypot(v.x-a,v.z-b))[0][0];
+ const from=closest(x,z),to=closest(dx,dz),dist=new Map<string,number>([[from,0]]),prev=new Map<string,string>(),remaining=new Set(nodes.keys());
+ while(remaining.size){const next=[...remaining].sort((a,b)=>(dist.get(a)??Infinity)-(dist.get(b)??Infinity))[0];if(next===to||!Number.isFinite(dist.get(next)))break;remaining.delete(next);for(const [n,w] of nodes.get(next)!.links){const d=dist.get(next)!+w;if(d<(dist.get(n)??Infinity)){dist.set(n,d);prev.set(n,next);}}}
+ const path=[to];while(path[0]!==from&&prev.has(path[0]))path.unshift(prev.get(path[0])!);if(path[0]!==from)return[];const end=nodes.get(to)!;const d=Math.hypot(dx-end.x,dz-end.z)||1,px=dx+(end.x-dx)*Math.min(1,2.9/d),pz=dz+(end.z-dz)*Math.min(1,2.9/d);
+ return [{x,z},...path.map(k=>({x:nodes.get(k)!.x,z:nodes.get(k)!.z})),{x:px,z:pz}];
+}
