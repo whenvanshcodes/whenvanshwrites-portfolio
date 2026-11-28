@@ -1,18 +1,19 @@
+import {ROAD_X,ROAD_Z} from './village-drive.ts';
 /** Procedural WebGL diorama. No external models, network textures, or rendering dependency. */
 export type Vec=[number,number,number];
-export type Camera={azimuth:number;elevation:number;zoom:number;target:Vec};
+export type Camera={azimuth:number;elevation:number;zoom:number;target:Vec;perspective?:number};
 export const initialCamera:Camera={azimuth:Math.PI*.25,elevation:.76,zoom:1,target:[0,0,0]};
 export const destinations=[
- {id:'founder',name:'Founder’s desk',kind:'GLASS OFFICE',x:-8,z:-5},
+ {id:'founder',name:'Founder’s desk',kind:'GLASS OFFICE',x:-7.6,z:-4.3},
  {id:'data',name:'Data greenhouse',kind:'DATA LAB',x:0,z:-7},
- {id:'observatory',name:'Observatory',kind:'IDEAS',x:8,z:-6},
- {id:'workshop',name:'Skills workshop',kind:'STUDIO',x:-9,z:3},
+ {id:'observatory',name:'Observatory',kind:'IDEAS',x:7,z:-4.8},
+ {id:'workshop',name:'Skills workshop',kind:'STUDIO',x:-8.3,z:2.6},
  {id:'best',name:'Best Work Village',kind:'SELECTED WORK',x:0,z:0},
  {id:'music',name:'Music Village',kind:'RECORD SHOP',x:6,z:1},
- {id:'game',name:'Rally garage',kind:'DRIVE & RACE',x:10,z:6},
- {id:'book',name:'Book nook',kind:'LIBRARY',x:-5,z:7},
- {id:'writing',name:'Writing hut',kind:'WORDS',x:1,z:8},
- {id:'photo',name:'Camera cabin',kind:'GALLERY',x:-11,z:-1},
+ {id:'game',name:'Rally garage',kind:'DRIVE & RACE',x:11.9,z:6.8},
+ {id:'book',name:'Book nook',kind:'LIBRARY',x:-4.7,z:5.6},
+ {id:'writing',name:'Writing hut',kind:'WORDS',x:1,z:6.4},
+ {id:'photo',name:'Camera cabin',kind:'GALLERY',x:-13,z:-3},
  {id:'resume',name:'Resume station',kind:'JOURNEY',x:7,z:10},
  {id:'creator',name:'Creator studio',kind:'CREATIVE WORK',x:-1,z:-11},
 ] as const;
@@ -51,14 +52,41 @@ function building(m:Mesh,id:string,x:number,z:number){const w=id==='best'?4.5:2.
 function tree(m:Mesh,x:number,z:number,s=1){m.prism(x,.02,z,.10*s,.65*s,wood,6);m.prism(x,.38*s,z,.53*s,.9*s,mint,8,.12);m.prism(x,.75*s,z,.4*s,.75*s,rgb('467a68'),8,.08);}
 export function makeScene(){const m=new Mesh();
  m.prism(0,-1.7,0,15.5,1.2,rgb('425b67'),48,.98,.92);m.prism(0,-.5,0,15.4,.5,rgb('a7bead'),48,1,.92);m.prism(0,-.01,0,15.4,.024,rgb('c0d6bd'),48,1,.92);
- ring(m,11,9,2.1,rgb('b5c2b8'),.031);ring(m,11,9,1.45,road,.042);for(let i=0;i<44;i++){const t=i*2*Math.PI/44;const a:Vec=[11*Math.cos(t),.053,9*Math.sin(t)],b:Vec=[11*Math.cos(t+.065),.053,9*Math.sin(t+.065)];m.segment(a,b,.06,white);}
+ ring(m,ROAD_X,ROAD_Z,2.1,rgb('b5c2b8'),.031);ring(m,ROAD_X,ROAD_Z,1.45,road,.042);for(let i=0;i<44;i++){const t=i*2*Math.PI/44;const a:Vec=[ROAD_X*Math.cos(t),.053,ROAD_Z*Math.sin(t)],b:Vec=[ROAD_X*Math.cos(t+.065),.053,ROAD_Z*Math.sin(t+.065)];m.segment(a,b,.06,white);}
  const river:Vec[]=[[-15,.042,-3],[-11,.042,-3.3],[-8,.042,-1.8],[-5,.042,-1.2],[-2,.042,2],[1,.042,4],[4,.042,4.5],[7,.042,7],[11,.042,9]];for(let i=1;i<river.length;i++){m.segment(river[i-1],river[i],1.45,rgb('5f9fc6'));m.segment([river[i-1][0],.05,river[i-1][2]-.27],[river[i][0],.05,river[i][2]-.27],.14,rgb('a2d4dd'));}
+ // River crossings have raised decks aligned with the playable road surface.
+ for(let i=0;i<96;i++){const t=i*Math.PI*2/96,nt=(i+1)*Math.PI*2/96;const x=ROAD_X*Math.cos(t),z=ROAD_Z*Math.sin(t);if((x<-9&&z>-5&&z<0)||(x>5&&z>5)){m.segment([x,.068,z],[ROAD_X*Math.cos(nt),.068,ROAD_Z*Math.sin(nt)],1.45,road);}}
  for(const d of destinations)building(m,d.id,d.x,d.z);
- for(let i=0;i<58;i++){const t=i*2.399963,r=4+((i*19)%100)/100*10;const x=Math.cos(t)*r,z=Math.sin(t)*r*.86;if(destinations.some(d=>Math.hypot(d.x-x,d.z-z)<2.1))continue;tree(m,x,z,.65+(i%5)*.1);}
+ for(let i=0;i<58;i++){const t=i*2.399963,r=4+((i*19)%100)/100*10;const x=Math.cos(t)*r,z=Math.sin(t)*r*.86;if(destinations.some(d=>Math.hypot(d.x-x,d.z-z)<2.1)||Math.abs(Math.hypot(x/ROAD_X,z/ROAD_Z)-1)<.15)continue;tree(m,x,z,.65+(i%5)*.1);}
  for(let i=0;i<14;i++){const t=i*Math.PI*2/14,x=Math.cos(t)*12.1,z=Math.sin(t)*10.1;m.prism(x,.02,z,.055,.88,navy,6);m.box(x,.88,z,.19,.15,.19,amber,1);}
- m.box(-6,.08,-1.7,2.5,.23,1.2,wood);m.box(7,.08,7,1.8,.23,1.5,wood);
+ m.box(-6,.08,-1.7,2.5,.23,1.2,wood);
  return new Float32Array(m.data);
 }
 export function cameraBasis(cam:Camera,aspect:number){const eye:Vec=[Math.cos(cam.azimuth)*Math.cos(cam.elevation),Math.sin(cam.elevation),Math.sin(cam.azimuth)*Math.cos(cam.elevation)];const right=unit(cross([0,1,0],eye)),up=unit(cross(eye,right));const halfH=18/cam.zoom/Math.min(1,aspect/.95);return {eye,right,up,halfH,halfW:halfH*aspect};}
 export function project(p:Vec,cam:Camera,aspect:number){const {right,up,halfH,halfW}=cameraBasis(cam,aspect),d=sub(p,cam.target);return {x:.5+dot(d,right)/halfW/2,y:.5-dot(d,up)/halfH/2};}
-export function interpolate(a:Camera,b:Camera,t:number):Camera{return {azimuth:a.azimuth+(b.azimuth-a.azimuth)*t,elevation:a.elevation+(b.elevation-a.elevation)*t,zoom:a.zoom+(b.zoom-a.zoom)*t,target:mix(a.target,b.target,t)};}
+export function interpolate(a:Camera,b:Camera,t:number):Camera{return {azimuth:a.azimuth+(b.azimuth-a.azimuth)*t,elevation:a.elevation+(b.elevation-a.elevation)*t,zoom:a.zoom+(b.zoom-a.zoom)*t,target:mix(a.target,b.target,t),...((a.perspective!==undefined||b.perspective!==undefined)?{perspective:(a.perspective||0)+((b.perspective||0)-(a.perspective||0))*t}:{})};}
+
+export function drawCar(m:Mesh,x:number,z:number,heading:number,player=false){
+ const car=new Mesh(),paint:Vec=player?[.20,.65,.92]:[.23,.43,.9];
+ car.box(0,.08,0,.46,.19,.82,paint);car.box(0,.27,-.08,.37,.21,.42,[.12,.23,.36]);car.box(0,.45,-.08,.28,.05,.32,[.65,.86,.98]);
+ for(const a of [-1,1])for(const b of [-1,1])car.box(a*.24,.04,b*.25,.12,.17,.19,[.12,.16,.22]);
+ car.box(-.13,.17,.414,.10,.07,.025,[.93,.95,.82],1);car.box(.13,.17,.414,.10,.07,.025,[.93,.95,.82],1);
+ car.box(-.13,.15,-.414,.10,.07,.025,[.95,.24,.19],1);car.box(.13,.15,-.414,.10,.07,.025,[.95,.24,.19],1);
+ const co=Math.cos(heading),si=Math.sin(heading);
+ for(let i=0;i<car.data.length;i+=7){const a=car.data[i],b=car.data[i+2];m.data.push(x+a*co+b*si,car.data[i+1],z-a*si+b*co,...car.data.slice(i+3,i+7));}
+}
+export function makeInterior(id:string){
+ const m=new Mesh(),floor=rgb('c5d2d2'),panel=rgb('a9b9c9'),dark=rgb('314b69'),light=rgb('e5edf2');
+ m.box(0,-.12,0,7,.2,5.8,floor);m.box(0,.08,-2.85,7,3.1,.16,panel);m.box(-3.42,.08,0,.16,3.1,5.8,panel);
+ for(let i=0;i<6;i++)m.box(-2.9+i*1.15,.1,0,.04,.015,5.5,dark);
+ m.box(1.1,1.05,-2.72,2.8,1.65,.08,glass,1);m.box(1.1,1.83,-2.62,.05,1.65,.05,light);
+ const desk=(x:number,z:number)=>{m.box(x,.72,z,2.1,.13,1,wood);for(const a of [-1,1])for(const b of [-1,1])m.box(x+a*.85,.1,z+b*.36,.13,.62,.13,dark);};
+ if(['book','writing'].includes(id)){for(let k=0;k<3;k++){m.box(-2.6, .2+k*.86,-1.8,1.3,.1,1,dark);for(let j=0;j<6;j++)m.box(-3.12+j*.18,.3+k*.86,-1.8,.12,.58,.4,j%2?mint:blue);}desk(.5,-.8);m.box(.5,.85,-.7,.8,.06,.5,light);}
+ else if(id==='music'){for(let i=0;i<4;i++){m.box(-2.6+i*1.6,.25,-1.85,1.3,.9,.6,dark);m.box(-2.6+i*1.6,1.15,-1.85,1.1,.1,.55,mint);m.prism(-2.6+i*1.6,1.25,-1.85,.4,.04,navy,24);}desk(.5,.8);m.prism(.5,.9,.8,.34,.05,navy,24);}
+ else if(id==='photo'||id==='creator'){for(let i=0;i<4;i++){m.box(-2.6+i*1.65,1.1,-2.66,1.25,1,.07,dark);m.box(-2.6+i*1.65,1.2,-2.57,1.05,.8,.05,i%2?mint:blue);}}
+ else if(id==='observatory'){m.prism(0,.15,0,.8,.75,navy,16);m.box(0,.9,0,2.5,.55,.65,blue);m.box(1.4,1.04,0,.3,.3,.45,glass,1);}
+ else if(id==='game'){drawCar(m,0,0,.45,true);m.box(-2,.15,-1.4,1,.9,.7,dark);}
+ else if(id==='data'){for(let i=0;i<4;i++){m.box(-2+i*1.25,.15,-1.2,1,.4,1,dark);m.box(-2+i*1.25,.55,-1.2,.2,.2+i*.25,.2,mint,1);}}
+ else{desk(0,-.9);m.box(0,.85,-.95,1.15,.65,.12,dark);m.box(0,.91,-.87,.94,.48,.03,glass,1);m.box(-2,.2,1.1,1,.7,1,blue);}
+ return new Float32Array(m.data);
+}

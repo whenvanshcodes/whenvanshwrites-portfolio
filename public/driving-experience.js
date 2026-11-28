@@ -12,6 +12,7 @@ resize=function(){
 };
 const viewportBeginDriving=beginDriving;
 beginDriving=function(...args){
+ if(document.body.classList.contains("village-immersive")){window.dispatchEvent(new Event("lab:drive-3d"));return;}
  if(!driving){drivingReturn={scroll:window.scrollY,x:view.x,y:view.y,zoom:view.zoom,trigger:document.activeElement};}
  document.documentElement.classList.add('driving-session');
  viewportBeginDriving(...args);
