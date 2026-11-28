@@ -1,0 +1,1 @@
+import Link from 'next/link';import Desktop from '../../components/vb-desktop';export const metadata={title:'VB OS | Interactive portfolio desktop',alternates:{canonical:'/os'}};export default function Page(){return <main className="public-library"><Link href="/">Home</Link><h1>VB OS</h1><Desktop/></main>;}
