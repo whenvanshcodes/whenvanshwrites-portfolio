@@ -1,2 +1,3 @@
-:root,.entry-gate,.experience-loading,.folio-editorial,.admin-vansh{--fe-paper:#f5f1e7;--fe-ink:#26372c;--fe-muted:#596658;--fe-line:#cfcbbd;--fe-accent:#45634c;--fe-sage:#dce4d3;--fe-blue:#e7e1d3;--fe-raised:#fffaf0}
-body.night,.folio-night{--fe-paper:#202722;--fe-ink:#f3ead8;--fe-muted:#b7c2a9;--fe-line:#485447;--fe-accent:#dbc38d;--fe-sage:#303f32;--fe-blue:#303a32;--fe-raised:#28332b}
+/* Brand palette: white and cobalt by day; near-black and electric blue at night. */
+:root,.entry-gate,.experience-loading,.folio-editorial,.admin-vansh{--fe-paper:#f6f9ff;--fe-ink:#101c32;--fe-muted:#53647d;--fe-line:#d8e2f0;--fe-accent:#2359d7;--fe-sage:#e8f0ff;--fe-blue:#edf4ff;--fe-raised:#ffffff}
+body.night,.folio-night{--fe-paper:#080d17;--fe-ink:#f3f6ff;--fe-muted:#a6b6ce;--fe-line:#24344d;--fe-accent:#79aaff;--fe-sage:#122442;--fe-blue:#101d31;--fe-raised:#121b2b}

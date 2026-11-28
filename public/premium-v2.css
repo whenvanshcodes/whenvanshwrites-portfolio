@@ -27,3 +27,25 @@
 @media(hover:hover){.entry-gate .entry-path:hover{transform:perspective(1000px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) translateY(-5px)}}
 .premium-case-page{min-height:100vh}.premium-case-page .folio-introduction h1{font-size:clamp(38px,7vw,86px);line-height:1.05}.premium-case-page .folio-case-images figure{margin:0}.premium-case-page .folio-case-images img{display:block;width:100%;height:auto;border:1px solid var(--fe-line);border-radius:12px}.premium-case-page figcaption{font-size:12px;color:var(--fe-muted);margin:8px 0 24px}.premium-case-links{display:flex;gap:20px;flex-wrap:wrap;padding:24px 0 48px}
 .premium-village-tools[open]{max-height:65vh;overflow:auto}.premium-map-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:5px;padding:9px;border-radius:8px;background:var(--fe-sage)}.premium-map-grid button{border:1px solid var(--fe-line);border-radius:6px;background:var(--fe-raised);font-size:11px;text-decoration:none;margin:0;padding:7px 4px}
+.entry-gate,.folio-editorial{background:radial-gradient(ellipse at 88% 3%,var(--fe-sage),transparent 44%),var(--fe-paper)}
+.entry-intro h1,.entry-path strong,.folio-introduction h1,.folio-introduction h2,.folio-section-title h2,.folio-modal h2{font-family:'DM Sans',sans-serif!important;font-weight:650!important;letter-spacing:-.055em}
+.entry-intro h1{font-size:clamp(42px,5.4vw,76px)!important;line-height:1.02;margin:12px 0 15px}
+.entry-intro{margin-top:clamp(22px,4vh,44px);margin-bottom:20px}
+.entry-gate .entry-path{min-height:280px;padding:20px 22px;border-radius:16px;background:var(--fe-raised);box-shadow:0 8px 32px #274c7910}
+.entry-gate .entry-world{background:linear-gradient(135deg,var(--fe-raised),var(--fe-sage))}
+.premium-portal-art{height:clamp(95px,15vh,155px);filter:drop-shadow(0 10px 12px #204b801a)}
+.entry-path strong{font-size:clamp(26px,3vw,36px)!important}
+.entry-path p{margin:6px 0 12px}.entry-route{padding-top:12px}
+.folio-night .portal-window{fill:#bfe4ff;filter:none}
+.folio-editorial .folio-project-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+.folio-editorial .folio-project:first-child{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);grid-template-rows:auto auto 1fr;column-gap:28px;align-items:start;padding:18px;border:1px solid var(--fe-line);border-radius:18px;background:var(--fe-raised)}
+.folio-editorial .folio-project:first-child .folio-project-image{grid-column:1;grid-row:1/4;height:clamp(220px,28vw,350px);margin:0}
+.folio-editorial .folio-project:first-child .folio-project-meta{grid-column:2;grid-row:1}
+.folio-editorial .folio-project:first-child h3{grid-column:2;grid-row:2;font-size:clamp(25px,3vw,42px)}
+.folio-editorial .folio-project:first-child p{grid-column:2;grid-row:3}
+.folio-introduction h1{font-size:clamp(50px,8vw,118px)!important}
+.folio-intro-bottom h2{font-size:clamp(24px,4vw,48px)!important;line-height:1.1}
+.premium-pro-identity{display:flex;gap:12px;align-items:center;margin:16px 0;color:var(--fe-muted);font-size:13px}
+.premium-pro-identity img{width:48px;height:48px;object-fit:cover;object-position:center 25%;border-radius:12px;background:var(--fe-sage);border:1px solid var(--fe-line)}
+.premium-pro-identity strong{display:block;color:var(--fe-ink)}
+@media(max-width:650px){.entry-gate{padding:18px 16px}.entry-intro{margin:18px 0}.entry-intro h1{font-size:clamp(34px,9vw,54px)!important}.entry-gate .entry-path{display:grid;grid-template-columns:minmax(0,1fr) 104px;grid-template-rows:auto auto auto auto;min-height:0;padding:15px;gap:6px}.entry-path-number{grid-column:1/-1}.entry-path .premium-portal-art{grid-column:2;grid-row:2/4;height:90px}.entry-path strong{grid-column:1;grid-row:2;font-size:26px!important;margin:0}.entry-path p{grid-column:1;grid-row:3;font-size:12px;margin:0}.entry-path .entry-route{grid-column:1/-1;grid-row:4;margin:0}.entry-paths{gap:10px;grid-template-columns:1fr}.folio-editorial .folio-project-grid{grid-template-columns:1fr;gap:16px}.folio-editorial .folio-project:first-child{display:block;padding:12px}.folio-editorial .folio-project:first-child .folio-project-image{height:190px}.folio-editorial .folio-project:first-child h3{font-size:25px}.folio-introduction h1{font-size:clamp(45px,12vw,72px)!important}}

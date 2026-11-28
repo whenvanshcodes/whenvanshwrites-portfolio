@@ -1,0 +1,78 @@
+/* Cabinet-like map experience, with controls in normal flow instead of floating over the artwork. */
+body #portfolio-root{--map-gutter:258px}
+body #portfolio-root .world-header h2{font-family:'DM Sans',sans-serif;font-size:clamp(25px,3.1vw,44px);font-weight:650;letter-spacing:-.045em}
+body #portfolio-root .world-header .eyebrow{color:var(--fe-accent);font-size:10px;letter-spacing:1.8px}
+body #portfolio-root .viewport{background:radial-gradient(ellipse at 50% 40%,var(--fe-sage),var(--fe-paper));border:1px solid var(--fe-line);box-shadow:0 12px 35px #223b6810;isolation:isolate}
+body.night #portfolio-root #world-art{filter:brightness(.86) saturate(.86)}
+body #portfolio-root .landmark-plaque{background:var(--fe-raised);border:1px solid var(--fe-line);box-shadow:0 3px 8px #11182722;border-radius:12px}
+body #portfolio-root .landmark-plaque b{color:var(--fe-accent)}
+body #portfolio-root .profile{backdrop-filter:none}
+body #portfolio-root dialog::backdrop{backdrop-filter:none;background:#050b16b0}
+body #portfolio-root .destination-nav{display:flex;align-items:center;gap:8px}
+body #portfolio-root .destination-nav>p,body #portfolio-root .destination-nav label>span{display:none}
+body #portfolio-root .destination-nav .destination-start,body #portfolio-root .destination-nav label,body #portfolio-root .destination-nav .view-switch{min-height:44px;border-radius:10px;flex:1;margin:0;white-space:nowrap}
+body #portfolio-root .destination-nav label{padding:0 12px}
+body #portfolio-root .destination-nav .view-switch{flex:0 0 auto;padding-inline:14px}
+body:not(.driving) #portfolio-root .drive-hud{border:0;box-shadow:none;background:transparent;padding:0;min-height:0}
+body:not(.driving) #portfolio-root .drive-idle{justify-content:flex-start}
+body:not(.driving) #portfolio-root .drive-idle>div,body:not(.driving) #portfolio-root .drive-wheel{display:none}
+body:not(.driving) #portfolio-root #start-driving{min-height:44px;padding:8px 18px;border-radius:10px;background:var(--fe-accent);color:var(--fe-paper);font-weight:700;border:0}
+body #portfolio-root .world-bottom .map-guide{display:none}
+body #portfolio-root .world-bottom{justify-content:flex-end}
+body #portfolio-root .zoom-controls{border-radius:10px;box-shadow:none}
+body #portfolio-root .premium-village-tools{position:static;max-width:none;max-height:none;box-shadow:none;border-radius:12px;padding:12px 14px;overflow:visible}
+body #portfolio-root .premium-village-tools[open]{max-height:none}
+body #portfolio-root #premium-guide-slot{grid-row:5;grid-column:1;min-width:0}
+body #portfolio-root .world-caption{grid-row:6;grid-column:1}
+body #portfolio-root .world-caption .reason-switch{display:none}
+body #portfolio-root .world-caption .delight-links{gap:7px}
+body.driving #portfolio-root #premium-guide-slot{display:none}
+@media(min-width:701px){
+body:not(.professional-mode):not(.driving) #portfolio-root .world-main{margin-left:258px;width:calc(100% - 258px);padding:22px clamp(16px,2vw,34px);grid-template-columns:minmax(0,1fr) auto;grid-template-rows:auto auto minmax(360px,1fr) auto auto auto;gap:12px}
+body:not(.driving) #portfolio-root .world-header,body:not(.driving) #portfolio-root .destination-nav,body:not(.driving) #portfolio-root .viewport{grid-column:1/-1}
+body:not(.driving) #portfolio-root .viewport{aspect-ratio:17/11;max-height:calc(100svh - 205px);min-height:360px}
+body:not(.driving) #portfolio-root .drive-hud{grid-row:4;grid-column:1}
+body:not(.driving) #portfolio-root .world-bottom{grid-row:4;grid-column:2}
+body #portfolio-root #premium-guide-slot,body #portfolio-root .world-caption{grid-column:1/-1}
+body #portfolio-root .profile{width:226px;top:16px;bottom:16px;left:16px}
+body #portfolio-root .profile-head{padding:16px 16px 4px}
+body #portfolio-root .profile-scroll{padding:0 16px 16px}
+body #portfolio-root .portrait-wrap{margin:12px auto}
+body #portfolio-root .portrait-frame{height:148px;max-height:148px;overflow:hidden}
+body #portfolio-root .portrait{width:120px;max-height:148px;object-fit:contain}
+body #portfolio-root .profile-music-player{margin:8px 12px;padding:8px}
+body #portfolio-root .name-row h1{font-size:24px}
+body #portfolio-root .profile-tagline{font-size:14px}
+body #portfolio-root .profile-bio.secondary,body #portfolio-root .profile-scope,body #portfolio-root .profile-tags{display:none}
+body #portfolio-root .profile-foot{padding:10px;font-size:7px}
+body:not(.professional-mode) #portfolio-root>.word-footer{margin-left:258px;width:calc(100% - 258px)}
+}
+@media(max-width:700px){
+body:not(.professional-mode):not(.driving) #portfolio-root .world-main{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-rows:auto auto auto auto auto auto;padding:14px 12px 22px;gap:10px;min-height:0;height:auto;overflow:visible}
+body:not(.driving) #portfolio-root .world-header,body:not(.driving) #portfolio-root .destination-nav,body:not(.driving) #portfolio-root .viewport{grid-column:1/-1}
+body #portfolio-root .world-header h2{font-size:clamp(24px,6vw,31px)}
+body #portfolio-root .world-header .eyebrow{font-size:8px}
+body #portfolio-root .top-actions{gap:4px}
+body #portfolio-root .top-actions .round-button{width:32px;height:32px}
+body #portfolio-root .sky-toggle{min-width:32px;padding:5px}
+body #portfolio-root .sky-toggle>span:not(.sky-icon){display:none}
+body #portfolio-root .destination-nav{flex-wrap:wrap}
+body #portfolio-root .destination-nav .destination-start{font-size:11px;flex:0 0 auto;padding-inline:10px}
+body #portfolio-root .destination-nav label{flex:1;min-width:100px}
+body #portfolio-root .destination-nav .view-switch{font-size:11px;padding-inline:10px}
+body:not(.driving) #portfolio-root .viewport{height:clamp(300px,52svh,480px);min-height:0;max-height:none;aspect-ratio:auto;overflow:hidden;border-radius:14px}
+body:not(.driving) #portfolio-root .drive-hud{grid-column:1;grid-row:4}
+body:not(.driving) #portfolio-root .world-bottom{grid-column:2;grid-row:4;margin:0}
+body #portfolio-root #premium-guide-slot,body #portfolio-root .world-caption{grid-column:1/-1}
+body #portfolio-root .world-caption{padding:8px 0;margin:0}
+body #portfolio-root .world-caption .delight-links{display:flex;flex-wrap:wrap}
+body #portfolio-root .premium-map-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+body #portfolio-root .premium-map-grid button{min-height:44px;font-size:13px}
+body #portfolio-root .zoom-controls button{min-width:42px;min-height:42px}
+}
+@media(prefers-reduced-motion:reduce){body #portfolio-root .landmark-plaque{transition:none}}
+body #portfolio-root .premium-side-destinations{margin:14px 0;border-top:1px solid var(--fe-line);border-bottom:1px solid var(--fe-line)}
+body #portfolio-root .premium-side-destinations summary{padding:10px 0;cursor:pointer;font-weight:600;color:var(--fe-accent)}
+body #portfolio-root .profile-scroll .profile-music-player{margin:12px 0}
+body #portfolio-root .profile .passport-button,body #portfolio-root .profile .contact{min-height:44px}
+body #portfolio-root .sky-day-glow,body #portfolio-root .sky-night-glow{opacity:.55}
