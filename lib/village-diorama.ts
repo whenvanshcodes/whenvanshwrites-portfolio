@@ -1,4 +1,4 @@
-import {roads,buildings,roadDistance,riverPath} from './village-drive.ts';
+import {roads,buildings,roadDistance,riverPath,ROAD_HALF_WIDTH} from './village-drive.ts';
 /** Procedural WebGL diorama. No external models, network textures, or rendering dependency. */
 export type Vec=[number,number,number];
 export type Camera={azimuth:number;elevation:number;zoom:number;target:Vec;perspective?:number};
@@ -57,9 +57,9 @@ export function makeScene(){const m=new Mesh();
  const river:Vec[]=riverPath.map(([x,z])=>[x,.012,z]);
  for(let i=1;i<river.length;i++){m.segment(river[i-1],river[i],3.7,rgb('7a927a'));m.segment([river[i-1][0],.022,river[i-1][2]],[river[i][0],.022,river[i][2]],3.1,rgb('397fac'),2);}
  m.prism(-22,.025,22,5.2,.02,rgb('397fac'),38,1,.68,2);
- for(const path of roads)for(let i=1;i<path.length;i++){const a=path[i-1],b=path[i],p:Vec=[a[0],.04,a[1]],q:Vec=[b[0],.04,b[1]];m.segment(p,q,3,rgb('c4cdc4'));m.segment([p[0],.06,p[2]],[q[0],.06,q[2]],2.3,road);const length=Math.hypot(q[0]-p[0],q[2]-p[2]);for(let j=0;j<length;j+=1.5){const f=j/length,g=Math.min(1,(j+.65)/length);m.segment([p[0]+(q[0]-p[0])*f,.071,p[2]+(q[2]-p[2])*f],[p[0]+(q[0]-p[0])*g,.071,p[2]+(q[2]-p[2])*g],.07,white);}}
+ for(const path of roads)for(let i=1;i<path.length;i++){const a=path[i-1],b=path[i],p:Vec=[a[0],.04,a[1]],q:Vec=[b[0],.04,b[1]];m.segment(p,q,ROAD_HALF_WIDTH*2+.7,rgb('c4cdc4'));m.segment([p[0],.06,p[2]],[q[0],.06,q[2]],ROAD_HALF_WIDTH*2,road);const length=Math.hypot(q[0]-p[0],q[2]-p[2]);for(let j=0;j<length;j+=1.5){const f=j/length,g=Math.min(1,(j+.65)/length);m.segment([p[0]+(q[0]-p[0])*f,.071,p[2]+(q[2]-p[2])*f],[p[0]+(q[0]-p[0])*g,.071,p[2]+(q[2]-p[2])*g],.07,white);}}
  // Join road strips with rounded asphalt junctions, then connect destination approaches.
- for(const path of roads)for(const [x,z] of path){m.prism(x,.035,z,1.5,.015,rgb('c4cdc4'),20);m.prism(x,.056,z,1.15,.014,road,20);}
+ for(const path of roads)for(const [x,z] of path){m.prism(x,.035,z,ROAD_HALF_WIDTH+.35,.015,rgb('c4cdc4'),20);m.prism(x,.056,z,ROAD_HALF_WIDTH,.014,road,20);}
  for(const d of destinations){let px:number=d.x,pz:number=d.z,best=Infinity;for(const path of roads)for(let i=1;i<path.length;i++){const a=path[i-1],b=path[i],dx=b[0]-a[0],dz=b[1]-a[1],t=Math.max(0,Math.min(1,((d.x-a[0])*dx+(d.z-a[1])*dz)/(dx*dx+dz*dz))),x=a[0]+dx*t,z=a[1]+dz*t,dist=Math.hypot(x-d.x,z-d.z);if(dist<best){best=dist;px=x;pz=z;}}
  const direction=Math.atan2(pz-d.z,px-d.x),endX=d.x+Math.cos(direction)*2.5,endZ=d.z+Math.sin(direction)*2.5;m.segment([px,.045,pz],[endX,.045,endZ],1.4,rgb('88979a'));m.box(endX,.035,endZ,1.65,.03,1.55,rgb('77878e'));m.box(endX,.071,endZ,.08,.008,1.2,white);building(m,d.id,d.x,d.z);}
 
