@@ -67,5 +67,5 @@ export function createThreeVillage(canvas:HTMLCanvasElement){
   if(++frames%(isMobile()?18:10)===0)renderer.shadowMap.needsUpdate=true;
   renderer.render(scene,camera);
  }
- return {draw,project(p:Vec){v.set(...p).project(camera);return{x:(v.x+1)/2,y:(1-v.y)/2};},dispose(){scene.traverse(o=>{if(o instanceof T.Mesh)o.geometry.dispose();});const all=new Set<T.Material>();scene.traverse(o=>{if(o instanceof T.Mesh){for(const m of Array.isArray(o.material)?o.material:[o.material])all.add(m);}});all.forEach(m=>m.dispose());mats.grassMap.dispose();mats.waterNormal.dispose();contactTexture.dispose();guide.geometry.dispose();(guide.material as T.Material).dispose();renderer.dispose();}};
+ return {draw,setQuality(shadows:boolean){if(renderer.shadowMap.enabled!==shadows){renderer.shadowMap.enabled=shadows;renderer.shadowMap.needsUpdate=true;}},project(p:Vec){v.set(...p).project(camera);return{x:(v.x+1)/2,y:(1-v.y)/2};},dispose(){scene.traverse(o=>{if(o instanceof T.Mesh)o.geometry.dispose();});const all=new Set<T.Material>();scene.traverse(o=>{if(o instanceof T.Mesh){for(const m of Array.isArray(o.material)?o.material:[o.material])all.add(m);}});all.forEach(m=>m.dispose());mats.grassMap.dispose();mats.waterNormal.dispose();contactTexture.dispose();guide.geometry.dispose();(guide.material as T.Material).dispose();renderer.dispose();}};
 }
