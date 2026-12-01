@@ -1,0 +1,2 @@
+import Link from 'next/link';
+export default function PublicDirectory(){return <nav aria-label="Explore the personal website" className="public-directory">{[['About','/about'],['Work','/work'],['Writing','/writing'],['Photography','/photography'],['Book','/books/mannat-ka-dhaga'],['Village','/village'],['Lab','/lab'],['VB OS','/os'],['Recruiter','/recruiter']].map(([title,href])=><Link href={href} key={href}>{title}</Link>)}</nav>;}
