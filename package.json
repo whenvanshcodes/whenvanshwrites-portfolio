@@ -15,6 +15,7 @@
     "build:next": "node scripts/sync-next-markup.mjs && next build",
     "typecheck": "tsc --noEmit",
     "test:portfolio": "node tests/portfolio-content.cjs",
+    "test:village-steering": "node tests/village-steering.cjs",
     "setup:local": "node scripts/setup-next-local.mjs",
     "db:local": "node scripts/migrate-next-local.mjs",
     "test:game": "node tests/rally-engine.cjs"

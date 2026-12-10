@@ -23,7 +23,7 @@ export function advanceDrive(previous:DriveState,input:DriveInput,dt:number):Dri
  s.surface=waterAt(s.x,s.z)?'water':roadDistance(s.x,s.z)<ROAD_HALF_WIDTH?'road':'grass';const traction=s.surface==='road'?1:s.surface==='water'?.28:.8;
  if(input.gas||input.reverse)s.started=true;
  if(s.started)s.elapsed+=dt;
- const forward=Math.sin(s.heading)*s.vx+Math.cos(s.heading)*s.vz,steer=Number(input.left)-Number(input.right);
+ const forward=Math.sin(s.heading)*s.vx+Math.cos(s.heading)*s.vz,steer=Number(input.right)-Number(input.left);
  s.heading+=steer*dt*steeringRate(Math.abs(forward),forward<-.1||Math.abs(forward)<.1&&!!input.reverse,!!input.handbrake);
  const throttle=input.gas?1:input.reverse?-0.65:0,accel=(input.boost&&s.boost>0?10:6)*traction;
  s.vx+=Math.sin(s.heading)*throttle*accel*dt;s.vz+=Math.cos(s.heading)*throttle*accel*dt;

@@ -5,7 +5,7 @@ import AskVB from "../components/ask-vb";
 
 export const metadata: Metadata = {
   title: "Vansh Bhati — The Curious Operator",
-  description: "Data analysis, business analysis and practical solutions for startups. Explore Vansh Bhati’s work and illustrated village.",
+  description: "Vansh Bhati is an analyst, builder and writer. Explore selected work, product thinking, writing and an optional interactive 3D world.",
   metadataBase: new URL('https://whenvanshcodes.is-a.dev'),
   verification: {google: process.env.GOOGLE_SITE_VERIFICATION},
   openGraph: {title:'Vansh Bhati — The Curious Operator',description:'Data analysis, business analysis and practical solutions for startups.',type:'website',images:[{url:'/portfolio-preview.png',width:1200,height:630,alt:'Vansh Bhati’s illustrated portfolio village'}]},
@@ -37,6 +37,7 @@ export default function RootLayout({
         <link rel="stylesheet" href="/entry-editorial.css"/>
         <link rel="stylesheet" href="/premium-v2.css"/>
         <link rel="stylesheet" href="/release.css"/>
+        <link rel="stylesheet" href="/signature.css"/>
               <script
           type="text/javascript"
           dangerouslySetInnerHTML={{

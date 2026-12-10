@@ -1,4 +1,4 @@
-import {roads,buildings,roadDistance,riverPath,ROAD_HALF_WIDTH} from './village-drive.ts';
+import {roads,buildings,roadDistance,riverPath,ROAD_HALF_WIDTH,waterAt} from './village-drive.ts';
 /** Procedural WebGL diorama. No external models, network textures, or rendering dependency. */
 export type Vec=[number,number,number];
 export type Camera={azimuth:number;elevation:number;zoom:number;target:Vec;perspective?:number};
@@ -33,7 +33,7 @@ export class Mesh{
  roof(x:number,y:number,z:number,w:number,d:number,h:number,c:Vec){const a:Vec=[x-w/2,y,z-d/2],b:Vec=[x+w/2,y,z-d/2],cc:Vec=[x+w/2,y,z+d/2],dd:Vec=[x-w/2,y,z+d/2],r1:Vec=[x,y+h,z-d/2],r2:Vec=[x,y+h,z+d/2];this.quad(a,dd,r2,r1,c);this.quad(b,r1,r2,cc,c);this.tri(a,r1,b,c);this.tri(dd,cc,r2,c);}
 }
 const lightFrame=rgb('d7e4e7');
-const blue=rgb('537fbb'),glass=rgb('72b6c8'),white=rgb('e4e9e5'),mint=rgb('75b59b'),road=rgb('53677d'),wood=rgb('8e684a'),amber=rgb('fcd68d'),navy=rgb('233a57');
+const blue=rgb('537fbb'),glass=rgb('72b6c8'),white=rgb('e4e9e5'),mint=rgb('75b59b'),road=rgb('465b62'),wood=rgb('8e684a'),amber=rgb('fcd68d'),navy=rgb('233a57');
 function ring(mesh:Mesh,rx:number,rz:number,width:number,c:Vec,y:number){let prev:Vec=[rx,y,0];for(let i=1;i<=96;i++){const t=i*Math.PI*2/96;const next:Vec=[rx*Math.cos(t),y,rz*Math.sin(t)];mesh.segment(prev,next,width,c);prev=next;}}
 function windows(m:Mesh,x:number,z:number,w:number,h:number,d:number,colour=glass){for(let i=-1;i<=1;i++){m.box(x+i*w*.27,.65,z+d/2+.026,w*.19,h*.45,.035,colour,1);}m.box(x,.04,z+d/2+.05,w*.23,.64,.05,navy);}
 function building(m:Mesh,id:string,x:number,z:number){const w=id==='best'?4.5:2.5,d=id==='best'?3.4:2.25,h=id==='best'?2:1.55;
@@ -50,20 +50,22 @@ function building(m:Mesh,id:string,x:number,z:number){const w=id==='best'?4.5:2.
  else if(id==='resume'){m.roof(x,.2+h,z,w+.34,d+.32,.7,blue);m.box(x,.2,z+d/2+.7,w+.8,.13,1.4,road);windows(m,x,z,w,h,d);}
  else{m.roof(x,.2+h,z,w+.32,d+.27,.65,id==='writing'?rgb('765245'):blue);m.box(x-.8,1.9,z-.45,.26,.65,.28,wood);windows(m,x,z,w,h,d,amber);}
 }
-function tree(m:Mesh,x:number,z:number,s=1){m.prism(x,.02,z,.10*s,.65*s,wood,6);m.prism(x,.38*s,z,.53*s,.9*s,mint,8,.12);m.prism(x,.75*s,z,.4*s,.75*s,rgb('467a68'),8,.08);}
+function tree(m:Mesh,x:number,z:number,s=1){m.prism(x,.02,z,.12*s,.82*s,rgb('694a31'),7);m.prism(x,.50*s,z,.73*s,.88*s,rgb('276447'),9,.62,.82);m.prism(x,.91*s,z,.54*s,.73*s,rgb('377a4f'),9,.57,.78);m.prism(x,1.23*s,z,.34*s,.62*s,rgb('4d925c'),8,.38,.72);}
+function sunflower(m:Mesh,x:number,z:number,s=1){const petal=rgb('f5c244'),centre=rgb('543b24');m.prism(x,.02,z,.035,.34*s,rgb('3c7547'),6);for(let i=0;i<9;i++){const a=i*Math.PI*2/9,px=x+Math.cos(a)*.22*s,pz=z+Math.sin(a)*.22*s;m.prism(px,.34*s,pz,.13*s,.035,petal,10,.48,.72);}m.prism(x,.36*s,z,.13*s,.07,centre,12,.9,1);}
 export function makeScene(){const m=new Mesh();
- m.box(0,-.25,0,68,.25,62,rgb('9fbe94'),3);
+ m.box(0,-.25,0,68,.25,62,rgb('97b875'),3);
  // Meandering river, a lake and a connected district road network.
  const river:Vec[]=riverPath.map(([x,z])=>[x,.012,z]);
- for(let i=1;i<river.length;i++){m.segment(river[i-1],river[i],3.7,rgb('7a927a'));m.segment([river[i-1][0],.022,river[i-1][2]],[river[i][0],.022,river[i][2]],3.1,rgb('397fac'),2);}
- m.prism(-22,.025,22,5.2,.02,rgb('397fac'),38,1,.68,2);
+ for(let i=1;i<river.length;i++){m.segment(river[i-1],river[i],4.1,rgb('c6b887'));m.segment([river[i-1][0],.028,river[i-1][2]],[river[i][0],.028,river[i][2]],3.25,rgb('25a7a2'),2);}
+ m.prism(-22,.025,22,5.2,.02,rgb('25a7a2'),38,1,.68,2);
  for(const path of roads)for(let i=1;i<path.length;i++){const a=path[i-1],b=path[i],p:Vec=[a[0],.04,a[1]],q:Vec=[b[0],.04,b[1]];m.segment(p,q,ROAD_HALF_WIDTH*2+.7,rgb('c4cdc4'));m.segment([p[0],.06,p[2]],[q[0],.06,q[2]],ROAD_HALF_WIDTH*2,road);const length=Math.hypot(q[0]-p[0],q[2]-p[2]);for(let j=0;j<length;j+=1.5){const f=j/length,g=Math.min(1,(j+.65)/length);m.segment([p[0]+(q[0]-p[0])*f,.071,p[2]+(q[2]-p[2])*f],[p[0]+(q[0]-p[0])*g,.071,p[2]+(q[2]-p[2])*g],.07,white);}}
  // Join road strips with rounded asphalt junctions, then connect destination approaches.
  for(const path of roads)for(const [x,z] of path){m.prism(x,.035,z,ROAD_HALF_WIDTH+.35,.015,rgb('c4cdc4'),20);m.prism(x,.056,z,ROAD_HALF_WIDTH,.014,road,20);}
  for(const d of destinations){let px:number=d.x,pz:number=d.z,best=Infinity;for(const path of roads)for(let i=1;i<path.length;i++){const a=path[i-1],b=path[i],dx=b[0]-a[0],dz=b[1]-a[1],t=Math.max(0,Math.min(1,((d.x-a[0])*dx+(d.z-a[1])*dz)/(dx*dx+dz*dz))),x=a[0]+dx*t,z=a[1]+dz*t,dist=Math.hypot(x-d.x,z-d.z);if(dist<best){best=dist;px=x;pz=z;}}
  const direction=Math.atan2(pz-d.z,px-d.x),endX=d.x+Math.cos(direction)*2.5,endZ=d.z+Math.sin(direction)*2.5;m.segment([px,.045,pz],[endX,.045,endZ],1.4,rgb('88979a'));m.box(endX,.035,endZ,1.65,.03,1.55,rgb('77878e'));m.box(endX,.071,endZ,.08,.008,1.2,white);building(m,d.id,d.x,d.z);}
 
- for(let i=0;i<145;i++){const x=((i*137)%650)/10-32.5,z=((i*211)%580)/10-29;if(buildings.some(([a,b])=>Math.hypot(a-x,b-z)<3)||roadDistance(x,z)<2.3||Math.hypot(x+22,z-22)<6)continue;tree(m,x,z,.7+(i%5)*.24);}
+ for(let i=0;i<145;i++){const a=i*2.399963,r=5.5+Math.sqrt(i/145)*28,x=Math.cos(a)*r,z=Math.sin(a)*r*.88;if(Math.abs(x)>32||Math.abs(z)>29||buildings.some(([bx,bz])=>Math.hypot(bx-x,bz-z)<3.7)||roadDistance(x,z)<2.5||Math.hypot(x+22,z-22)<6)continue;tree(m,x,z,.68+(i%5)*.22);}
+ for(let i=0;i<36;i++){const x=Math.sin(i*67.13)*29,z=Math.cos(i*91.7)*25;if(buildings.some(([bx,bz])=>Math.hypot(bx-x,bz-z)<4)||roadDistance(x,z)<2.1||waterAt(x,z)||Math.hypot(x+22,z-22)<6)continue;sunflower(m,x,z,.65+(i%4)*.14);}
  for(const path of roads)for(let i=1;i<path.length;i++){const a=path[i-1],b=path[i],x=(a[0]+b[0])/2,z=(a[1]+b[1])/2+1.7;if(roadDistance(x,z)<1.3)continue;m.prism(x,.02,z,.07,1.5,navy,6);m.box(x,1.5,z,.28,.2,.28,amber,1);}
  m.prism(-29,0,-25,3.2,2.2,rgb('91af94'),12,.35);m.prism(28,0,-24,4,3,rgb('8ba68f'),12,.25);
  return new Float32Array(m.data);

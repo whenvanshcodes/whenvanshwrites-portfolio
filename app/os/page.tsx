@@ -1,1 +1,3 @@
-import Desktop from '../../components/vb-desktop';import PublicShell from '../../components/public-shell';export const metadata={title:'VB OS | Interactive portfolio desktop',alternates:{canonical:'/os'}};export default function Page(){return <PublicShell eyebrow="PERSONAL WORKSPACE / 02" title="VB OS." description="Your desk for exploring my work, writing and little worlds. Launch an application to begin." desktop><Desktop/></PublicShell>;}
+import {redirect} from 'next/navigation';
+
+export default function OSPage(){redirect('/work')}
