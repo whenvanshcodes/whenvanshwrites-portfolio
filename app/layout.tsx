@@ -38,6 +38,7 @@ export default function RootLayout({
         <link rel="stylesheet" href="/premium-v2.css"/>
         <link rel="stylesheet" href="/release.css"/>
         <link rel="stylesheet" href="/signature.css"/>
+        <link rel="stylesheet" href="/canopy-concept.css"/>
               <script
           type="text/javascript"
           dangerouslySetInnerHTML={{
