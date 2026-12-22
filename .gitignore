@@ -69,3 +69,5 @@ site-deploy.tar.gz
 
 supabase/.temp/
 
+
+/public/village-bundle.css
