@@ -35,3 +35,22 @@ for(const c of game.courses){
 }
 const vp=game.mul(game.perspective(Math.PI/3,1,.1,100),game.lookAt([0,3,8],[0,1,0]));assert(game.project(vp,0,1,0));assert.equal(game.project(vp,0,3,100),null);
 console.log('PASS: 39 unique destinations, local characters, all 11 missions, expanded geometry, vehicle controls, 7 navigable race circuits, parking stop, bot completion, and camera.');
+
+
+// Refinement regressions: persistent loop traversal, collision sweep, road cost, steering and map routing.
+for (const route of [game.trafficRoute,game.trafficRoute2]){
+  const length=route.reduce((sum,a,i)=>sum+Math.hypot(a[0]-route[(i+1)%route.length][0],a[1]-route[(i+1)%route.length][1]),0);
+  for(let d=0;d<length;d+=.35){const p=game.patrol(route,d);assert(game.clearAt(p.x,p.z,1.5),'traffic must remain outside buildings');}
+  const before=game.patrol(route,length-.02),after=game.patrol(route,length+.02);
+  assert(Math.hypot(before.x-after.x,before.z-after.z)<.05,'traffic does not teleport when looping');
+}
+const collision={...game.spawn(),vehicle:'car',x:0,z:47};
+for(let i=0;i<180;i++)game.step(collision,new Set(['up']),1/30,0,[{x:0,z:36,radius:1.5}]);
+assert(collision.z>=39.09,'dynamic vehicle collision must not tunnel');
+const swept={x:0,z:0};assert(game.moveSwept(swept,0,10,.54,(x,z)=>z<4));assert(swept.z<4);
+const route=game.navigate({x:0,z:47},{x:0,z:-62},.54);
+assert(route.length>5&&route.every(p=>game.clearAt(...p,.54)),'navigation avoids static obstacles');
+assert(game.roadSurface(0,20)&&!game.roadSurface(16,12));
+const car={...game.spawn(),vehicle:'car',speed:15};for(let i=0;i<30;i++)game.step(car,new Set(['up','right']),1/120);
+assert(car.steer>0&&car.yaw>0,'steering interpolates');
+console.log('PASS: collision sweep, traffic continuity, network-independent navigation, road surface and steering regressions.');
