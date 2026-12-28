@@ -31,3 +31,20 @@ Run `node tests/indore-city.cjs`: destination uniqueness and reachability, NPC q
 - Mobile target sizing and safe-area padding are improved. The renderer adapts pixel density and chunk distance to sustained frame timings; this is not a measured hardware FPS guarantee.
 - Multiplayer rejects duplicate starts, validates outgoing snapshots, and ignores stale room departure callbacks.
 - Verification: `node tests/indore-city.cjs` includes traffic loop, collision sweep, steering and route regression tests. Run the full Next production build, mobile/low-end physical-device QA, WebGL context and two-device Supabase race before merging or deploying. No real-world benchmark or production connection is claimed.
+
+## Recorded voice assets
+
+Eight ElevenLabs speech clips are supplied by the portfolio owner and compressed
+as normalized 48 kbps mono MP3 files in `public/indore-voices/`. The source files
+remain untouched. The manifest records source checksums and durations. No voice
+audio is fetched before a mapped line is played.
+
+The `characters` mapping must use a verified existing NPC ID with an entry such
+as `{"clip":"163938","caption":"Exact spoken words","start":0,"end":3.2}`.
+Optional start/end fields allow a multi-line recording to be segmented without
+re-encoding. `scenes` is reserved for future verified narration assignments.
+Until the dialogue is identified, leave the mappings empty: the existing Hindi
+speech synthesis and subtitles remain functional. A single recording plays at
+a time, with distance attenuation, mute, visibility and teardown cleanup, and
+speech synthesis fallback on an unavailable recording. Do not map by voice name
+alone: multiple recordings use Krish.

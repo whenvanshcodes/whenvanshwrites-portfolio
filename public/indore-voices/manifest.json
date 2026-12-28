@@ -1,0 +1,63 @@
+{
+  "version": 1,
+  "clips": {
+    "163938": {
+      "file": "163938-arjun.mp3",
+      "voice": "Arjun",
+      "seconds": 13.46,
+      "bytes": 81020,
+      "sourceMd5": "115ccb4ec29f6dc48faa6c1b694950a3"
+    },
+    "164050": {
+      "file": "164050-shubham.mp3",
+      "voice": "Shubham",
+      "seconds": 17.21,
+      "bytes": 103484,
+      "sourceMd5": "6417548343d120fad35fd634b7c11fee"
+    },
+    "164222": {
+      "file": "164222-krish.mp3",
+      "voice": "Krish",
+      "seconds": 21.22,
+      "bytes": 127532,
+      "sourceMd5": "4c2c2d016d2894a6ccfade0d48759271"
+    },
+    "164333": {
+      "file": "164333-chandan.mp3",
+      "voice": "Chandan",
+      "seconds": 25.13,
+      "bytes": 151004,
+      "sourceMd5": "a8d8fde4d18f8b7fd40a3bc32c884c66"
+    },
+    "164441": {
+      "file": "164441-krish.mp3",
+      "voice": "Krish",
+      "seconds": 16.18,
+      "bytes": 97292,
+      "sourceMd5": "facf49293f205490f0fb5f9ecb094478"
+    },
+    "164508": {
+      "file": "164508-krish.mp3",
+      "voice": "Krish",
+      "seconds": 10.54,
+      "bytes": 63452,
+      "sourceMd5": "ea2a553391110cc987e4efe46bb52b83"
+    },
+    "164541": {
+      "file": "164541-krish.mp3",
+      "voice": "Krish",
+      "seconds": 13.32,
+      "bytes": 80156,
+      "sourceMd5": "e48f48535ec2a0d853d59190d3000846"
+    },
+    "164608": {
+      "file": "164608-krish.mp3",
+      "voice": "Krish",
+      "seconds": 15.29,
+      "bytes": 91964,
+      "sourceMd5": "0caefb5121de2066fcd885d339bc8450"
+    }
+  },
+  "characters": {},
+  "scenes": {}
+}

@@ -581,6 +581,39 @@
     return {draw(matrix){gl.useProgram(program);for(let i=0;i<4;i++)gl.disableVertexAttribArray(i);gl.bindBuffer(gl.ARRAY_BUFFER,buffer);gl.enableVertexAttribArray(p);gl.enableVertexAttribArray(uv);gl.vertexAttribPointer(p,3,gl.FLOAT,false,20,0);gl.vertexAttribPointer(uv,2,gl.FLOAT,false,20,12);gl.uniformMatrix4fv(vp,false,matrix);gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,texture);gl.uniform1i(tex,0);gl.drawArrays(gl.TRIANGLES,0,data.length/5);},dispose(){gl.deleteTexture(texture);gl.deleteBuffer(buffer);gl.deleteProgram(program);}};
   }
   // Original dynamic sound effects, generated in the browser. No audio download or music.
+  const voiceDirectory='/indore-voices/';
+  function resolveVoiceClip(manifest,id,group='characters'){
+    const entry=manifest?.[group]?.[id];if(!entry||typeof entry.caption!=='string'||!entry.caption.trim())return null;
+    const clip=manifest?.clips?.[entry.clip];
+    if(!clip||typeof clip.file!=='string'||!/^\d{6}-[a-z]+\.mp3$/.test(clip.file)||!Number.isFinite(clip.seconds)||clip.seconds<=0)return null;
+    const start=entry.start??0,end=entry.end??clip.seconds;
+    if(!Number.isFinite(start)||!Number.isFinite(end)||start<0||end<=start||end>clip.seconds+.1)return null;
+    return {url:voiceDirectory+clip.file,caption:entry.caption,start,end,seconds:end-start};
+  }
+  function voiceGain(distance,ambient=false){return clamp(1-distance/18,0,1)*(ambient?.48:.90);}
+  // One lazily created, streamed recording at a time. Generation guards prevent late
+  // promises or events from resuming speech after a mute, pause or player departure.
+  function voicePlayback({createAudio,stopSpeech,speechBusy,fallback}){
+    let active=null,epoch=0,enabled=false;
+    function stop(){epoch++;if(active){const {media}=active;active=null;media.onended=media.onerror=media.ontimeupdate=media.onloadedmetadata=null;media.pause();media.removeAttribute('src');media.load();}stopSpeech();}
+    function enable(value){enabled=!!value;if(!enabled)stop();}
+    function play(id,clip,ambient,distance){
+      if(!enabled||ambient&&(active||speechBusy()))return false;
+      stop();const token=epoch;
+      if(!clip){fallback(id,ambient,distance);return false;}
+      let media;
+      try{
+        media=createAudio();media.preload='none';media.volume=voiceGain(distance,ambient);media.src=clip.url;active={media,id,ambient};
+        const fail=()=>{if(epoch!==token||active?.media!==media)return;stop();if(enabled)fallback(id,ambient,distance);};
+        media.onerror=fail;media.onended=()=>{if(epoch===token)stop();};
+        media.ontimeupdate=()=>{if(epoch===token&&media.currentTime>=clip.end)stop();};
+        if(clip.start>0)media.onloadedmetadata=()=>{if(epoch===token)try{media.currentTime=clip.start;}catch{fail();}};
+        Promise.resolve(media.play()).catch(fail);return true;
+      }catch{if(epoch===token){stop();if(enabled)fallback(id,ambient,distance);}return false;}
+    }
+    function update(distance){if(!active)return;if(distance>=18){stop();return;}active.media.volume=voiceGain(distance,active.ambient);}
+    return {play,stop,enable,update,activeId:()=>active?.id??null};
+  }
   function gameAudio(){
     let ctx,master,engine,engineGain,windGain,wind,enabled=false,lastStep=0,lastBird=0;
     function open(){if(ctx)return;const Audio=window.AudioContext||window.webkitAudioContext;if(!Audio)return;
@@ -650,13 +683,18 @@
     const saveProgress=()=>{try{localStorage.setItem('gali-progress-v4',JSON.stringify(save));}catch{}};
     function gameProgress(){return {coins:save.coins,done:[...save.done],words:[...save.words],records:Object.fromEntries(Object.entries(save.records).map(([k,v])=>[k,v.time])),mission:mission?{id:mission.id,name:mission.name,index:mission.index,total:mission.steps.length,target:byId(mission.steps[mission.index])?.name||'',remaining:mission.seconds?Math.max(0,Math.ceil(mission.seconds-mission.elapsed)):null}:null};}
     function reportProgress(){hooks.onProgress?.(gameProgress());}
-    function speak(id,ambient=false){
+    let voiceManifest=null;
+    fetch(voiceDirectory+'manifest.json',{cache:'no-cache'}).then(r=>r.ok?r.json():null).then(m=>{if(disposed||m?.version!==1)return;voiceManifest=m;for(const char of characters){const clip=resolveVoiceClip(m,char.id);if(clip){char.line=clip.caption;char.voice=clip.caption;}}}).catch(()=>{});
+    function voiceDistance(id){const char=characters.find(p=>p.id===id);return char?Math.hypot(char.x-player.x,char.z-player.z):0;}
+    function fallbackVoice(id,ambient,distance){
       const char=characters.find(p=>p.id===id);
       if(!soundEnabled||!char||!window.speechSynthesis||typeof SpeechSynthesisUtterance==='undefined')return;
       const synth=window.speechSynthesis;if(ambient&&synth.speaking)return;if(!ambient)synth.cancel();const voice=new SpeechSynthesisUtterance(char.voice);voice.lang='hi-IN';
       const voices=synth.getVoices(),hindi=voices.find(v=>v.lang.toLowerCase()==='hi-in')||voices.find(v=>v.lang.toLowerCase().startsWith('hi'));if(hindi)voice.voice=hindi;
-      voice.pitch=char.pitch||1;voice.rate=char.rate||1;voice.volume=ambient?.40:.85;try{synth.speak(voice);}catch{}
+      voice.pitch=char.pitch||1;voice.rate=char.rate||1;voice.volume=voiceGain(ambient?distance:Math.min(distance,8),ambient);try{synth.speak(voice);}catch{}
     }
+    const recordedVoice=voicePlayback({createAudio:()=>new Audio(),stopSpeech:()=>window.speechSynthesis?.cancel(),speechBusy:()=>!!window.speechSynthesis?.speaking,fallback:fallbackVoice});
+    function speak(id,ambient=false){if(!soundEnabled||!characters.some(p=>p.id===id))return;const clip=resolveVoiceClip(voiceManifest,id);recordedVoice.play(id,clip,ambient,voiceDistance(id));}
     function startMission(id){if(race)return false;const m=missions.find(q=>q.id===id);if(!m)return false;mission={...m,index:0,elapsed:0};waypoint=m.steps[0];if(id==='gair'){env.festival=true;host.dataset.festival='true';}reportProgress();redraw();hooks.onNotice?.(m.name+' · '+byId(waypoint)?.name);return true;}
     function cancelMission(){mission=null;waypoint='';reportProgress();redraw();}
     function collectStep(p){if(!mission||p.id!==mission.steps[mission.index])return false;mission.index++;audio.chime();
@@ -678,8 +716,8 @@
     const fixedCars=[{x:-8.9,z:53,radius:1.3},{x:9.8,z:17,radius:.9}];
     const bubble=document.createElement('div');bubble.className='gali-world-dialogue';bubble.hidden=true;bubble.setAttribute('role','status');host.appendChild(bubble);
     let talking=null,talkUntil=0;
-    function closeDialogue(){talking=null;bubble.hidden=true;}
-    function showDialogue(p){talking=p;talkUntil=Date.now()+12000;bubble.replaceChildren();
+    function closeDialogue(){if(talking)recordedVoice.stop();talking=null;bubble.hidden=true;}
+    function showDialogue(p){talking=p;talkUntil=Date.now()+Math.max(12000,(resolveVoiceClip(voiceManifest,p.id)?.seconds||0)*1000+1800);bubble.replaceChildren();
       const name=document.createElement('strong'),line=document.createElement('p'),reply=document.createElement('small'),button=document.createElement('button');
       name.textContent=p.name;line.textContent=p.line;reply.textContent=p.reply;button.textContent=p.quest?'Mission details':'Continue conversation';bubble.append(name,line,reply,button);
       button.onclick=()=>{closeDialogue();setPaused(true);hooks.onNPC?.(p.id);};bubble.hidden=false;
@@ -702,7 +740,7 @@
       orbit=0;clearKeys();redraw();
     }
     function openRace(){if(race)return;clearKeys();player.speed=0;paused=true;hooks.onRaceMenu?.();redraw();}
-    function startRace(opts){closeDialogue();
+    function startRace(opts){closeDialogue();recordedVoice.stop();
       const index=clamp(Number(opts.index)||0,0,5),slot=GRID[index],c=courseBy(opts.mode==='online'?'rajwada':opts.course);
       player={...spawn(),...slot,vehicle:c.vehicle,nitro:1};cameraYaw=0;orbit=0;cam=null;clearKeys();paused=false;pauseAt=0;remotes.clear();waypoint='';lastCount=null;
       const laps=c.parking?1:clamp(Number(opts.laps)||1,1,3);
@@ -711,7 +749,7 @@
       ghost=c.ghost?save.records['ghost:'+laps]?.trace||null:null;audio.chime();canvas.focus({preventScroll:true});redraw();
     }
     function endRace(){if(player.vehicle!=='walk'){parked={x:player.x,z:player.z,yaw:player.yaw};vehicleChoice=player.vehicle;}race=null;bots=[];ghost=null;remotes.clear();clearKeys();player.speed=0;paused=false;pauseAt=0;waypoint=mission?.steps[mission.index]||'';redraw();}
-    function setPaused(v){if(v)closeDialogue();if(v&&!paused&&race?.mode==='solo'&&!race.finish)pauseAt=Date.now();if(!v&&pauseAt&&race?.mode==='solo'){race.startAt+=Date.now()-pauseAt;pauseAt=0;}paused=!!v;clearKeys();if(!v)canvas.focus({preventScroll:true});redraw();}
+    function setPaused(v){if(v){closeDialogue();recordedVoice.stop();}if(v&&!paused&&race?.mode==='solo'&&!race.finish)pauseAt=Date.now();if(!v&&pauseAt&&race?.mode==='solo'){race.startAt+=Date.now()-pauseAt;pauseAt=0;}paused=!!v;clearKeys();if(!v)canvas.focus({preventScroll:true});redraw();}
     function focus(){canvas.focus({preventScroll:true});redraw();}
     function setRemote(id,state){if(!race||race.id!==state.raceId||race.mode!=='online')return;const old=remotes.get(id);remotes.set(id,{...state,x:old?.x??state.x,z:old?.z??state.z,yaw:old?.yaw??state.yaw,tx:state.x,tz:state.z,tyaw:state.yaw,last:Date.now()});}
     function removeRemote(id){remotes.delete(id);}
@@ -724,7 +762,7 @@
     },true);
     on(window,'keyup',e=>{const c=controlKeys[e.key.toLowerCase()];if(c)keys.delete(c);});
     on(window,'blur',clearKeys);
-    on(document,'visibilitychange',()=>{clearKeys();if(document.hidden){if(raf)cancelAnimationFrame(raf);raf=0;audio.update(player,true);}else{last=0;redraw();}});
+    on(document,'visibilitychange',()=>{clearKeys();if(document.hidden){recordedVoice.stop();if(raf)cancelAnimationFrame(raf);raf=0;audio.update(player,true);}else{last=0;redraw();}});
     controls.forEach(b=>{const k=b.dataset.cityKey;const down=e=>{if(paused)return;e.preventDefault();b.setPointerCapture?.(e.pointerId);touch.add(k);b.dataset.held='true';redraw();};const up=()=>{touch.delete(k);b.removeAttribute('data-held');};on(b,'pointerdown',down);for(const n of ['pointerup','pointercancel','lostpointercapture'])on(b,n,up);});
     on(canvas,'pointerdown',e=>{if(paused)return;canvas.focus({preventScroll:true});drag={x:e.clientX,y:e.clientY};canvas.setPointerCapture?.(e.pointerId);});
     on(canvas,'pointermove',e=>{if(!drag||paused)return;const dx=e.clientX-drag.x,dy=e.clientY-drag.y;drag.x=e.clientX;drag.y=e.clientY;if(player.vehicle==='walk')cameraYaw-=dx*.006;else orbit=clamp(orbit-dx*.004,-1.65,1.65);pitch=clamp(pitch+dy*.003,.03,.64);redraw();});
@@ -794,8 +832,9 @@
           if(race.finish&&!race.notified){race.notified=true;audio.chime();const key=race.course+':'+race.laps,record=save.records[key];const best=!record||race.finish<record.time;if(best){save.records[key]={time:race.finish,...(race.course==='ghost'?{trace}: {})};save.coins+=100;saveProgress();reportProgress();}hooks.onFinish?.({time:race.finish,mode:race.mode,id:race.id,course:race.course,best});}
         }else if(!race){
           if(mission?.seconds){mission.elapsed+=dt;if(mission.elapsed>=mission.seconds){hooks.onNotice?.('Delivery time expired. Try again from your phone.');cancelMission();}else if(real-missionUpdate>1000){missionUpdate=real;reportProgress();}}
-          if(soundEnabled&&sim-lastVoice>15){const p=characters.find(c=>Math.hypot(c.x-player.x,c.z-player.z)<13);if(p){speak(p.id,true);lastVoice=sim;}}
+          if(soundEnabled&&!talking&&!recordedVoice.activeId()&&sim-lastVoice>15){const p=characters.find(c=>Math.hypot(c.x-player.x,c.z-player.z)<13);if(p){speak(p.id,true);lastVoice=sim;}}
         }
+        const speaker=recordedVoice.activeId();if(speaker)recordedVoice.update(voiceDistance(speaker));
         if(Math.abs(beforeSpeed)>6&&Math.abs(player.speed)<Math.abs(beforeSpeed)*.6)audio.hit();
       }
       if(dt&&!paused){frameAvg=lerp(frameAvg,dt*1000,.025);if(++qualityFrames>=120){qualityFrames=0;if(frameAvg>29)quality=Math.max(.65,quality-.1);else if(frameAvg<19)quality=Math.min(1,quality+.05);}}
@@ -836,8 +875,8 @@
     }
     // Start game with no additional page, no camera mode switch, no legacy portfolio UI.
     redraw();reportProgress();
-    return {focus,setPaused,startRace,endRace,setRemote,removeRemote,setWaypoint,startMission,cancelMission,gameProgress,setEnvironment,setGarage,setOutfit:i=>{outfit=clamp(Number(i)||0,0,2);redraw();},speak,capturePhoto,drawMap:canvas=>map(canvas,true),setSound:on=>{soundEnabled=on;audio.set(on);if(!on)window.speechSynthesis?.cancel();},state,reset(){if(race)return;closeDialogue();player=spawn();parked={x:3.3,z:50,yaw:0};cameraYaw=0;cam=null;clearKeys();redraw();},dispose(){bubble.remove();disposed=true;cancelAnimationFrame(raf);clearKeys();listeners.forEach(fn=>fn());window.speechSynthesis?.cancel();audio.dispose();signs?.dispose();r.dispose();}};
+    return {focus,setPaused,startRace,endRace,setRemote,removeRemote,setWaypoint,startMission,cancelMission,gameProgress,setEnvironment,setGarage,setOutfit:i=>{outfit=clamp(Number(i)||0,0,2);redraw();},speak,capturePhoto,drawMap:canvas=>map(canvas,true),setSound:on=>{soundEnabled=!!on;audio.set(on);recordedVoice.enable(on);},state,reset(){if(race)return;closeDialogue();player=spawn();parked={x:3.3,z:50,yaw:0};cameraYaw=0;cam=null;clearKeys();redraw();},dispose(){bubble.remove();disposed=true;cancelAnimationFrame(raf);clearKeys();listeners.forEach(fn=>fn());recordedVoice.enable(false);audio.dispose();signs?.dispose();r.dispose();}};
   }
-  root.IndoreCity={navigate,trafficRoute,trafficRoute2,patrol,advanceTraffic,roadSurface,moveSwept,places,destinations,characters,districts,missions,courses,roads,bounds,vehicles,spawn,step,clearAt,nearest,project,perspective,lookAt,mul,cityMesh,districtMeshes,circuit,GRID,checkpoint,racePosition,opponentStep,mount};
+  root.IndoreCity={resolveVoiceClip,voiceGain,voicePlayback,navigate,trafficRoute,trafficRoute2,patrol,advanceTraffic,roadSurface,moveSwept,places,destinations,characters,districts,missions,courses,roads,bounds,vehicles,spawn,step,clearAt,nearest,project,perspective,lookAt,mul,cityMesh,districtMeshes,circuit,GRID,checkpoint,racePosition,opponentStep,mount};
 })(globalThis);
 

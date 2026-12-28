@@ -54,3 +54,21 @@ assert(game.roadSurface(0,20)&&!game.roadSurface(16,12));
 const car={...game.spawn(),vehicle:'car',speed:15};for(let i=0;i<30;i++)game.step(car,new Set(['up','right']),1/120);
 assert(car.steer>0&&car.yaw>0,'steering interpolates');
 console.log('PASS: collision sweep, traffic continuity, network-independent navigation, road surface and steering regressions.');
+
+// Voice packs are validated by manifest, lazy-loaded and never guessed by speaker name.
+const voiceManifest=JSON.parse(require('node:fs').readFileSync('public/indore-voices/manifest.json','utf8'));
+assert.equal(Object.keys(voiceManifest.clips).length,8);
+for(const clip of Object.values(voiceManifest.clips)){assert.equal(require('node:fs').statSync('public/indore-voices/'+clip.file).size,clip.bytes);assert(clip.seconds>0);}
+for(const id of Object.keys(voiceManifest.characters)){assert(game.characters.some(c=>c.id===id));assert(game.resolveVoiceClip(voiceManifest,id));}
+const mockManifest={...voiceManifest,characters:{bhiya:{clip:'163938',caption:'Test caption',start:1,end:3}}};
+assert.equal(game.resolveVoiceClip(mockManifest,'bhiya').seconds,2);
+assert.equal(game.resolveVoiceClip(mockManifest,'missing'),null);
+assert(game.voiceGain(2)>game.voiceGain(10));assert.equal(game.voiceGain(18),0);
+let lastMedia,stopped=0,fallbacks=0;
+const playback=game.voicePlayback({createAudio:()=>lastMedia={pause(){stopped++;},removeAttribute(){},load(){},play(){return Promise.resolve();}},stopSpeech(){},speechBusy:()=>false,fallback(){fallbacks++;}});
+assert.equal(playback.play('bhiya',game.resolveVoiceClip(mockManifest,'bhiya'),false,2),false);
+playback.enable(true);assert(playback.play('bhiya',game.resolveVoiceClip(mockManifest,'bhiya'),false,2));assert.equal(playback.activeId(),'bhiya');
+assert.equal(playback.play('bhiya',null,true,1),false);playback.update(10);assert(lastMedia.volume<game.voiceGain(2));
+playback.enable(false);assert.equal(playback.activeId(),null);assert(stopped>0);
+playback.enable(true);playback.play('missing',null,false,1);assert.equal(fallbacks,1);
+console.log('PASS: voice pack file integrity, segment resolution, proximity gain, mute, overlap guard and fallback.');

@@ -24,10 +24,10 @@ const colors=['#e7663a','#e4bc42','#529fa4','#7894d2','#e2d7bf','#a26dba'];
 let loader:Promise<Engine>|null=null;
 function loadEngine(){
   const w=window as Window&{IndoreCity?:Engine};if(w.IndoreCity)return Promise.resolve(w.IndoreCity);
-  if(!loader)loader=new Promise((resolve,reject)=>{const s=document.createElement('script');s.src='/indore-city.js?v=gali-5';s.async=true;s.onload=()=>{if(w.IndoreCity)resolve(w.IndoreCity);else{loader=null;s.remove();reject(Error('Game engine could not initialize.'));}};s.onerror=()=>{loader=null;s.remove();reject(Error('Game file failed to load.'));};document.head.appendChild(s);});
+  if(!loader)loader=new Promise((resolve,reject)=>{const s=document.createElement('script');s.src='/indore-city.js?v=gali-6';s.async=true;s.onload=()=>{if(w.IndoreCity)resolve(w.IndoreCity);else{loader=null;s.remove();reject(Error('Game engine could not initialize.'));}};s.onerror=()=>{loader=null;s.remove();reject(Error('Game file failed to load.'));};document.head.appendChild(s);});
   return loader;
 }
-function linkStyle(){if(document.getElementById('gali-style'))return;const style=document.createElement('link');style.id='gali-style';style.rel='stylesheet';style.href='/indore-city.css?v=gali-5';document.head.appendChild(style);}
+function linkStyle(){if(document.getElementById('gali-style'))return;const style=document.createElement('link');style.id='gali-style';style.rel='stylesheet';style.href='/indore-city.css?v=gali-6';document.head.appendChild(style);}
 function validUrl(s?:string){return typeof s==='string'&&/^https?:\/\//i.test(s);}
 function ProjectCard({p}:{p:Project}){return <details className="gali-project"><summary><strong>{p.title}</strong><span>{p.summary}</span></summary><p>{p.intro}</p><h4>The question</h4><p>{p.question}</p><h4>What I built</h4><ul>{p.work?.map((x,i)=><li key={i}>{x}</li>)}</ul><h4>Outcome</h4><p>{p.outcome}</p><div className="gali-tags">{p.stack?.map((s,i)=><span key={i}>{s}</span>)}</div><div className="gali-links">{validUrl(p.website)&&<a href={p.website} target="_blank" rel="noreferrer">Visit project ↗</a>}{validUrl(p.repository)&&<a href={p.repository} target="_blank" rel="noreferrer">Source code ↗</a>}</div></details>}
 function PlaceContent({id,content,writing,series,onRace,location,onMission}:{id:string;content:Content;writing:Writing[];series:Series[];onRace:()=>void;location?:Place;onMission:()=>void}){
