@@ -2,9 +2,13 @@ const assert=require('node:assert/strict');
 require('node:vm').runInThisContext(require('node:fs').readFileSync('public/indore-city.js','utf8'));
 const game=global.IndoreCity;
 assert.equal(game.places.length,12);
-assert.equal(game.destinations.length,13);
+assert(game.destinations.length>=39&&game.characters.length===13&&game.missions.length===11&&game.courses.length===7);
+assert.equal(new Set(game.destinations.map(p=>p.id)).size,game.destinations.length);
 assert.equal(game.spawn().vehicle,'walk');
-for(const p of game.destinations){assert(Number.isFinite(p.doorX)&&Number.isFinite(p.doorZ));}
+for(const p of game.destinations){assert(Number.isFinite(p.doorX)&&Number.isFinite(p.doorZ));assert(game.clearAt(p.doorX,p.doorZ,.54),p.id+' must be reachable on foot');}
+for(const q of game.missions){assert(q.steps.length>0&&q.reward>0);for(const id of q.steps)assert(game.destinations.some(p=>p.id===id),'missing mission target '+id);}
+for(const n of game.characters){assert(n.line&&n.voice&&n.reply);if(n.quest)assert(game.missions.some(m=>m.id===n.quest));}
+assert.equal(game.nearest(game.spawn()).id,'bhiya','spawn has local NPC interaction');
 let p=game.spawn();for(let i=0;i<120;i++)game.step(p,new Set(['up']),1/60,0);
 assert(p.z<38&&p.z>25,'walking moves forward');
 p=game.spawn();for(let i=0;i<60;i++)game.step(p,new Set(['up']),1/60,Math.PI/2);
@@ -13,14 +17,21 @@ p={...game.spawn(),vehicle:'car',x:0,z:50};for(let i=0;i<90;i++)game.step(p,new 
 assert(p.speed>26&&p.nitro<.7);
 for(let i=0;i<120;i++)game.step(p,new Set(['brake']),1/60);
 assert(Math.abs(p.speed)<.001);
-for(const p of game.places)if(p.z>=-64)assert(!game.clearAt(p.x,p.z,.54),'building solid');
-const mesh=game.cityMesh();assert(mesh.data.length>10000&&mesh.data.length%30===0);assert(mesh.data.every(Number.isFinite));console.log('Static city triangles:',mesh.data.length/30);
+for(const v of ['car','sport','auto','scooter']){let x={...game.spawn(),vehicle:v};for(let i=0;i<60;i++)game.step(x,new Set(['up']),1/60);assert(x.speed>0);}
+for(const p of game.places)assert(!game.clearAt(p.x,p.z,.54),'building solid');
+const mesh=game.cityMesh();assert(mesh.data.length>10000&&mesh.data.length%30===0);assert(mesh.data.every(Number.isFinite));
+const chunks=game.districtMeshes();assert(chunks.length>=6);for(const c of chunks)assert(c.mesh.data.every(Number.isFinite));
+console.log('Static triangles:',mesh.data.length/30,'District triangles:',chunks.reduce((m,c)=>m+c.mesh.data.length/30,0));
 const r={gate:0,lap:0,laps:2,finish:0,startAt:1000};assert(!game.checkpoint(r,game.circuit[0],999));assert(!game.checkpoint(r,{x:999,z:999},1001));
 for(let l=0;l<2;l++)for(let i=0;i<game.circuit.length;i++)assert(game.checkpoint(r,game.circuit[i],2000+l*2000+i*100));
 assert(r.finish>0&&r.lap===2);
-const bot={...game.GRID[1],gate:0,lap:0,laps:1,finish:false,max:18,speed:0};
-for(let i=0;i<6000&&!bot.finish;i++)game.opponentStep(bot,1/60);
-assert(bot.finish,'bot completes actual checkpoint circuit');
-for(const point of game.circuit)assert(game.clearAt(point.x,point.z,1.6),'checkpoints navigable');
+for(const c of game.courses){
+  const radius=game.vehicles[c.vehicle].radius;
+  for(let i=0;i<c.points.length;i++){const b=c.points[i],a=c.points[i-1]||b;for(let t=0;t<=1;t+=.025){const x=a.x+(b.x-a.x)*t,z=a.z+(b.z-a.z)*t;assert(game.clearAt(x,z,radius),c.id+' road segment blocked at '+[x,z]);}}
+  const test={points:c.points,gate:0,lap:0,laps:1,finish:0,startAt:1000,parking:c.parking};
+  for(let i=0;i<c.points.length;i++){const b=c.points[i];if(c.parking&&i===c.points.length-1)assert(!game.checkpoint(test,{...b,speed:5},2000+i*100),'parking requires stopping');assert(game.checkpoint(test,{...b,speed:0},2000+i*100));}
+  assert(test.finish>0,c.id+' race finish');
+  if(c.bots){const bot={...game.GRID[1],points:c.points,gate:0,lap:0,laps:1,finish:false,max:game.vehicles[c.vehicle].speed*.7,speed:0};for(let i=0;i<24000&&!bot.finish;i++)game.opponentStep(bot,1/60);assert(bot.finish,c.id+' bot finishes');}
+}
 const vp=game.mul(game.perspective(Math.PI/3,1,.1,100),game.lookAt([0,3,8],[0,1,0]));assert(game.project(vp,0,1,0));assert.equal(game.project(vp,0,3,100),null);
-console.log('PASS: world geometry, on-foot controls, driving, brakes, nitro, collision, camera and race checkpoints / AI.');
+console.log('PASS: 39 unique destinations, local characters, all 11 missions, expanded geometry, vehicle controls, 7 navigable race circuits, parking stop, bot completion, and camera.');

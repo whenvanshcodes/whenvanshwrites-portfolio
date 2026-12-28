@@ -13,7 +13,7 @@ const numberIn=(n:unknown,min:number,max:number):n is number=>typeof n==='number
 function validSnapshot(s:unknown):s is RaceSnapshot {
   if(!s||typeof s!=='object')return false;
   const v=s as RaceSnapshot;
-  return validId(v.raceId)&&numberIn(v.x,-55,55)&&numberIn(v.z,-65,65)&&numberIn(v.yaw,-30,30)&&numberIn(v.speed,-40,40)&&numberIn(v.lap,0,3)&&Number.isInteger(v.lap)&&numberIn(v.gate,0,10)&&Number.isInteger(v.gate)&&numberIn(v.finish,0,3600000);
+  return validId(v.raceId)&&numberIn(v.x,-100,100)&&numberIn(v.z,-96,96)&&numberIn(v.yaw,-30,30)&&numberIn(v.speed,-50,50)&&numberIn(v.lap,0,3)&&Number.isInteger(v.lap)&&numberIn(v.gate,0,24)&&Number.isInteger(v.gate)&&numberIn(v.finish,0,3600000);
 }
 export type RaceRoom={start:(laps:number)=>Promise<void>;sendState:(s:RaceSnapshot)=>void;close:()=>void};
 export async function connectRaceRoom(codeInput:string,host:boolean,callbacks:Callbacks):Promise<RaceRoom>{
@@ -23,7 +23,7 @@ export async function connectRaceRoom(codeInput:string,host:boolean,callbacks:Ca
   if(!url||!key)throw Error('The portfolio Realtime project is not configured.');
   // Race identities are anonymous and separate from the portfolio owner session.
   const client=createClient(url,key,{auth:{persistSession:false,autoRefreshToken:false,detectSessionInUrl:false}}),id=crypto.randomUUID(),me:Racer={id,role:host?'host':'guest',joinedAt:Date.now()};
-  const channel=client.channel('indore-race:v1:'+code,{config:{private:false,broadcast:{self:false,ack:true},presence:{key:id}}});
+  const channel=client.channel('indore-race:v2:'+code,{config:{private:false,broadcast:{self:false,ack:true},presence:{key:id}}});
   let closed=false,connected=false,tracked=false,active='',roster:string[]=[],members:Racer[]=[],lastSent=0,requesting=false,started=false,connectionIssue='',timeout:ReturnType<typeof setTimeout>|undefined;
   let resolveReady:()=>void=()=>{},rejectReady:(e:Error)=>void=()=>{};
   const ready=new Promise<void>((resolve,reject)=>{resolveReady=resolve;rejectReady=reject;});

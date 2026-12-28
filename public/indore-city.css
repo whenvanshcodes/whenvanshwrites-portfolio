@@ -102,3 +102,57 @@ html.gali-playing,body.gali-playing{overflow:hidden!important;overscroll-behavio
 @media(max-width:700px),(pointer:coarse){#gali-game .gali-top{padding:12px;gap:5px}#gali-game .gali-brand strong{font-size:30px}#gali-game .gali-brand small{font-size:7px;margin-bottom:7px}#gali-game #gali-district{font-size:8px;padding:5px}#gali-game .gali-menu{gap:4px}#gali-game .gali-menu button{padding:7px 9px;min-height:34px;font-size:14px}#gali-game .gali-menu button span{display:none}#gali-game .gali-objective{top:96px;left:12px;padding:7px 9px}#gali-game .gali-objective strong{font-size:9px}#gali-game .gali-objective small{font-size:9px}#gali-game .gali-bottom{left:12px;right:12px;bottom:134px}#gali-game .gali-map-button{width:91px;border-radius:9px!important}#gali-game #gali-minimap{width:80px;height:80px}#gali-game .gali-map-button span{font-size:7px}#gali-game .gali-drive-hud{min-width:80px}#gali-game #gali-speed{font-size:21px}#gali-game .gali-boost{width:80px}#gali-game .gali-keyboard{display:none}#gali-game .gali-action{bottom:128px;max-width:calc(100% - 110px);flex-direction:column;gap:4px}#gali-game .gali-action button{font-size:10px;padding:8px 10px;white-space:nowrap}#gali-game .gali-touch{display:flex;position:absolute;bottom:15px;left:12px;right:12px;justify-content:space-between;align-items:end;pointer-events:none}#gali-game .gali-pad{display:grid;grid-template-columns:repeat(3,44px);gap:4px;pointer-events:auto}#gali-game .gali-pad button,#gali-game .gali-pedals button{height:44px;background:#17353dc9;touch-action:none;padding:6px}#gali-game .gali-pad button:first-child{grid-column:2}#gali-game .gali-pad button:nth-child(2){grid-column:1;grid-row:2}#gali-game .gali-pad button:nth-child(3){grid-column:2;grid-row:2}#gali-game .gali-pad button:nth-child(4){grid-column:3;grid-row:2}#gali-game .gali-pedals{display:flex;gap:6px;pointer-events:auto}#gali-game [data-held]{background:#edc166!important;color:#20363c}#gali-game #gali-race-hud{top:75px;right:12px;min-width:115px;padding:7px 8px;gap:5px 8px}#gali-game #gali-race-hud strong{font-size:17px}#gali-game #gali-race-hud small,#gali-game #gali-progress{font-size:8px}#gali-game .gali-panel>header{padding:15px}#gali-game .gali-panel-body{padding:14px}#gali-game .gali-panel h2{font-size:23px}#gali-game .gali-destinations{grid-template-columns:1fr}#gali-game .gali-room-code strong{font-size:21px}}
 @media(max-height:470px) and (pointer:coarse){#gali-game .gali-bottom{bottom:13px;left:160px;right:145px}#gali-game .gali-action{bottom:25px}#gali-game .gali-objective{top:80px}#gali-game .gali-touch{bottom:10px}}
 @media(prefers-reduced-motion:reduce){#gali-game *{transition:none!important}}
+
+/* GALI 2 — local characters, mission phone, map and race invitation */
+#gali-game .gali-weather,#gali-game .gali-festival{position:absolute;inset:0;pointer-events:none;display:none;z-index:1}
+#gali-game[data-weather="rain"] .gali-weather{display:block;opacity:.26;background-image:repeating-linear-gradient(110deg,transparent 0 17px,#d8e5eb70 18px,transparent 20px 36px);background-size:38px 95px;animation:gali-rain .44s linear infinite}
+@keyframes gali-rain{from{background-position:0 -95px}to{background-position:-38px 95px}}
+#gali-game[data-festival="true"] .gali-festival{display:block;background:radial-gradient(ellipse at 10% 78%,#ef5e8036,transparent 35%),radial-gradient(ellipse at 87% 34%,#c8ae4b4f,transparent 34%),radial-gradient(ellipse at 50% 12%,#b264e83a,transparent 31%);animation:gali-colors 4s ease-in-out infinite alternate}
+@keyframes gali-colors{from{opacity:.5;transform:translateY(8px)}to{opacity:1;transform:translateY(-8px)}}
+#gali-game .gali-top,#gali-game .gali-objective,#gali-game .gali-bottom,#gali-game .gali-action,#gali-game .gali-touch,#gali-game #gali-race-hud,#gali-game #gali-countdown,#gali-game #gali-waypoint,#gali-game .gali-toast{z-index:2}
+#gali-game .gali-wallet{position:absolute;top:186px;left:24px;z-index:2;padding:6px 11px;font-weight:850;font-size:12px;color:#ffdc7e;background:#1c373be6;border:1px solid #ddc16655;border-radius:7px;box-shadow:0 3px 12px #0e202133}
+#gali-game .gali-mission-status{color:#ffe19c!important;max-width:280px}
+#gali-game .gali-objective:has(.gali-mission-status)+.gali-wallet{top:205px}
+#gali-game .gali-welcome-stamp{display:flex;align-items:center;gap:9px;padding:13px;border:1px solid #a8c7ad55;background:#143239;border-radius:12px;font-size:26px}
+#gali-game .gali-welcome-stamp span{font-size:11px;font-weight:850;letter-spacing:.13em;color:#ffdc7d}
+#gali-game .gali-welcome h3{font-size:28px;letter-spacing:-.05em;margin:18px 0 7px}
+#gali-game .gali-welcome p{font-size:15px}
+#gali-game .gali-race-facts{display:flex;flex-wrap:wrap;gap:6px;margin:16px 0}
+#gali-game .gali-race-facts span{border:1px solid #57767a;padding:5px 8px;font-size:10px;font-weight:750;border-radius:5px;color:#d0dcd4;background:#203e43}
+#gali-game .gali-start{padding:16px!important;font-size:17px!important;letter-spacing:-.015em}
+#gali-game .gali-course-list{display:grid;gap:7px;margin:11px 0}
+#gali-game .gali-course-list button{display:flex;flex-direction:column;gap:5px;text-align:left;padding:11px 13px;color:#ecf2e7;background:#29464c;border-color:#536b6d}
+#gali-game .gali-course-list button.gali-selected{border:2px solid #ffce67;background:#465b4c;padding:10px 12px}
+#gali-game .gali-course-list strong{font-size:15px;line-height:1.23;color:#fff3d3}
+#gali-game .gali-course-list small{font-weight:450;color:#bdd0cc;line-height:1.35;font-size:12px}
+#gali-game .gali-course-list span{font-size:9px;letter-spacing:.10em;font-weight:800;color:#ffdb80}
+#gali-game .gali-full-map{display:block;width:100%;max-height:320px;object-fit:contain;background:#192f3b;border:1px solid #678382;border-radius:11px}
+#gali-game .gali-map-legend{display:flex;justify-content:center;gap:12px;margin:10px 0 5px;font-size:10px;color:#c5dcd3}
+#gali-game .gali-map-legend span:first-child{color:#66c6d6}#gali-game .gali-map-legend span:nth-child(2){color:#dbc5a3}#gali-game .gali-map-legend span:nth-child(3){color:#f3a3be}
+#gali-game .gali-phone-status{background:#122c31;border:1px solid #65817e;border-radius:11px;padding:13px;display:flex;flex-direction:column;gap:4px;margin-bottom:13px}
+#gali-game .gali-phone-status strong{font-size:22px;color:#ffce67}
+#gali-game .gali-phone-status small{color:#b8d4ca;font-size:11px}
+#gali-game .gali-phone-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+#gali-game .gali-phone-grid button{min-height:76px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;background:#2b4e53}
+#gali-game .gali-phone-grid span{display:block;font-size:23px;line-height:1.15;color:#ffcf65}
+#gali-game .gali-current-quest{margin:9px 0 14px;padding:11px;border:1px solid #e7c56b66;border-radius:8px;background:#3a5045}
+#gali-game .gali-current-quest p{margin:6px 0}
+#gali-game .gali-current-quest strong{color:#ffdc87}
+#gali-game .gali-npc-intro{display:flex;gap:13px;align-items:center}
+#gali-game .gali-npc-intro i{display:grid;place-items:center;border:3px solid #e8d29b;border-radius:50%;width:66px;height:66px;flex:0 0 auto;color:#1b353b;font-style:normal;font-weight:900;font-size:22px}
+#gali-game .gali-npc-intro h3{margin:2px 0;font-size:20px}
+#gali-game .gali-npc-intro small{color:#accac5}
+#gali-game .gali-dialogue{background:#344f4b;color:#fff1c6;border-left:3px solid #ffce67;border-radius:0 9px 9px 0;padding:15px;margin:16px 0;font-size:18px;font-weight:700;line-height:1.4}
+#gali-game .gali-inline-actions{display:flex;gap:8px}
+#gali-game .gali-swatches{display:flex;flex-wrap:wrap;gap:10px;margin:12px 0 20px}
+#gali-game .gali-swatches button{border:2px solid #a9c0b8;width:36px;height:36px;padding:0;border-radius:50%}
+#gali-game .gali-swatches button[aria-pressed="true"]{outline:2px solid #ffe4a6;outline-offset:3px}
+#gali-game .gali-records{list-style:none;padding:0!important}
+#gali-game .gali-records li{display:flex;gap:10px;align-items:center;justify-content:space-between;padding:12px;border-bottom:1px solid #ffffff1e}
+#gali-game .gali-records strong{color:#ffdc7d;white-space:nowrap;font-variant-numeric:tabular-nums}
+#gali-game .gali-dictionary article{padding:11px 0;border-bottom:1px solid #ffffff18}
+#gali-game .gali-dictionary p{margin:5px 0 9px}
+#gali-game .gali-photo{display:block;width:100%;max-height:350px;object-fit:contain;border-radius:8px;background:#132c31}
+#gali-game .gali-download{display:block;text-align:center;margin:12px auto;padding:10px;text-decoration:none!important;background:#375456;border:1px solid #78998f;border-radius:8px}
+@media (max-width:700px),(pointer:coarse){#gali-game .gali-wallet{top:138px;left:12px;font-size:10px;padding:4px 8px}#gali-game .gali-objective:has(.gali-mission-status)+.gali-wallet{top:155px}#gali-game .gali-objective{max-width:52vw}#gali-game .gali-objective strong{white-space:nowrap;max-width:45vw;overflow:hidden;text-overflow:ellipsis}#gali-game .gali-welcome h3{font-size:23px}#gali-game .gali-menu button{padding:6px 7px}#gali-game .gali-full-map{max-height:230px}}
+@media(prefers-reduced-motion:reduce){#gali-game[data-weather="rain"] .gali-weather,#gali-game[data-festival="true"] .gali-festival{animation:none}}

@@ -1,20 +1,22 @@
-# GALI / Indore
-An original, browser-native, third-person exploration and racing game inspired by the streets of Indore. The professional portfolio is untouched. The scenic choice mounts only the game; a direct URL using `/?play=1` bypasses the entry choice.
+# GALI / Indore — city expansion
+Original, procedural browser game inspired by Indore, not a 1:1 geographic or photorealistic replica. The professional portfolio remains separate. `/?play=1` launches straight into the game and offers an immediate one-lap Race Around Indore, free roam, other race modes, and a friends lobby.
 
-## Playing
-- WASD / arrows to walk; drag to look; Shift to sprint.
-- Walk near your orange car and press F to drive or exit it.
-- E interacts with the portfolio buildings or Pixel the cat.
-- R opens racing; H sounds the horn; Shift uses rechargeable nitro and Space brakes.
-- The minimap and Places menu mark destinations. Touch buttons appear for mobile.
-- Sound is opt in and synthesized at runtime, including footsteps, engine, horn, city ambience, checkpoints and countdown.
-- Solo circuit includes three AI drivers and one to three laps.
-- Friends creates or joins an ephemeral room using a 7-character code; the host starts a race with 2–6 drivers.
+## Play
+- WASD / arrows to move, drag to look, F to enter or leave your vehicle.
+- E talks to nearby locals, enters portfolio buildings and checks in at mission targets. Shift boosts, Space brakes, H horns.
+- R opens race selection; M opens the phone; P captures an in-game photograph. Mobile uses touch controls.
+- Seven playable courses: city circuit, auto grand prix, narrow-gali scooter race, midnight race, Gulawat race, personal ghost race, parking challenge. Poha Express is a timed delivery mission.
+- Thirteen original local NPCs, Hindi/Indori subtitles, optional device-native Hindi speech synthesis, with different pitch/rate by character. No imitation or recording of a real meme personality. Voice availability and accent depend on browser/device.
+- Eleven ordered, spatial missions: tour, poha, food trail, delivery, photo check-ins, Pixel, manuscript, startup, clean-up, dictionary, Gair. Press E at physically marked targets. Local coins, missions, discovered expressions, and personal records persist in localStorage; no leaderboard writes.
+- The phone opens missions, map, garage, race menus, records, environment settings and the photo camera. Four vehicle types, paint and three avatar outfits are selectable. Night lighting, rain and festival colour atmosphere are local visual effects.
 
-## Technical design
-The city is a procedural WebGL mesh with an original articulated avatar, colored geometry, a generated storefront atlas, chase camera, collision and local simulation. No asset CDN, third-party game models, new npm dependencies, or server game loop. Game script and scoped styles are loaded only for the scenic route. The canvas caps pixel density; animation suspends in background tabs and when a local menu pauses it. Portfolio APIs are requested on demand only when visitors enter a building.
+## World
+A stylised seven-storey Rajwada-inspired palace, sandstone and timber façade, projected old-city lanes, Sarafa night market, 56 Dukan food street, modern Vijay Nagar, Chhatri promenade, temple square, cricket ground and Gulawat-inspired lotus pond and curved road. The eight districts are compressed fictional geography. The map uses actual game coordinates, not an external map tile service. Checkpoint racing avoids the pedestrian-only market lane. World building chunks are procedural; no borrowed game assets.
 
-Multiplayer uses the project's existing Supabase public URL/anon key and Realtime Broadcast/Presence on a transient room channel. No schema migrations, accounts, or persistent game records required. The deployed project must allow public Realtime channels for anonymous clients. Client snapshots are rate-limited to about 8 per second while racing, and remote cars are interpolated locally; no per-frame API calls or Vercel traffic from gameplay. Friend rooms are social races, not authoritative competitive matchmaking: presence and client scores are not cheat-proof. Room codes are invitations, not access credentials.
+## Implementation and deployment
+Native WebGL procedural geometry and a client-generated sign atlas, client-side physics, character models and audio effects. No new npm dependency, large CDN asset, or server-side game loop. Nearby chunk rendering and capped pixel density; inactive local menus and background tabs suspend animation. Audio/speech start after a visitor action. Content API loads only in a portfolio location. Game data and records stay on the device, and photography produces a download only when requested.
+
+Multiplayer uses the existing project's Supabase Realtime Broadcast/Presence, isolated anonymous client, 2–6 drivers, code/URL invitations and local interpolated state. The default city course is shared. Channel protocol v2 allows expanded city coordinates/checkpoint count. No game database changes. The prior preview failed anonymous Realtime subscription with CHANNEL_ERROR; the connected Supabase account did not expose the portfolio project. Verify its enabled Realtime guest access and two-device race before calling multiplayer functional. Rooms are transient social games, not anti-cheat-authoritative.
 
 ## Verification
-`node tests/indore-city.cjs` exercises geometry, controls, brakes, nitro, collisions, camera, legal circuit checkpoints and opponent completion. For preview smoke testing: open `/?play=1`, walk, enter the car, race, check sound after clicking the Sound option, open a building, and exit back to the portfolio. Verify a friend race in two independent browser sessions against configured Supabase Realtime. Confirm the normal professional mode is unchanged.
+Run `node tests/indore-city.cjs`: destination uniqueness and reachability, NPC quest references, all eleven mission target lists, seven courses and every segment clear of building collisions, parking stop condition, AI opponent completion, 4 vehicles, camera, and geometry. Smoke-test Vercel preview: direct race popup, race countdown, free roam E interaction and subtitles, phone, timed delivery, maps and garage. Benchmark mobile on a physical device before making FPS claims.
