@@ -55,9 +55,12 @@ const car={...game.spawn(),vehicle:'car',speed:15};for(let i=0;i<30;i++)game.ste
 assert(car.steer>0&&car.yaw>0,'steering interpolates');
 console.log('PASS: collision sweep, traffic continuity, network-independent navigation, road surface and steering regressions.');
 
-// Voice packs are validated by manifest, lazy-loaded and never guessed by speaker name.
+// Voice packs are validated by manifest and loaded on demand, with provisional mappings.
 const voiceManifest=JSON.parse(require('node:fs').readFileSync('public/indore-voices/manifest.json','utf8'));
 assert.equal(Object.keys(voiceManifest.clips).length,8);
+assert.equal(Object.keys(voiceManifest.characters).length,8);
+assert.equal(new Set(Object.values(voiceManifest.characters).map(x=>x.clip)).size,8);
+assert.equal(game.resolveVoiceClip(voiceManifest,'bhiya').verifiedTranscript,false);
 for(const clip of Object.values(voiceManifest.clips)){assert.equal(require('node:fs').statSync('public/indore-voices/'+clip.file).size,clip.bytes);assert(clip.seconds>0);}
 for(const id of Object.keys(voiceManifest.characters)){assert(game.characters.some(c=>c.id===id));assert(game.resolveVoiceClip(voiceManifest,id));}
 const mockManifest={...voiceManifest,characters:{bhiya:{clip:'163938',caption:'Test caption',start:1,end:3}}};

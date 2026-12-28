@@ -588,7 +588,7 @@
     if(!clip||typeof clip.file!=='string'||!/^\d{6}-[a-z]+\.mp3$/.test(clip.file)||!Number.isFinite(clip.seconds)||clip.seconds<=0)return null;
     const start=entry.start??0,end=entry.end??clip.seconds;
     if(!Number.isFinite(start)||!Number.isFinite(end)||start<0||end<=start||end>clip.seconds+.1)return null;
-    return {url:voiceDirectory+clip.file,caption:entry.caption,start,end,seconds:end-start};
+    return {url:voiceDirectory+clip.file,caption:entry.caption,verifiedTranscript:entry.verifiedTranscript===true,start,end,seconds:end-start};
   }
   function voiceGain(distance,ambient=false){return clamp(1-distance/18,0,1)*(ambient?.48:.90);}
   // One lazily created, streamed recording at a time. Generation guards prevent late
@@ -683,8 +683,8 @@
     const saveProgress=()=>{try{localStorage.setItem('gali-progress-v4',JSON.stringify(save));}catch{}};
     function gameProgress(){return {coins:save.coins,done:[...save.done],words:[...save.words],records:Object.fromEntries(Object.entries(save.records).map(([k,v])=>[k,v.time])),mission:mission?{id:mission.id,name:mission.name,index:mission.index,total:mission.steps.length,target:byId(mission.steps[mission.index])?.name||'',remaining:mission.seconds?Math.max(0,Math.ceil(mission.seconds-mission.elapsed)):null}:null};}
     function reportProgress(){hooks.onProgress?.(gameProgress());}
-    let voiceManifest=null;
-    fetch(voiceDirectory+'manifest.json',{cache:'no-cache'}).then(r=>r.ok?r.json():null).then(m=>{if(disposed||m?.version!==1)return;voiceManifest=m;for(const char of characters){const clip=resolveVoiceClip(m,char.id);if(clip){char.line=clip.caption;char.voice=clip.caption;}}}).catch(()=>{});
+    const voiceManifest=hooks.voiceManifest?.version===1?hooks.voiceManifest:null;
+    for(const char of characters){const clip=resolveVoiceClip(voiceManifest,char.id);char.hasRecording=!!clip;char.verifiedTranscript=!!clip?.verifiedTranscript;if(clip?.verifiedTranscript)char.line=clip.caption;}
     function voiceDistance(id){const char=characters.find(p=>p.id===id);return char?Math.hypot(char.x-player.x,char.z-player.z):0;}
     function fallbackVoice(id,ambient,distance){
       const char=characters.find(p=>p.id===id);
@@ -694,7 +694,7 @@
       voice.pitch=char.pitch||1;voice.rate=char.rate||1;voice.volume=voiceGain(ambient?distance:Math.min(distance,8),ambient);try{synth.speak(voice);}catch{}
     }
     const recordedVoice=voicePlayback({createAudio:()=>new Audio(),stopSpeech:()=>window.speechSynthesis?.cancel(),speechBusy:()=>!!window.speechSynthesis?.speaking,fallback:fallbackVoice});
-    function speak(id,ambient=false){if(!soundEnabled||!characters.some(p=>p.id===id))return;const clip=resolveVoiceClip(voiceManifest,id);recordedVoice.play(id,clip,ambient,voiceDistance(id));}
+    function speak(id,ambient=false){if(!soundEnabled||!characters.some(p=>p.id===id))return;const clip=resolveVoiceClip(voiceManifest,id);if(ambient&&clip&&!clip.verifiedTranscript)return;recordedVoice.play(id,clip,ambient,voiceDistance(id));}
     function startMission(id){if(race)return false;const m=missions.find(q=>q.id===id);if(!m)return false;mission={...m,index:0,elapsed:0};waypoint=m.steps[0];if(id==='gair'){env.festival=true;host.dataset.festival='true';}reportProgress();redraw();hooks.onNotice?.(m.name+' · '+byId(waypoint)?.name);return true;}
     function cancelMission(){mission=null;waypoint='';reportProgress();redraw();}
     function collectStep(p){if(!mission||p.id!==mission.steps[mission.index])return false;mission.index++;audio.chime();
@@ -719,8 +719,10 @@
     function closeDialogue(){if(talking)recordedVoice.stop();talking=null;bubble.hidden=true;}
     function showDialogue(p){talking=p;talkUntil=Date.now()+Math.max(12000,(resolveVoiceClip(voiceManifest,p.id)?.seconds||0)*1000+1800);bubble.replaceChildren();
       const name=document.createElement('strong'),line=document.createElement('p'),reply=document.createElement('small'),button=document.createElement('button');
-      name.textContent=p.name;line.textContent=p.line;reply.textContent=p.reply;button.textContent=p.quest?'Mission details':'Continue conversation';bubble.append(name,line,reply,button);
-      button.onclick=()=>{closeDialogue();setPaused(true);hooks.onNPC?.(p.id);};bubble.hidden=false;
+      name.textContent=p.name;line.textContent=p.hasRecording&&!p.verifiedTranscript?'Recorded dialogue available · written greeting: '+p.line:p.line;reply.textContent=p.reply;button.textContent=p.quest?'Mission details':'Continue conversation';bubble.append(name,line,reply,button);
+      button.onclick=()=>{closeDialogue();setPaused(true);hooks.onNPC?.(p.id);};
+      if(p.hasRecording){const play=document.createElement('button');play.textContent='▶ Play recording';play.onclick=()=>{if(!soundEnabled){soundEnabled=true;audio.set(true);recordedVoice.enable(true);hooks.onSound?.(true);}talkUntil=Date.now()+Math.max(12000,(resolveVoiceClip(voiceManifest,p.id)?.seconds||0)*1000+1800);speak(p.id);};bubble.insertBefore(play,button);}
+      bubble.hidden=false;
     }
     function clearKeys(){keys.clear();touch.clear();controls.forEach(b=>b.removeAttribute('data-held'));}
     function redraw(){dirty=true;if(!raf&&!disposed&&!document.hidden)raf=requestAnimationFrame(frame);}
@@ -749,7 +751,7 @@
       ghost=c.ghost?save.records['ghost:'+laps]?.trace||null:null;audio.chime();canvas.focus({preventScroll:true});redraw();
     }
     function endRace(){if(player.vehicle!=='walk'){parked={x:player.x,z:player.z,yaw:player.yaw};vehicleChoice=player.vehicle;}race=null;bots=[];ghost=null;remotes.clear();clearKeys();player.speed=0;paused=false;pauseAt=0;waypoint=mission?.steps[mission.index]||'';redraw();}
-    function setPaused(v){if(v){closeDialogue();recordedVoice.stop();}if(v&&!paused&&race?.mode==='solo'&&!race.finish)pauseAt=Date.now();if(!v&&pauseAt&&race?.mode==='solo'){race.startAt+=Date.now()-pauseAt;pauseAt=0;}paused=!!v;clearKeys();if(!v)canvas.focus({preventScroll:true});redraw();}
+    function setPaused(v){if(v||paused){closeDialogue();recordedVoice.stop();}if(v&&!paused&&race?.mode==='solo'&&!race.finish)pauseAt=Date.now();if(!v&&pauseAt&&race?.mode==='solo'){race.startAt+=Date.now()-pauseAt;pauseAt=0;}paused=!!v;clearKeys();if(!v)canvas.focus({preventScroll:true});redraw();}
     function focus(){canvas.focus({preventScroll:true});redraw();}
     function setRemote(id,state){if(!race||race.id!==state.raceId||race.mode!=='online')return;const old=remotes.get(id);remotes.set(id,{...state,x:old?.x??state.x,z:old?.z??state.z,yaw:old?.yaw??state.yaw,tx:state.x,tz:state.z,tyaw:state.yaw,last:Date.now()});}
     function removeRemote(id){remotes.delete(id);}

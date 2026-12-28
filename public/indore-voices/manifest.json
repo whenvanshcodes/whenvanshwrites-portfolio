@@ -58,6 +58,47 @@
       "sourceMd5": "0caefb5121de2066fcd885d339bc8450"
     }
   },
-  "characters": {},
+  "characters": {
+    "vansh": {
+      "clip": "163938",
+      "caption": "Recorded dialogue (transcript unavailable)",
+      "verifiedTranscript": false
+    },
+    "bhiya": {
+      "clip": "164050",
+      "caption": "Recorded dialogue (transcript unavailable)",
+      "verifiedTranscript": false
+    },
+    "jeeravan": {
+      "clip": "164222",
+      "caption": "Recorded dialogue (transcript unavailable)",
+      "verifiedTranscript": false
+    },
+    "deliverybhai": {
+      "clip": "164333",
+      "caption": "Recorded dialogue (transcript unavailable)",
+      "verifiedTranscript": false
+    },
+    "kalesh": {
+      "clip": "164441",
+      "caption": "Recorded dialogue (transcript unavailable)",
+      "verifiedTranscript": false
+    },
+    "shortcut": {
+      "clip": "164508",
+      "caption": "Recorded dialogue (transcript unavailable)",
+      "verifiedTranscript": false
+    },
+    "sarafaseth": {
+      "clip": "164541",
+      "caption": "Recorded dialogue (transcript unavailable)",
+      "verifiedTranscript": false
+    },
+    "rinku": {
+      "clip": "164608",
+      "caption": "Recorded dialogue (transcript unavailable)",
+      "verifiedTranscript": false
+    }
+  },
   "scenes": {}
 }

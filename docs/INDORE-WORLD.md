@@ -27,7 +27,7 @@ Run `node tests/indore-city.cjs`: destination uniqueness and reachability, NPC q
 - Physics now uses swept substeps and dynamic vehicle/traffic colliders, soft off-road speed limits, speed-sensitive steering and a shorter chase camera with wall avoidance.
 - Local traffic follows closed lane loops and yields to the player and other agents. Pedestrians have persistent positions and walkway patrols; no random frame-based vehicle teleportation. NPC interactions show a world-anchored dialogue with a mission-details action; they close when the player walks away. Character faces and Rajwada plaza props have extra procedural details.
 - Free-roam navigation uses a collision-checked grid for route lines. Vehicles prefer roads; pedestrians can use walkable open space. Route lines are guidance, not exact turn-by-turn routing.
-- Rain changes the ambience; existing Hindi device speech remains available. Imported recordings require a verified character-to-clip mapping before integration.
+- Rain changes the ambience; existing Hindi device speech remains available. Eight recordings have provisional character assignments based on voice profiles.
 - Mobile target sizing and safe-area padding are improved. The renderer adapts pixel density and chunk distance to sustained frame timings; this is not a measured hardware FPS guarantee.
 - Multiplayer rejects duplicate starts, validates outgoing snapshots, and ignores stale room departure callbacks.
 - Verification: `node tests/indore-city.cjs` includes traffic loop, collision sweep, steering and route regression tests. Run the full Next production build, mobile/low-end physical-device QA, WebGL context and two-device Supabase race before merging or deploying. No real-world benchmark or production connection is claimed.
@@ -39,12 +39,10 @@ as normalized 48 kbps mono MP3 files in `public/indore-voices/`. The source file
 remain untouched. The manifest records source checksums and durations. No voice
 audio is fetched before a mapped line is played.
 
-The `characters` mapping must use a verified existing NPC ID with an entry such
+The `characters` mapping uses an existing NPC ID with an entry such
 as `{"clip":"163938","caption":"Exact spoken words","start":0,"end":3.2}`.
 Optional start/end fields allow a multi-line recording to be segmented without
 re-encoding. `scenes` is reserved for future verified narration assignments.
-Until the dialogue is identified, leave the mappings empty: the existing Hindi
-speech synthesis and subtitles remain functional. A single recording plays at
+The owner requested provisional assignments based on voice profiles; all eight are active for explicit interactions. Spoken content has not been transcribed, so the written greetings are labelled separately and no exact subtitles are claimed. Unverified recordings are not played as ambient chatter. A single recording plays at
 a time, with distance attenuation, mute, visibility and teardown cleanup, and
-speech synthesis fallback on an unavailable recording. Do not map by voice name
-alone: multiple recordings use Krish.
+speech synthesis fallback on an unavailable recording. The provisional assignments are editable in the manifest; mark verifiedTranscript true only after confirming the exact caption.
