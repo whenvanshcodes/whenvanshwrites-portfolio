@@ -19,10 +19,10 @@ const colors=['#e7663a','#e4bc42','#529fa4','#7894d2','#e2d7bf','#a26dba'];
 let loader:Promise<Engine>|null=null;
 function loadEngine(){
   const w=window as Window&{IndoreCity?:Engine};if(w.IndoreCity)return Promise.resolve(w.IndoreCity);
-  if(!loader)loader=new Promise((resolve,reject)=>{const s=document.createElement('script');s.src='/indore-city.js?v=gali-3';s.async=true;s.onload=()=>{if(w.IndoreCity)resolve(w.IndoreCity);else{loader=null;s.remove();reject(Error('Game engine could not initialize.'));}};s.onerror=()=>{loader=null;s.remove();reject(Error('Game file failed to load.'));};document.head.append(s);});
+  if(!loader)loader=new Promise((resolve,reject)=>{const s=document.createElement('script');s.src='/indore-city.js?v=gali-3';s.async=true;s.onload=()=>{if(w.IndoreCity)resolve(w.IndoreCity);else{loader=null;s.remove();reject(Error('Game engine could not initialize.'));}};s.onerror=()=>{loader=null;s.remove();reject(Error('Game file failed to load.'));};document.head.appendChild(s);});
   return loader;
 }
-function linkStyle(){if(document.getElementById('gali-style'))return;const style=document.createElement('link');style.id='gali-style';style.rel='stylesheet';style.href='/indore-city.css?v=gali-3';document.head.append(style);}
+function linkStyle(){if(document.getElementById('gali-style'))return;const style=document.createElement('link');style.id='gali-style';style.rel='stylesheet';style.href='/indore-city.css?v=gali-3';document.head.appendChild(style);}
 function validUrl(s?:string){return typeof s==='string'&&/^https?:\/\//i.test(s);}
 function ProjectCard({p}:{p:Project}){return <details className="gali-project"><summary><strong>{p.title}</strong><span>{p.summary}</span></summary><p>{p.intro}</p><h4>The question</h4><p>{p.question}</p><h4>What I built</h4><ul>{p.work?.map((x,i)=><li key={i}>{x}</li>)}</ul><h4>Outcome</h4><p>{p.outcome}</p><div className="gali-tags">{p.stack?.map((s,i)=><span key={i}>{s}</span>)}</div><div className="gali-links">{validUrl(p.website)&&<a href={p.website} target="_blank" rel="noreferrer">Visit project ↗</a>}{validUrl(p.repository)&&<a href={p.repository} target="_blank" rel="noreferrer">Source code ↗</a>}</div></details>}
 function PlaceContent({id,content,writing,series,onRace}:{id:string;content:Content;writing:Writing[];series:Series[];onRace:()=>void}){
@@ -79,9 +79,9 @@ export default function IndoreGame({onReady,onExit}:Props){
   },[onReady]);
   useEffect(()=>{
     if(panel!=='place')return;
-    if(!loadedContent.current){loadedContent.current=true;fetch('/api/portfolio').then(r=>r.ok?r.json():null).then(d=>{if(alive.current&&d?.content)setContent(d.content);}).catch(()=>{loadedContent.current=false;});}
-    if(place==='writing'&&!loadedWriting.current){loadedWriting.current=true;fetch('/api/writings').then(r=>r.ok?r.json():null).then(d=>{if(alive.current&&Array.isArray(d?.writings))setWriting(d.writings);}).catch(()=>{loadedWriting.current=false;});}
-    if(place==='photo'&&!loadedSeries.current){loadedSeries.current=true;fetch('/api/series').then(r=>r.ok?r.json():null).then(d=>{if(alive.current&&Array.isArray(d?.series))setSeries(d.series);}).catch(()=>{loadedSeries.current=false;});}
+    if(!loadedContent.current){loadedContent.current=true;fetch('/api/portfolio').then(async r=>r.ok?await r.json() as {content?:Content}:null).then(d=>{if(alive.current&&d?.content)setContent(d.content);}).catch(()=>{loadedContent.current=false;});}
+    if(place==='writing'&&!loadedWriting.current){loadedWriting.current=true;fetch('/api/writings').then(async r=>r.ok?await r.json() as {writings?:Writing[]}:null).then(d=>{if(alive.current&&Array.isArray(d?.writings))setWriting(d.writings);}).catch(()=>{loadedWriting.current=false;});}
+    if(place==='photo'&&!loadedSeries.current){loadedSeries.current=true;fetch('/api/series').then(async r=>r.ok?await r.json() as {series?:Series[]}:null).then(d=>{if(alive.current&&Array.isArray(d?.series))setSeries(d.series);}).catch(()=>{loadedSeries.current=false;});}
   },[panel,place]);
   const toggleSound=()=>{const next=!sound;controller.current?.setSound(next);setSound(next);};
   const title=panel==='place'?displayNames[place]||'Explore':panel==='race'?'City circuit':panel==='friends'?'Race with friends':panel==='map'?'Explore Indore':panel==='result'?'Finish line':'Game paused';
