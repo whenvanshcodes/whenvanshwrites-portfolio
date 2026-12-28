@@ -1,0 +1,86 @@
+/* Only the lazy-loaded scenic portfolio receives this original 3D view. */
+#indore-city{--city-ink:#213a3b;--city-cream:#f9f0dc;--city-gold:#ecc77e;--city-panel:#20373b;min-width:0;width:100%;color:var(--city-ink);font-family:var(--font,system-ui);isolation:isolate;border:1px solid #a9b1a366;border-radius:19px;overflow:hidden;background:#f7f1e7;box-shadow:0 14px 38px #1d334317}
+#indore-city [hidden]{display:none!important}
+#indore-city button,#indore-city select{font:inherit;cursor:pointer}
+#indore-city button:disabled{cursor:default;opacity:.5}
+#indore-city button:focus-visible,#indore-city select:focus-visible,#indore-city canvas:focus-visible{outline:3px solid #f0b858;outline-offset:2px}
+#indore-city .city-bar{padding:17px 20px;display:flex;align-items:center;justify-content:space-between;gap:12px;background:#f7f1e7}
+.city-identity{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.city-identity>span{width:100%;font:600 10px/1.2 var(--mono,monospace);letter-spacing:1.8px;color:#73817a}
+.city-identity strong{font-family:Georgia,serif;font-weight:500;font-size:37px;letter-spacing:-2px;line-height:.95}
+.city-dot{color:#b47e45}.city-identity small{color:#697c74;font-size:12px}
+#indore-city .city-classic{border:1px solid #aeb9a9;background:#fff9ed;padding:10px 12px;border-radius:8px;color:#35544e;font-size:12px;white-space:nowrap;min-height:40px}
+#city-fallback{margin:0;padding:12px 20px;color:#685b43;font-size:13px}
+.city-scene{background:#1e3438}
+.city-viewport{position:relative;width:100%;height:clamp(370px,60vw,630px);min-height:360px;overflow:hidden;background:#a9c0bd;isolation:isolate}
+.city-render{display:block;width:100%;height:100%;touch-action:none;outline-offset:-4px!important;cursor:grab}
+.city-render:active{cursor:grabbing}
+.city-screen-header,.city-screen-footer{position:absolute;left:0;right:0;display:flex;align-items:flex-start;justify-content:space-between;gap:10px;pointer-events:none;z-index:2;padding:16px}
+.city-screen-header{top:0;background:linear-gradient(#1a333971,transparent)}
+.city-screen-footer{bottom:0;align-items:flex-end;background:linear-gradient(transparent,#1a333994)}
+.city-location{display:flex;flex-direction:column;gap:4px;background:#172f35eb;color:#fff4df;padding:10px 13px;border:1px solid #f8ecc330;border-radius:9px;box-shadow:0 4px 13px #1d2c3440}
+.city-location span,.city-telemetry span{font:600 10px/1.1 var(--mono,monospace);letter-spacing:1.5px;color:#e1c48d}
+.city-location strong{font-weight:500;font-size:14px;white-space:nowrap}
+.city-screen-actions{display:flex;gap:5px;flex-wrap:wrap;justify-content:flex-end;pointer-events:auto}
+#indore-city .city-screen-actions button{border:1px solid #e2dbc650;background:#1a303ae9;color:#f8eed7;border-radius:7px;font-size:12px;font-weight:600;min-height:35px;padding:7px 10px;box-shadow:0 4px 12px #16303633}
+#indore-city .city-screen-actions button:hover{background:#38565a}
+.city-map-card{position:absolute;right:16px;top:70px;z-index:2;background:#172f35e9;color:#ead9b0;border:1px solid #f7d9975e;border-radius:9px;overflow:hidden;pointer-events:none;box-shadow:0 5px 14px #162c305c}
+.city-map{display:block;width:132px;height:160px;image-rendering:auto}
+.city-map-card>div{padding:5px;display:flex;justify-content:center;gap:4px;align-items:center;font:8px/1.2 var(--mono,monospace)}
+.city-map-dot{width:6px;height:6px;border-radius:50%;background:#f9d17f}.city-map-square{width:6px;height:6px;background:#bba38b;margin-left:4px}
+.city-labels{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+#indore-city .city-pin{position:absolute;transform:translate(-50%,-100%);font-size:11px;font-weight:600;color:#293f3e;background:#fff5dfeb;border:1px solid #bba27b72;padding:6px 9px;border-radius:5px;box-shadow:0 4px 9px #182f3955;white-space:nowrap;pointer-events:auto;max-width:205px;overflow:hidden;text-overflow:ellipsis}
+#indore-city .city-pin::after{content:"";position:absolute;bottom:-4px;left:calc(50% - 3px);width:6px;height:6px;background:inherit;transform:rotate(45deg)}
+#indore-city .city-pin:hover,#indore-city .pin-near{background:#f2c986;z-index:1}
+#indore-city .pin-target{background:#f0c668;outline:2px solid #fff2bc}
+.city-telemetry{display:grid;gap:5px;color:#f8eed7;background:#192f34e6;padding:9px 12px;border:1px solid #b1b5a24d;border-radius:8px;min-width:80px}
+.city-telemetry strong{font:600 14px/1.3 var(--mono,monospace)}
+.city-nearby-card{max-width:min(60%,330px);min-width:160px;display:flex;flex-direction:column;align-items:flex-end;gap:7px}
+#indore-city .city-nearby-card p{background:#192f34e6;color:#f8eed7;border:1px solid #d9d3b638;border-radius:7px;font-size:12px;text-align:right;padding:8px 10px;margin:0}
+#indore-city #city-enter{pointer-events:auto;border:1px solid #e9c784;border-radius:8px;background:#f4d69c;color:#263e3f;font-size:13px;font-weight:700;min-height:39px;padding:8px 11px;box-shadow:0 4px 15px #17292a66}
+#indore-city #city-enter:disabled{display:none}
+#indore-city kbd{border:1px solid currentColor;border-radius:3px;padding:1px 4px;font:10px/1.5 var(--mono,monospace)}
+.city-controls{display:flex;align-items:flex-end;flex-wrap:wrap;gap:8px;padding:12px 14px;color:#e6dabe;border-top:1px solid #4e6665;background:#21383d}
+.city-select{display:grid;gap:5px;min-width:0;flex:1 1 116px}
+.city-destination{flex:2 1 200px}
+.city-select label{font-size:10px;letter-spacing:.7px;color:#ecce91;text-transform:uppercase}
+#indore-city .city-controls select,#indore-city .city-controls button{background:#2c474a;color:#f8eed7;border:1px solid #748d826e;border-radius:7px;min-height:40px;padding:8px;font-size:12px;max-width:100%}
+#indore-city .city-controls button:hover:not(:disabled),#indore-city .city-controls button[data-held="true"]{background:#f1ca83;color:#20393a}
+.city-touch{display:flex;gap:5px;flex-wrap:nowrap}
+#indore-city .city-touch button{padding:6px 8px;min-width:34px;font-size:17px;touch-action:none;font-weight:500}
+.city-help{display:flex;flex-wrap:wrap;gap:9px 17px;align-items:center;padding:10px 14px 13px;background:#21383d;color:#bdcec5;border-top:1px solid #748d8245;font-size:10px}
+.city-help span:last-child{margin-left:auto;color:#d9c39a}
+#indore-city:fullscreen,#indore-city.city-expanded{width:100%;height:100%;max-height:none;border-radius:0;display:flex;flex-direction:column;background:#21383d}
+#indore-city.city-expanded{position:fixed;inset:0;z-index:5000}
+#indore-city:fullscreen .city-scene,#indore-city.city-expanded .city-scene{height:100%;min-height:0;display:flex;flex-direction:column}
+#indore-city:fullscreen .city-viewport,#indore-city.city-expanded .city-viewport{height:auto;min-height:0;flex:1}
+body:not(.professional-mode):not(.driving) #portfolio-root .world-main.indore-active>.viewport,body:not(.professional-mode):not(.driving) #portfolio-root .world-main.indore-active>.drive-hud,body:not(.professional-mode):not(.driving) #portfolio-root .world-main.indore-active>.world-bottom{display:none!important}
+body.driving #indore-city{display:none!important}
+@media all{
+ body:not(.professional-mode):not(.driving) #portfolio-root .world-main:has(#indore-city){grid-template-rows:auto auto auto auto auto auto auto}
+ body:not(.professional-mode):not(.driving) #portfolio-root .world-main:has(#indore-city) #indore-city{grid-row:3}
+ body:not(.professional-mode):not(.driving) #portfolio-root .world-main:has(#indore-city)>.viewport{grid-row:4}
+ body:not(.professional-mode):not(.driving) #portfolio-root .world-main:has(#indore-city)>.drive-hud{grid-row:5}
+ body:not(.professional-mode):not(.driving) #portfolio-root .world-main:has(#indore-city)>.world-bottom{grid-row:6}
+ body:not(.professional-mode):not(.driving) #portfolio-root .world-main:has(#indore-city)>.world-caption{grid-row:7}
+ body:not(.professional-mode):not(.driving) #portfolio-root .world-main.indore-active{grid-template-rows:auto auto auto auto;height:auto;min-height:0}
+ body:not(.professional-mode):not(.driving) #portfolio-root .world-main.indore-active>.world-caption{grid-row:4}
+ body:not(.professional-mode):not(.driving) #portfolio-root .world-main:has(#indore-city):not(.indore-active)>.viewport{height:auto;aspect-ratio:17/12;min-height:260px}
+}
+@media(max-width:700px){
+ body:not(.professional-mode):not(.driving) #portfolio-root .world-main:has(#indore-city){height:auto;min-height:0}
+ #indore-city{margin:0 0 10px;border-radius:13px}
+ #indore-city .city-bar{padding:12px}
+ .city-identity strong{font-size:31px}.city-identity small{display:none}
+ .city-viewport{height:clamp(390px,105vw,520px)}
+ .city-screen-header,.city-screen-footer{padding:9px}
+ .city-location{padding:7px}.city-location strong{display:none}.city-location span{font-size:9px}
+ #indore-city .city-screen-actions button{font-size:10px;padding:5px 6px;min-height:33px}
+ .city-map-card{right:8px;top:53px}.city-map{width:86px;height:104px}.city-map-card>div{font-size:6px}
+ #indore-city .city-pin{font-size:10px;padding:5px 6px;max-width:130px}
+ .city-controls{padding:10px;gap:7px}.city-select{flex:1 1 105px}.city-destination{flex:2 1 150px}
+ .city-touch{width:100%;justify-content:space-between}
+ #indore-city .city-touch button{flex:1;min-height:45px}
+ .city-help{padding:7px 10px 10px;gap:8px}.city-help span:last-child{margin-left:0}
+}
+@media(prefers-reduced-motion:reduce){#indore-city *{transition:none!important;scroll-behavior:auto!important}}
