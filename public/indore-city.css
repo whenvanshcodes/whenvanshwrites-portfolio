@@ -156,3 +156,16 @@ html.gali-playing,body.gali-playing{overflow:hidden!important;overscroll-behavio
 #gali-game .gali-download{display:block;text-align:center;margin:12px auto;padding:10px;text-decoration:none!important;background:#375456;border:1px solid #78998f;border-radius:8px}
 @media (max-width:700px),(pointer:coarse){#gali-game .gali-wallet{top:138px;left:12px;font-size:10px;padding:4px 8px}#gali-game .gali-objective:has(.gali-mission-status)+.gali-wallet{top:155px}#gali-game .gali-objective{max-width:52vw}#gali-game .gali-objective strong{white-space:nowrap;max-width:45vw;overflow:hidden;text-overflow:ellipsis}#gali-game .gali-welcome h3{font-size:23px}#gali-game .gali-menu button{padding:6px 7px}#gali-game .gali-full-map{max-height:230px}}
 @media(prefers-reduced-motion:reduce){#gali-game[data-weather="rain"] .gali-weather,#gali-game[data-festival="true"] .gali-festival{animation:none}}
+
+
+/* In-world conversation, anchored to the speaker instead of a blocking modal. */
+#gali-game .gali-world-dialogue{position:absolute;z-index:5;transform:translate(-50%,-100%);width:min(300px,78vw);padding:12px 14px;color:#fff5dc;background:#142b31f5;border:1px solid #e6bd6e;border-radius:12px;box-shadow:0 8px 24px #09191b80;text-align:left;pointer-events:auto}
+#gali-game .gali-world-dialogue strong{color:#ffd47c;display:block;font-size:12px}
+#gali-game .gali-world-dialogue p{margin:5px 0;font-size:14px;font-weight:700;line-height:1.3}
+#gali-game .gali-world-dialogue small{display:block;color:#cadbd5;font-size:11px;margin-bottom:8px}
+#gali-game .gali-world-dialogue button{min-height:38px;font-size:12px;box-shadow:none}
+@media (max-width:700px),(pointer:coarse){
+  #gali-game .gali-action button,#gali-game .gali-touch button{min-width:48px;min-height:48px;touch-action:none}
+  #gali-game .gali-world-dialogue{left:50%!important;top:48%!important;max-width:calc(100vw - 24px)}
+  #gali-game .gali-touch{padding-bottom:env(safe-area-inset-bottom)}
+}

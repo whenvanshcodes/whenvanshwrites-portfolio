@@ -50,7 +50,7 @@ export async function connectRaceRoom(codeInput:string,host:boolean,callbacks:Ca
     previous.filter(p=>!members.some(m=>p.id===m.id)).forEach(p=>callbacks.onLeave(p.id));
   }
   function acceptStart(p:Record<string,unknown>){
-    if(closed||p.host!==currentHost()?.id||!validId(p.id)||!numberIn(p.startAt,Date.now()-1000,Date.now()+15000)||!numberIn(p.laps,1,3)||!Number.isInteger(p.laps)||!Array.isArray(p.roster)||p.roster.length<2||p.roster.length>6||!p.roster.every(validId)||new Set(p.roster).size!==p.roster.length||!p.roster.includes(id))return;
+    if(closed||started||p.host!==currentHost()?.id||!validId(p.id)||!numberIn(p.startAt,Date.now()-1000,Date.now()+15000)||!numberIn(p.laps,1,3)||!Number.isInteger(p.laps)||!Array.isArray(p.roster)||p.roster.length<2||p.roster.length>6||!p.roster.every(validId)||new Set(p.roster).size!==p.roster.length||!p.roster.includes(id))return;
     active=p.id;roster=p.roster;started=true;lastSent=0;callbacks.onStart({id:active,startAt:p.startAt,mode:'online',index:roster.indexOf(id),laps:p.laps});
   }
   channel.on('presence',{event:'sync'},sync)
@@ -77,9 +77,10 @@ export async function connectRaceRoom(codeInput:string,host:boolean,callbacks:Ca
       if(!host||!connected||started||members.length<2)throw Error('Wait for at least one friend to join.');
       const ids=members.slice(0,6).map(m=>m.id);
       const payload={host:id,id:crypto.randomUUID(),startAt:Date.now()+4500,laps:Math.max(1,Math.min(3,Math.floor(laps))),roster:ids};
-      const result=await send('start',payload);if(result!=='ok')throw Error('Start signal failed. Please try again.');acceptStart(payload);
+      const result=await send('start',payload);if(closed||!connected)throw Error('The room disconnected before the race could start.');if(result!=='ok')throw Error('Start signal failed. Please try again.');acceptStart(payload);
     },
-    sendState(state){if(!connected||!active||state.raceId!==active||Date.now()-lastSent<115)return;lastSent=Date.now();void send('state',{id,state}).catch(()=>{});},
+    sendState(state){if(!connected||!active||!validSnapshot(state)||state.raceId!==active||Date.now()-lastSent<115)return;lastSent=Date.now();void send('state',{id,state}).catch(()=>{});},
     close,
   };
 }
+

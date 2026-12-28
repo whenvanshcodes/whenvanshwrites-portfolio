@@ -20,3 +20,14 @@ Multiplayer uses the existing project's Supabase Realtime Broadcast/Presence, is
 
 ## Verification
 Run `node tests/indore-city.cjs`: destination uniqueness and reachability, NPC quest references, all eleven mission target lists, seven courses and every segment clear of building collisions, parking stop condition, AI opponent completion, 4 vehicles, camera, and geometry. Smoke-test Vercel preview: direct race popup, race countdown, free roam E interaction and subtitles, phone, timed delivery, maps and garage. Benchmark mobile on a physical device before making FPS claims.
+
+
+## Refinement release candidate
+
+- Physics now uses swept substeps and dynamic vehicle/traffic colliders, soft off-road speed limits, speed-sensitive steering and a shorter chase camera with wall avoidance.
+- Local traffic follows closed lane loops and yields to the player and other agents. Pedestrians have persistent positions and walkway patrols; no random frame-based vehicle teleportation. NPC interactions show a world-anchored dialogue with a mission-details action; they close when the player walks away. Character faces and Rajwada plaza props have extra procedural details.
+- Free-roam navigation uses a collision-checked grid for route lines. Vehicles prefer roads; pedestrians can use walkable open space. Route lines are guidance, not exact turn-by-turn routing.
+- Rain changes the ambience; existing Hindi device speech remains available. Imported recordings require a verified character-to-clip mapping before integration.
+- Mobile target sizing and safe-area padding are improved. The renderer adapts pixel density and chunk distance to sustained frame timings; this is not a measured hardware FPS guarantee.
+- Multiplayer rejects duplicate starts, validates outgoing snapshots, and ignores stale room departure callbacks.
+- Verification: `node tests/indore-city.cjs` includes traffic loop, collision sweep, steering and route regression tests. Run the full Next production build, mobile/low-end physical-device QA, WebGL context and two-device Supabase race before merging or deploying. No real-world benchmark or production connection is claimed.
