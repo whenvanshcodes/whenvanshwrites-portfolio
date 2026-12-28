@@ -1,86 +1,104 @@
-/* Only the lazy-loaded scenic portfolio receives this original 3D view. */
-#indore-city{--city-ink:#213a3b;--city-cream:#f9f0dc;--city-gold:#ecc77e;--city-panel:#20373b;min-width:0;width:100%;color:var(--city-ink);font-family:var(--font,system-ui);isolation:isolate;border:1px solid #a9b1a366;border-radius:19px;overflow:hidden;background:#f7f1e7;box-shadow:0 14px 38px #1d334317}
-#indore-city [hidden]{display:none!important}
-#indore-city button,#indore-city select{font:inherit;cursor:pointer}
-#indore-city button:disabled{cursor:default;opacity:.5}
-#indore-city button:focus-visible,#indore-city select:focus-visible,#indore-city canvas:focus-visible{outline:3px solid #f0b858;outline-offset:2px}
-#indore-city .city-bar{padding:17px 20px;display:flex;align-items:center;justify-content:space-between;gap:12px;background:#f7f1e7}
-.city-identity{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
-.city-identity>span{width:100%;font:600 10px/1.2 var(--mono,monospace);letter-spacing:1.8px;color:#73817a}
-.city-identity strong{font-family:Georgia,serif;font-weight:500;font-size:37px;letter-spacing:-2px;line-height:.95}
-.city-dot{color:#b47e45}.city-identity small{color:#697c74;font-size:12px}
-#indore-city .city-classic{border:1px solid #aeb9a9;background:#fff9ed;padding:10px 12px;border-radius:8px;color:#35544e;font-size:12px;white-space:nowrap;min-height:40px}
-#city-fallback{margin:0;padding:12px 20px;color:#685b43;font-size:13px}
-.city-scene{background:#1e3438}
-.city-viewport{position:relative;width:100%;height:clamp(370px,60vw,630px);min-height:360px;overflow:hidden;background:#a9c0bd;isolation:isolate}
-.city-render{display:block;width:100%;height:100%;touch-action:none;outline-offset:-4px!important;cursor:grab}
-.city-render:active{cursor:grabbing}
-.city-screen-header,.city-screen-footer{position:absolute;left:0;right:0;display:flex;align-items:flex-start;justify-content:space-between;gap:10px;pointer-events:none;z-index:2;padding:16px}
-.city-screen-header{top:0;background:linear-gradient(#1a333971,transparent)}
-.city-screen-footer{bottom:0;align-items:flex-end;background:linear-gradient(transparent,#1a333994)}
-.city-location{display:flex;flex-direction:column;gap:4px;background:#172f35eb;color:#fff4df;padding:10px 13px;border:1px solid #f8ecc330;border-radius:9px;box-shadow:0 4px 13px #1d2c3440}
-.city-location span,.city-telemetry span{font:600 10px/1.1 var(--mono,monospace);letter-spacing:1.5px;color:#e1c48d}
-.city-location strong{font-weight:500;font-size:14px;white-space:nowrap}
-.city-screen-actions{display:flex;gap:5px;flex-wrap:wrap;justify-content:flex-end;pointer-events:auto}
-#indore-city .city-screen-actions button{border:1px solid #e2dbc650;background:#1a303ae9;color:#f8eed7;border-radius:7px;font-size:12px;font-weight:600;min-height:35px;padding:7px 10px;box-shadow:0 4px 12px #16303633}
-#indore-city .city-screen-actions button:hover{background:#38565a}
-.city-map-card{position:absolute;right:16px;top:70px;z-index:2;background:#172f35e9;color:#ead9b0;border:1px solid #f7d9975e;border-radius:9px;overflow:hidden;pointer-events:none;box-shadow:0 5px 14px #162c305c}
-.city-map{display:block;width:132px;height:160px;image-rendering:auto}
-.city-map-card>div{padding:5px;display:flex;justify-content:center;gap:4px;align-items:center;font:8px/1.2 var(--mono,monospace)}
-.city-map-dot{width:6px;height:6px;border-radius:50%;background:#f9d17f}.city-map-square{width:6px;height:6px;background:#bba38b;margin-left:4px}
-.city-labels{position:absolute;inset:0;pointer-events:none;overflow:hidden}
-#indore-city .city-pin{position:absolute;transform:translate(-50%,-100%);font-size:11px;font-weight:600;color:#293f3e;background:#fff5dfeb;border:1px solid #bba27b72;padding:6px 9px;border-radius:5px;box-shadow:0 4px 9px #182f3955;white-space:nowrap;pointer-events:auto;max-width:205px;overflow:hidden;text-overflow:ellipsis}
-#indore-city .city-pin::after{content:"";position:absolute;bottom:-4px;left:calc(50% - 3px);width:6px;height:6px;background:inherit;transform:rotate(45deg)}
-#indore-city .city-pin:hover,#indore-city .pin-near{background:#f2c986;z-index:1}
-#indore-city .pin-target{background:#f0c668;outline:2px solid #fff2bc}
-.city-telemetry{display:grid;gap:5px;color:#f8eed7;background:#192f34e6;padding:9px 12px;border:1px solid #b1b5a24d;border-radius:8px;min-width:80px}
-.city-telemetry strong{font:600 14px/1.3 var(--mono,monospace)}
-.city-nearby-card{max-width:min(60%,330px);min-width:160px;display:flex;flex-direction:column;align-items:flex-end;gap:7px}
-#indore-city .city-nearby-card p{background:#192f34e6;color:#f8eed7;border:1px solid #d9d3b638;border-radius:7px;font-size:12px;text-align:right;padding:8px 10px;margin:0}
-#indore-city #city-enter{pointer-events:auto;border:1px solid #e9c784;border-radius:8px;background:#f4d69c;color:#263e3f;font-size:13px;font-weight:700;min-height:39px;padding:8px 11px;box-shadow:0 4px 15px #17292a66}
-#indore-city #city-enter:disabled{display:none}
-#indore-city kbd{border:1px solid currentColor;border-radius:3px;padding:1px 4px;font:10px/1.5 var(--mono,monospace)}
-.city-controls{display:flex;align-items:flex-end;flex-wrap:wrap;gap:8px;padding:12px 14px;color:#e6dabe;border-top:1px solid #4e6665;background:#21383d}
-.city-select{display:grid;gap:5px;min-width:0;flex:1 1 116px}
-.city-destination{flex:2 1 200px}
-.city-select label{font-size:10px;letter-spacing:.7px;color:#ecce91;text-transform:uppercase}
-#indore-city .city-controls select,#indore-city .city-controls button{background:#2c474a;color:#f8eed7;border:1px solid #748d826e;border-radius:7px;min-height:40px;padding:8px;font-size:12px;max-width:100%}
-#indore-city .city-controls button:hover:not(:disabled),#indore-city .city-controls button[data-held="true"]{background:#f1ca83;color:#20393a}
-.city-touch{display:flex;gap:5px;flex-wrap:nowrap}
-#indore-city .city-touch button{padding:6px 8px;min-width:34px;font-size:17px;touch-action:none;font-weight:500}
-.city-help{display:flex;flex-wrap:wrap;gap:9px 17px;align-items:center;padding:10px 14px 13px;background:#21383d;color:#bdcec5;border-top:1px solid #748d8245;font-size:10px}
-.city-help span:last-child{margin-left:auto;color:#d9c39a}
-#indore-city:fullscreen,#indore-city.city-expanded{width:100%;height:100%;max-height:none;border-radius:0;display:flex;flex-direction:column;background:#21383d}
-#indore-city.city-expanded{position:fixed;inset:0;z-index:5000}
-#indore-city:fullscreen .city-scene,#indore-city.city-expanded .city-scene{height:100%;min-height:0;display:flex;flex-direction:column}
-#indore-city:fullscreen .city-viewport,#indore-city.city-expanded .city-viewport{height:auto;min-height:0;flex:1}
-body:not(.professional-mode):not(.driving) #portfolio-root .world-main.indore-active>.viewport,body:not(.professional-mode):not(.driving) #portfolio-root .world-main.indore-active>.drive-hud,body:not(.professional-mode):not(.driving) #portfolio-root .world-main.indore-active>.world-bottom{display:none!important}
-body.driving #indore-city{display:none!important}
-@media all{
- body:not(.professional-mode):not(.driving) #portfolio-root .world-main:has(#indore-city){grid-template-rows:auto auto auto auto auto auto auto}
- body:not(.professional-mode):not(.driving) #portfolio-root .world-main:has(#indore-city) #indore-city{grid-row:3}
- body:not(.professional-mode):not(.driving) #portfolio-root .world-main:has(#indore-city)>.viewport{grid-row:4}
- body:not(.professional-mode):not(.driving) #portfolio-root .world-main:has(#indore-city)>.drive-hud{grid-row:5}
- body:not(.professional-mode):not(.driving) #portfolio-root .world-main:has(#indore-city)>.world-bottom{grid-row:6}
- body:not(.professional-mode):not(.driving) #portfolio-root .world-main:has(#indore-city)>.world-caption{grid-row:7}
- body:not(.professional-mode):not(.driving) #portfolio-root .world-main.indore-active{grid-template-rows:auto auto auto auto;height:auto;min-height:0}
- body:not(.professional-mode):not(.driving) #portfolio-root .world-main.indore-active>.world-caption{grid-row:4}
- body:not(.professional-mode):not(.driving) #portfolio-root .world-main:has(#indore-city):not(.indore-active)>.viewport{height:auto;aspect-ratio:17/12;min-height:260px}
-}
-@media(max-width:700px){
- body:not(.professional-mode):not(.driving) #portfolio-root .world-main:has(#indore-city){height:auto;min-height:0}
- #indore-city{margin:0 0 10px;border-radius:13px}
- #indore-city .city-bar{padding:12px}
- .city-identity strong{font-size:31px}.city-identity small{display:none}
- .city-viewport{height:clamp(390px,105vw,520px)}
- .city-screen-header,.city-screen-footer{padding:9px}
- .city-location{padding:7px}.city-location strong{display:none}.city-location span{font-size:9px}
- #indore-city .city-screen-actions button{font-size:10px;padding:5px 6px;min-height:33px}
- .city-map-card{right:8px;top:53px}.city-map{width:86px;height:104px}.city-map-card>div{font-size:6px}
- #indore-city .city-pin{font-size:10px;padding:5px 6px;max-width:130px}
- .city-controls{padding:10px;gap:7px}.city-select{flex:1 1 105px}.city-destination{flex:2 1 150px}
- .city-touch{width:100%;justify-content:space-between}
- #indore-city .city-touch button{flex:1;min-height:45px}
- .city-help{padding:7px 10px 10px;gap:8px}.city-help span:last-child{margin-left:0}
-}
-@media(prefers-reduced-motion:reduce){#indore-city *{transition:none!important;scroll-behavior:auto!important}}
+/* GALI — full viewport game HUD. Every rule is scoped to the game. */
+html.gali-playing,body.gali-playing{overflow:hidden!important;overscroll-behavior:none!important;width:100%;height:100%;margin:0!important}
+#gali-game{--ink:#ecf2e7;--accent:#ffcf65;--glass:rgba(17,37,42,.88);position:fixed!important;inset:0!important;width:100vw!important;height:100dvh!important;min-height:0!important;max-width:none!important;padding:0!important;margin:0!important;overflow:hidden!important;isolation:isolate;z-index:5000;color:var(--ink)!important;background:#a8cdd3;font-family:system-ui,-apple-system,Segoe UI,sans-serif;font-size:14px;line-height:1.4;user-select:none;touch-action:none}
+#gali-game *{box-sizing:border-box}
+#gali-game [hidden]{display:none!important}
+#gali-game canvas#gali-canvas{position:absolute;inset:0;display:block;width:100%;height:100%;outline:none;touch-action:none}
+#gali-game button,#gali-game input,#gali-game select{font:inherit}
+#gali-game button{cursor:pointer;color:var(--ink);border:1px solid rgba(255,255,255,.16);background:var(--glass);border-radius:9px;font-weight:700;padding:10px 13px;box-shadow:0 3px 14px #0d1c2222;transition:background .12s,transform .12s}
+#gali-game button:hover{background:#304f54}
+#gali-game button:active{transform:translateY(1px)}
+#gali-game button:disabled{opacity:.5;cursor:not-allowed}
+#gali-game button:focus-visible,#gali-game a:focus-visible,#gali-game input:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+#gali-game .gali-vignette{position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,rgba(17,30,32,.27),transparent 20%,transparent 76%,rgba(16,28,30,.27))}
+#gali-game .gali-top{position:absolute;inset:0 0 auto;display:flex;justify-content:space-between;align-items:flex-start;gap:14px;padding:22px 24px;background:none;border:0;pointer-events:none}
+#gali-game .gali-brand{display:flex;flex-direction:column;align-items:flex-start;text-shadow:0 2px 8px #122b32a6;line-height:1}
+#gali-game .gali-brand strong,#gali-game .gali-loading strong{letter-spacing:-.075em;font-weight:950;font-size:42px;font-style:italic;color:#fff8de}
+#gali-game .gali-brand strong span,#gali-game .gali-loading strong span{color:var(--accent);font-size:.68em;margin-left:7px}
+#gali-game .gali-brand small{font-size:10px;font-weight:800;letter-spacing:.19em;margin:5px 0 12px}
+#gali-game #gali-district{font-size:10px;letter-spacing:.09em;border-radius:5px;background:#213b42e0;color:#d9e7e6;padding:6px 9px;font-weight:760}
+#gali-game .gali-menu{display:flex;gap:6px;pointer-events:auto;align-items:center}
+#gali-game .gali-menu button{display:flex;align-items:center;gap:6px;white-space:nowrap;font-size:12px;letter-spacing:.01em;min-height:39px}
+#gali-game .gali-objective{position:absolute;left:24px;top:139px;display:flex;gap:9px;align-items:center;background:var(--glass);padding:11px 14px;border:1px solid #d2d4bf30;border-radius:8px;box-shadow:0 3px 16px #10252e30;pointer-events:none}
+#gali-game .gali-dot{width:8px;height:8px;border-radius:50%;background:var(--accent);box-shadow:0 0 12px #f2be44}
+#gali-game .gali-objective strong{font-size:11px;font-weight:780;letter-spacing:.035em;display:block}
+#gali-game .gali-objective small{font-size:10px;opacity:.65;display:block;margin-top:3px}
+#gali-game .gali-bottom{position:absolute;bottom:20px;left:22px;right:22px;display:flex;align-items:flex-end;justify-content:space-between;gap:14px;pointer-events:none}
+#gali-game .gali-map-button{width:155px;background:#172f39e8!important;border-radius:14px!important;display:flex;flex-direction:column;align-items:center;padding:5px!important;pointer-events:auto;box-shadow:0 4px 15px #0004;overflow:hidden}
+#gali-game #gali-minimap{width:142px;height:142px;display:block;border-radius:8px}
+#gali-game .gali-map-button span{font-size:9px;letter-spacing:.19em;line-height:1;padding:4px;font-weight:800;color:#c9d4d1}
+#gali-game .gali-keyboard{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 15px;color:#fff8e5;font-weight:650;font-size:11px;text-shadow:0 1px 4px #14232a;padding:10px 14px;border-radius:8px;background:#122e35ab;max-width:540px}
+#gali-game .gali-keyboard kbd{font-size:10px;color:#ffdf8a;background:#ffffff18;border-radius:3px;padding:2px 4px;letter-spacing:.02em;font-family:inherit}
+#gali-game .gali-drive-hud{min-width:122px;text-align:right;display:flex;flex-direction:column;align-items:flex-end;gap:8px}
+#gali-game #gali-speed{font-size:28px;font-style:italic;line-height:1;font-variant-numeric:tabular-nums;font-weight:900;text-shadow:0 2px 8px #142d31;color:#fff4db}
+#gali-game .gali-boost{width:115px;background:#153039d9;border-radius:6px;padding:5px 8px}
+#gali-game .gali-boost small{font-size:9px;letter-spacing:.13em;font-weight:800}
+#gali-game .gali-boost>div{height:5px;border-radius:3px;background:#60767e;overflow:hidden}
+#gali-game .gali-boost i{display:block;height:100%;background:#ffce58;width:100%;border-radius:3px}
+#gali-game #gali-horn{font-size:11px;pointer-events:auto;padding:7px 10px}
+#gali-game .gali-action{position:absolute;left:50%;bottom:103px;transform:translateX(-50%);display:flex;gap:8px;justify-content:center;pointer-events:none;white-space:nowrap}
+#gali-game .gali-action button{pointer-events:auto;background:#fbce67;color:#20343b;border-color:#ffe7a9;padding:11px 18px;box-shadow:0 3px 15px #12202f55;font-size:13px}
+#gali-game #gali-race-hud{position:absolute;top:88px;right:24px;background:#15343ef0;padding:13px 15px;border-radius:10px;display:grid;grid-template-columns:1fr 1fr;gap:10px 22px;min-width:200px;text-align:center;pointer-events:none}
+#gali-game #gali-race-hud small{display:block;color:#b6cdce;font-size:9px;letter-spacing:.14em;font-weight:700}
+#gali-game #gali-race-hud strong{display:block;font-size:24px;font-weight:900;font-style:italic;font-variant-numeric:tabular-nums}
+#gali-game #gali-progress{grid-column:1/-1;background:#ffffff12;padding:5px;border-radius:4px;font-size:10px;color:var(--accent);font-weight:800}
+#gali-game #gali-countdown{position:absolute;left:50%;top:38%;transform:translate(-50%,-50%);font-size:clamp(70px,15vw,155px);font-style:italic;font-weight:950;color:#ffda72;text-shadow:0 8px 0 #29474c,0 8px 30px #182f44;pointer-events:none}
+#gali-game #gali-waypoint{position:absolute;transform:translate(-50%,-50%);background:#ffcd67;color:#22393d;font-size:11px;font-weight:850;letter-spacing:.035em;border:1px solid #fff1bd;border-radius:5px;padding:7px 11px;box-shadow:0 3px 8px #22323960;pointer-events:none;white-space:nowrap}
+#gali-game .gali-toast{position:absolute;top:22%;left:50%;transform:translateX(-50%);background:#193b43f2;border-radius:8px;padding:10px 16px;max-width:90%;text-align:center;pointer-events:none}
+#gali-game .gali-touch{display:none}
+#gali-game .gali-modal,#gali-game .gali-loading{position:absolute;inset:0;display:grid;place-items:center;background:#10292ea6;z-index:40;padding:18px;touch-action:pan-y}
+#gali-game .gali-loading{z-index:50;background:#1d3a3f;align-content:center;justify-items:center;text-align:center}
+#gali-game .gali-loading strong{font-size:70px}
+#gali-game .gali-loading p{color:#e2ece6}
+#gali-game .gali-panel{width:min(100%,530px);max-height:min(86dvh,670px);display:flex;flex-direction:column;border:1px solid #9ab9a27d;border-radius:17px;background:#1c363ceF;box-shadow:0 25px 90px #08181f99;outline:none;color:#f6f1df;user-select:text;overflow:hidden}
+#gali-game .gali-panel>header{display:flex;justify-content:space-between;align-items:center;padding:19px 22px 15px;border-bottom:1px solid #ffffff18;background:#223e44}
+#gali-game .gali-panel h2{font-size:26px;letter-spacing:-.055em;line-height:1.15;margin:5px 0 0;color:#fff3d4;font-weight:850}
+#gali-game .gali-panel header small{color:var(--accent);font-size:10px;font-weight:850;letter-spacing:.2em}
+#gali-game .gali-close{font-size:23px;line-height:1;padding:7px 12px;box-shadow:none}
+#gali-game .gali-panel-body{padding:19px 22px 22px;overflow-y:auto;overscroll-behavior:contain;touch-action:pan-y}
+#gali-game .gali-panel-body p{margin:0 0 15px;color:#d2dfdb;line-height:1.55;font-size:14px}
+#gali-game .gali-panel-body h3{color:#fff3d4;font-size:17px;margin:16px 0 7px}
+#gali-game .gali-panel-body h4{font-size:13px;margin:12px 0 5px;color:#ffdb85}
+#gali-game .gali-panel-body ul{padding-left:20px;color:#d2dfdb}
+#gali-game .gali-panel-body li{margin:5px 0}
+#gali-game .gali-primary,#gali-game .gali-secondary{display:block;width:100%;margin:9px 0;padding:12px 14px;text-align:center}
+#gali-game .gali-primary{background:#ffce67;border-color:#ffe3a0;color:#20343b;font-weight:850}
+#gali-game .gali-primary:hover{background:#ffe19b}
+#gali-game .gali-secondary{background:#29464c;border-color:#536b6d}
+#gali-game .gali-label,#gali-game .gali-join label{display:flex;flex-direction:column;gap:7px;font-size:12px;font-weight:700;color:#c2d5d2;margin:13px 0}
+#gali-game input,#gali-game select{background:#132c32;color:#f7f4e6;border:1px solid #5b7476;padding:10px 12px;border-radius:7px;width:100%;outline:none}
+#gali-game .gali-join{display:grid;grid-template-columns:1fr auto;gap:10px;align-items:end}
+#gali-game .gali-join button{margin-bottom:13px}
+#gali-game .gali-join input{text-transform:uppercase;letter-spacing:.12em}
+#gali-game .gali-room-code{background:#122c31;border:1px dashed #668282;padding:15px;border-radius:10px;display:grid;grid-template-columns:1fr auto;gap:7px;align-items:center}
+#gali-game .gali-room-code small{grid-column:1/-1;font-size:10px;letter-spacing:.15em;color:#a9c4c2}
+#gali-game .gali-room-code strong{font-size:27px;font-weight:850;letter-spacing:.17em;color:var(--accent)}
+#gali-game .gali-roster{list-style:none;padding:0!important}
+#gali-game .gali-roster li{display:flex;align-items:center;gap:10px;padding:10px;border-bottom:1px solid #ffffff16}
+#gali-game .gali-roster i{width:14px;height:14px;border-radius:50%}
+#gali-game .gali-roster small{margin-left:auto;color:#9ed0b3}
+#gali-game .gali-error{color:#ffc1a2!important;background:#592e2a85;padding:9px;border-radius:6px}
+#gali-game .gali-destinations{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+#gali-game .gali-destinations button{display:flex;justify-content:space-between;align-items:center;gap:4px;text-align:left;font-size:13px}
+#gali-game .gali-destinations small{display:block;color:#abd0cb;font-size:10px;font-weight:450;margin-top:3px}
+#gali-game .gali-destinations b{color:var(--accent)}
+#gali-game .gali-project{border:1px solid #789a923d;border-radius:8px;margin:9px 0;padding:12px;background:#29464a}
+#gali-game .gali-project summary{cursor:pointer;list-style-position:outside;margin-left:14px;color:#fff3d4}
+#gali-game .gali-project summary strong{font-size:15px}
+#gali-game .gali-project summary span{display:block;font-weight:400;color:#bcd1cb;font-size:12px;margin-top:5px}
+#gali-game .gali-project[open] summary{margin-bottom:13px}
+#gali-game .gali-tags{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0}
+#gali-game .gali-tags span{font-size:11px;border:1px solid #648485;background:#143132;padding:4px 8px;border-radius:5px;color:#cce4dc}
+#gali-game a{color:#ffd477;text-decoration:underline;text-underline-offset:3px;font-weight:650}
+#gali-game .gali-links{display:flex;flex-wrap:wrap;gap:15px;margin:11px 0}
+#gali-game .gali-prose{white-space:pre-wrap}
+#gali-game .gali-photos{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+#gali-game .gali-photos figure{margin:0}
+#gali-game .gali-photos img{width:100%;height:130px;object-fit:cover;border-radius:7px}
+#gali-game .gali-photos figcaption{font-size:11px;color:#c2d5d2}
+#gali-game .gali-result{padding:20px;text-align:center;background:#173036;border:1px solid #77918e;border-radius:10px}
+#gali-game .gali-result small{display:block;font-size:10px;letter-spacing:.2em;color:#c0d6d0}
+#gali-game .gali-result strong{display:block;font-size:52px;font-weight:900;font-style:italic;color:var(--accent)}
+@media(max-width:700px),(pointer:coarse){#gali-game .gali-top{padding:12px;gap:5px}#gali-game .gali-brand strong{font-size:30px}#gali-game .gali-brand small{font-size:7px;margin-bottom:7px}#gali-game #gali-district{font-size:8px;padding:5px}#gali-game .gali-menu{gap:4px}#gali-game .gali-menu button{padding:7px 9px;min-height:34px;font-size:14px}#gali-game .gali-menu button span{display:none}#gali-game .gali-objective{top:96px;left:12px;padding:7px 9px}#gali-game .gali-objective strong{font-size:9px}#gali-game .gali-objective small{font-size:9px}#gali-game .gali-bottom{left:12px;right:12px;bottom:134px}#gali-game .gali-map-button{width:91px;border-radius:9px!important}#gali-game #gali-minimap{width:80px;height:80px}#gali-game .gali-map-button span{font-size:7px}#gali-game .gali-drive-hud{min-width:80px}#gali-game #gali-speed{font-size:21px}#gali-game .gali-boost{width:80px}#gali-game .gali-keyboard{display:none}#gali-game .gali-action{bottom:128px;max-width:calc(100% - 110px);flex-direction:column;gap:4px}#gali-game .gali-action button{font-size:10px;padding:8px 10px;white-space:nowrap}#gali-game .gali-touch{display:flex;position:absolute;bottom:15px;left:12px;right:12px;justify-content:space-between;align-items:end;pointer-events:none}#gali-game .gali-pad{display:grid;grid-template-columns:repeat(3,44px);gap:4px;pointer-events:auto}#gali-game .gali-pad button,#gali-game .gali-pedals button{height:44px;background:#17353dc9;touch-action:none;padding:6px}#gali-game .gali-pad button:first-child{grid-column:2}#gali-game .gali-pad button:nth-child(2){grid-column:1;grid-row:2}#gali-game .gali-pad button:nth-child(3){grid-column:2;grid-row:2}#gali-game .gali-pad button:nth-child(4){grid-column:3;grid-row:2}#gali-game .gali-pedals{display:flex;gap:6px;pointer-events:auto}#gali-game [data-held]{background:#edc166!important;color:#20363c}#gali-game #gali-race-hud{top:75px;right:12px;min-width:115px;padding:7px 8px;gap:5px 8px}#gali-game #gali-race-hud strong{font-size:17px}#gali-game #gali-race-hud small,#gali-game #gali-progress{font-size:8px}#gali-game .gali-panel>header{padding:15px}#gali-game .gali-panel-body{padding:14px}#gali-game .gali-panel h2{font-size:23px}#gali-game .gali-destinations{grid-template-columns:1fr}#gali-game .gali-room-code strong{font-size:21px}}
+@media(max-height:470px) and (pointer:coarse){#gali-game .gali-bottom{bottom:13px;left:160px;right:145px}#gali-game .gali-action{bottom:25px}#gali-game .gali-objective{top:80px}#gali-game .gali-touch{bottom:10px}}
+@media(prefers-reduced-motion:reduce){#gali-game *{transition:none!important}}
