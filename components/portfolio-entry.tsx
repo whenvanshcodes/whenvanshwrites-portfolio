@@ -5,14 +5,14 @@ type Mode='professional'|'fun';
 type WorkProps={active:boolean;onExplore:()=>void;onChoose:()=>void};
 type VillageProps={onReady?:()=>void;onError?:()=>void;onExit:()=>void};
 declare global{interface Window{__portfolioEntryManaged?:boolean;}}
-export default function PortfolioEntry(){const[night,toggleTheme]=usePortfolioTheme();
- const[mode,setMode]=useState<Mode|null>(null),[pending,setPending]=useState<Mode|null>(null),[error,setError]=useState('');
+export default function PortfolioEntry({initialGame=false}:{initialGame?:boolean}){const[night,toggleTheme]=usePortfolioTheme();
+ const[mode,setMode]=useState<Mode|null>(initialGame?'fun':null),[pending,setPending]=useState<Mode|null>(initialGame?'fun':null),[error,setError]=useState('');
  const[Work,setWork]=useState<ComponentType<WorkProps>|null>(null),[Village,setVillage]=useState<ComponentType<VillageProps>|null>(null),[villageReady,setVillageReady]=useState(false),[villageFailed,setVillageFailed]=useState(false);
  const entry=useRef<HTMLHeadingElement>(null),initialPlay=useRef(false);
  const choose=useCallback(async(next:Mode)=>{setError('');setPending(next);window.__portfolioEntryManaged=true;window.dispatchEvent(new Event('lab:park'));
-  try{if(next==='professional'&&!Work){const module=await import('./professional-work');setWork(()=>module.default);}if(next==='fun'&&!Village){const module=await import('./indore-game');setVillage(()=>module.default);}setMode(next);setPending(null);}catch{setPending(null);setError('This view couldn’t load. Check your connection and try again.');}
+  try{if(next==='professional'&&!Work){const module=await import('./professional-work');setWork(()=>module.default);}if(next==='fun'&&!Village){const module=await import('./indore-game');setVillage(()=>module.default);}setMode(next);setPending(null);}catch{setPending(null);setMode(null);setError('This view couldn’t load. Check your connection and try again.');}
  },[Work,Village]);
- useEffect(()=>{if(initialPlay.current)return;initialPlay.current=true;if(new URLSearchParams(window.location.search).get('play')==='1')void choose('fun');},[choose]);
+ useEffect(()=>{if(initialPlay.current)return;initialPlay.current=true;if(initialGame||new URLSearchParams(window.location.search).get('play')==='1')void choose('fun');},[choose,initialGame]);
  const showChoice=useCallback(()=>{window.dispatchEvent(new Event('lab:park'));setVillageReady(false);setVillageFailed(false);setMode(null);setPending(null);},[]);
  const ready=useCallback(()=>setVillageReady(true),[]);const failed=useCallback(()=>setVillageFailed(true),[]);
  useEffect(()=>{const listener=(event:Event)=>{const next=(event as CustomEvent).detail;if(next==='professional'||next==='fun')void choose(next);};window.addEventListener('lab:navigate',listener);return()=>window.removeEventListener('lab:navigate',listener);},[choose]);

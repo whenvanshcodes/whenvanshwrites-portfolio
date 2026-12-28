@@ -1,4 +1,4 @@
-import { createClient } from './supabase/client';
+import { createClient } from '@supabase/supabase-js';
 
 export type RaceSnapshot = {raceId:string;x:number;z:number;yaw:number;speed:number;lap:number;gate:number;finish:number};
 export type Racer = {id:string;role:'host'|'guest';joinedAt:number};
@@ -19,12 +19,15 @@ export type RaceRoom={start:(laps:number)=>Promise<void>;sendState:(s:RaceSnapsh
 export async function connectRaceRoom(codeInput:string,host:boolean,callbacks:Callbacks):Promise<RaceRoom>{
   const code=normalizeCode(codeInput);
   if(!/^[A-HJ-NP-Z2-9]{7}$/.test(code))throw Error('Enter a valid seven-character room code.');
-  const client=createClient(),id=crypto.randomUUID(),me:Racer={id,role:host?'host':'guest',joinedAt:Date.now()};
-  const channel=client.channel('indore-race:v1:'+code,{config:{broadcast:{self:false,ack:true},presence:{key:id}}});
-  let closed=false,connected=false,tracked=false,active='',roster:string[]=[],members:Racer[]=[],lastSent=0,requesting=false,started=false,timeout:ReturnType<typeof setTimeout>|undefined;
+  const url=process.env.NEXT_PUBLIC_SUPABASE_URL,key=process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
+  if(!url||!key)throw Error('The portfolio Realtime project is not configured.');
+  // Race identities are anonymous and separate from the portfolio owner session.
+  const client=createClient(url,key,{auth:{persistSession:false,autoRefreshToken:false,detectSessionInUrl:false}}),id=crypto.randomUUID(),me:Racer={id,role:host?'host':'guest',joinedAt:Date.now()};
+  const channel=client.channel('indore-race:v1:'+code,{config:{private:false,broadcast:{self:false,ack:true},presence:{key:id}}});
+  let closed=false,connected=false,tracked=false,active='',roster:string[]=[],members:Racer[]=[],lastSent=0,requesting=false,started=false,connectionIssue='',timeout:ReturnType<typeof setTimeout>|undefined;
   let resolveReady:()=>void=()=>{},rejectReady:(e:Error)=>void=()=>{};
   const ready=new Promise<void>((resolve,reject)=>{resolveReady=resolve;rejectReady=reject;});
-  function close(){if(closed)return;closed=true;clearTimeout(timeout);void client.removeChannel(channel);}
+  function close(){if(closed)return;closed=true;clearTimeout(timeout);void client.removeChannel(channel).finally(()=>client.realtime.disconnect());}
   function fail(message:string){if(closed)return;close();if(connected)callbacks.onError(message);else rejectReady(Error(message));}
   function send(event:string,payload:object){return channel.send({type:'broadcast',event,payload});}
   function currentHost(){return members.find(m=>m.role==='host');}
@@ -58,12 +61,16 @@ export async function connectRaceRoom(codeInput:string,host:boolean,callbacks:Ca
     })
     .on('broadcast',{event:'busy'},({payload})=>{if(!host&&!started&&payload.host===currentHost()?.id&&payload.id===id)fail('A race is already in progress. Ask the host to create a new room.');})
     .on('presence',{event:'join'},({newPresences})=>{if(host&&started)for(const p of newPresences){if(validId(p.id)&&!roster.includes(p.id))void send('busy',{host:id,id:p.id});}})
-    .subscribe(status=>{
+    .subscribe((status,err)=>{
       if(closed)return;
       if(status==='SUBSCRIBED'){if(host&&!tracked&&!requesting){requesting=true;void channel.track(me).then(result=>{if(result!=='ok')fail('Could not create room.');else{tracked=true;sync();}}).catch(()=>fail('Could not create room.'));}}
-      else if(status==='CHANNEL_ERROR'||status==='TIMED_OUT'||status==='CLOSED')fail('Realtime connection unavailable. Check your connection or try solo racing.');
+      else if(status==='CHANNEL_ERROR'||status==='TIMED_OUT'||status==='CLOSED'){
+        const reason=String(err?.message||'').toLowerCase();
+        connectionIssue=reason.includes('private')||reason.includes('unauthorized')||reason.includes('not authorized')?'Realtime channel access is not enabled for guests.':reason.includes('token')||reason.includes('jwt')?'The portfolio Realtime credentials were rejected.':reason.includes('too_many')||reason.includes('rate limit')?'Realtime is at its connection limit.':'Realtime connection unavailable ('+status+').';
+        if(connected)fail(connectionIssue+' Try joining again.');else console.warn('[GALI] Realtime unavailable:',status,connectionIssue);
+      }
     });
-  timeout=setTimeout(()=>fail(host?'Could not create a room. Realtime may be unavailable.':'Room not found or Realtime is unavailable. Ask the host for a fresh code.'),8000);
+  timeout=setTimeout(()=>fail(connectionIssue||(host?'Could not create a room. Realtime may be unavailable.':'Room not found or Realtime is unavailable. Ask the host for a fresh code.')),12000);
   await ready;
   return {
     async start(laps){
