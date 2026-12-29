@@ -171,3 +171,9 @@ html.gali-playing,body.gali-playing{overflow:hidden!important;overscroll-behavio
 #gali-game{--accent:#F9C36D;--glass:rgba(26,25,24,.88)}
 #gali-game .gali-time-toggle{color:#FFD893;border-color:#D6A55C80;background:#312A23D9}#gali-game[data-night="true"] .gali-time-toggle{background:#303553e8;color:#fff2c9;border-color:#D6A55CB0}#gali-game .gali-night-entry{background:#36344F;border-color:#BAA485;color:#FFE4AF}#gali-game[data-night="true"] .gali-vignette{background:linear-gradient(180deg,#0A142A38,transparent 23%,transparent 76%,#08102070)}
 @media(max-width:420px),(pointer:coarse){#gali-game .gali-menu{gap:3px}#gali-game .gali-menu button{min-width:30px;padding:6px 6px;font-size:13px}#gali-game .gali-brand strong{font-size:27px}#gali-game .gali-brand small{font-size:7px}}
+/* GALI 3.2 – three activities, no quest/currency UI. */
+#gali-game .gali-clean-shortcut{color:#C8F5CE;border-color:#88D7A478;background:#244B3BEE}
+#gali-game .gali-clean-entry{background:#294E3D;border-color:#83B99A;color:#D8F4D9}
+#gali-game .gali-simple-record{padding:10px 12px;background:#FFFFFF0B;border-radius:7px;color:#F6CE85}
+#gali-game .gali-welcome h3{margin-top:2px}#gali-game .gali-welcome>p{margin:6px 0 19px}
+#gali-game .gali-objective{min-width:165px}#gali-game .gali-objective small{color:#CCEBD2;opacity:.91}

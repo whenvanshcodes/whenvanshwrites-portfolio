@@ -2,12 +2,17 @@ const assert=require('node:assert/strict');
 require('node:vm').runInThisContext(require('node:fs').readFileSync('public/indore-city.js','utf8'));
 const game=global.IndoreCity;
 assert.equal(game.places.length,12);
-assert(game.destinations.length>=39&&game.characters.length===13&&game.missions.length===11&&game.courses.length===7);
+assert(game.destinations.length>=39&&game.characters.length===13&&game.litter.length===6&&game.courses.length===1);
 assert.equal(new Set(game.destinations.map(p=>p.id)).size,game.destinations.length);
 assert.equal(game.spawn().vehicle,'walk');
 for(const p of game.destinations){assert(Number.isFinite(p.doorX)&&Number.isFinite(p.doorZ));assert(game.clearAt(p.doorX,p.doorZ,.54),p.id+' must be reachable on foot');}
-for(const q of game.missions){assert(q.steps.length>0&&q.reward>0);for(const id of q.steps)assert(game.destinations.some(p=>p.id===id),'missing mission target '+id);}
-for(const n of game.characters){assert(n.line&&n.voice&&n.reply);if(n.quest)assert(game.missions.some(m=>m.id===n.quest));}
+for(const n of game.characters)assert(n.line&&n.voice&&n.reply&&!n.quest);
+for(const id of Object.keys(game.snacks))assert(game.characters.some(n=>n.id===id));
+const cleaned=[];assert.equal(game.nearestLitter(game.spawn(),cleaned).id,'clean1');
+assert(!game.collectLitter(game.spawn(),cleaned,'clean1'),'out of range');
+for(const item of [...game.litter].reverse()){const here={...game.spawn(),x:item.x,z:item.z};assert(!game.collectLitter({...here,vehicle:'car'},cleaned,item.id),'must clean on foot');assert(game.collectLitter(here,cleaned,item.id),'can collect in any order');assert(!game.collectLitter(here,cleaned,item.id),'cannot collect twice');}
+assert.equal(cleaned.length,6);assert.equal(game.nearestLitter(game.spawn(),cleaned),null);
+assert.equal(game.courses[0].id,'rajwada');
 assert.equal(game.nearest(game.spawn()).id,'bhiya','spawn has local NPC interaction');
 let p=game.spawn();for(let i=0;i<120;i++)game.step(p,new Set(['up']),1/60,0);
 assert(p.z<game.spawn().z-9&&p.z>game.spawn().z-13,'walking moves forward');
@@ -38,4 +43,4 @@ assert(!game.drivableAt(14,12,1.6),'cars cannot drive through open non-road terr
 const off={...game.spawn(),x:4.8,z:13,yaw:Math.PI/2,speed:0,vehicle:'car'};for(let i=0;i<240;i++)game.step(off,new Set(['up']),1/60);assert(off.x<6&&game.drivableAt(off.x,off.z,1.6),'road edge stops car');
 const loop=game.loopPath([[-2,56],[-2,-44],[32,-44],[32,56]],1.8),before=game.pathPose(loop,loop.total-.01),after=game.pathPose(loop,loop.total+.01);assert(Math.hypot(before.x-after.x,before.z-after.z)<.04,'traffic loop never teleports');
 const anchor=[0,1.5,-64],eye=game.cameraLimit([0,3,-81],anchor);assert(eye[2]>-70,'camera is shortened before palace wall');
-console.log('PASS: 39 unique destinations, local characters, all 11 missions, expanded geometry, vehicle controls, 7 navigable race circuits, parking stop, bot completion, and camera.');
+console.log('PASS: 39 unique destinations, 6 optional litter pickups in any order, range/vehicle checks, snack vendors, one navigable city race, bot completion, and camera.');
