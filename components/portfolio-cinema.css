@@ -192,3 +192,15 @@
  .folio-cinema .cinema-build-tools,.folio-cinema .cinema-build-flow{grid-template-columns:1fr}
 }
 @media(prefers-reduced-motion:reduce){.folio-cinema *,.folio-cinema *:before,.folio-cinema *:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+/* Preserve the prominent portrait while keeping the work and résumé actions in view on laptop heights. */
+@media(min-width:761px) and (max-height:800px){
+ .folio-cinema .cinema-hero-main{min-height:clamp(420px,calc(100svh - 140px),650px);padding-top:clamp(17px,3vh,30px)}
+ .folio-cinema .cinema-hero-copy{padding:14px 0 28px}
+ .folio-cinema .cinema-role{margin-bottom:20px}
+ .folio-cinema .cinema-hero h1{font-size:clamp(88px,min(11vw,21vh),165px);margin-bottom:15px}
+ .folio-cinema .cinema-statement{font-size:clamp(16px,2.8vh,21px);margin-bottom:20px;max-width:480px}
+ .folio-cinema .cinema-hero-footer{min-height:54px;padding-block:12px}
+ .folio-cinema .cinema-portrait img{height:115%;width:100%;right:0}
+}
+.folio-cinema.folio-motion-ready .folio-motion-reveal{transition-duration:.5s;opacity:.72;transform:translateY(12px)}
+.folio-cinema.folio-motion-ready .folio-motion-reveal.folio-motion-entered,.folio-cinema.folio-motion-ready .folio-motion-reveal:focus-within{opacity:1;transform:translateY(0)}
