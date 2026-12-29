@@ -783,7 +783,7 @@
         const rank=1+[...bots,...remotes.values()].filter(b=>racePosition(b)>racePosition(race)||b.finish&&!race.finish).length;setText(position,rank+' / '+(1+bots.length+remotes.size));
         const count=Math.ceil((race.startAt-now)/1000);countdown.hidden=count<=-1||race.finish>0;setText(countdown,count>0?String(count):'GO!');if(lastCount!==count&&count>=0&&count<=3){audio.beep(count===0);lastCount=count;}
         setText(status,race.finish?'FINISH · Race complete':courseBy(race.course).name.toUpperCase()+' · Follow checkpoints');
-      }else setText(status,mission?mission.name.toUpperCase()+' · '+byId(mission.steps[mission.index])?.name:found.has('best')?'EXPLORE · Discover the city':'EXPLORE · Visit Rajwada Palace');
+      }else setText(status,mission?mission.name.toUpperCase()+' · '+byId(mission.steps[mission.index])?.name:waypoint==='sarafa'?'EXPLORE · Sarafa Bazaar':found.has('best')?'EXPLORE · Discover the city':'EXPLORE · Visit Rajwada Palace');
       map();
     }
     function frame(now){
@@ -820,7 +820,7 @@
       // Traffic and people persist in every game mode and follow closed, continuous paths.
       for(const t of traffic){if(Math.hypot(t.x-player.x,t.z-player.z)<105){r.draw(shadowModel,t.x,.17,t.z,-t.yaw);r.draw(t.model,t.x,.15,t.z,-t.yaw);}}
       for(const p of pedestrians){if(Math.hypot(p.x-player.x,p.z-player.z)<56&&clearAt(p.x,p.z,.3)){drawWalking(p,p.index%avatars.length,.55);}}
-      if(night>.48&&Math.hypot(player.x+34,player.z+74)<55){for(let i=0;i<14;i++){const side=i%2?-1:1,px=-34+side*(1.6+.35*Math.sin(i*2.4)),pz=-82+(i%7)*3.0+.22*Math.sin(sim*.6+i),yaw=side*PI/2;r.draw(npcModels[i%npcModels.length],px,.18,pz,yaw);}}
+      if(night>.48&&Math.hypot(player.x+34,player.z+74)<55){for(let i=0;i<11;i++){const side=i%2?-1:1,px=-34+side*(2.02+.26*Math.sin(i*2.4)),pz=-82+(i%6)*3.2+.43*Math.sin(i*3.4),yaw=-side*PI/2+Math.sin(sim*.65+i)*.16;r.draw(npcModels[i%npcModels.length],px,.18,pz,yaw);}for(let i=0;i<4;i++){const side=i%2?-1:1,phase=sim*.57+i*5.5,d=((phase%32)+32)%32,going=d<16,z=-81+(going?d:32-d),x=-34+side*(.48+.19*Math.sin(i*2.2+sim*.35));if(Math.hypot(x-player.x,z-player.z)>1.15)drawWalking({x,z,yaw:going?PI:0,phase:phase,pace:.57},(i+2)%avatars.length,.8);}}
       for(const p of characters){if(Math.hypot(p.x-player.x,p.z-player.z)<68){r.draw(footShadowModel,p.x,.17,p.z,0);r.draw(namedModels.get(p.id),p.x,.17+(Math.sin(sim*1.8+p.x)*.008),p.z,Math.atan2(p.x-player.x,player.z-p.z),talking?.id===p.id?Math.sin(sim*2.4)*.025:0);}}
       // Parked vehicles in the market district.
       r.draw(auto,-8.9,.14,53,PI/2);r.draw(scooter,9.8,.14,17,PI/2);
