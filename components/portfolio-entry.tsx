@@ -3,6 +3,7 @@ import {useCallback,useEffect,useRef,useState,type ComponentType} from 'react';
 import {usePortfolioTheme} from './use-portfolio-theme';
 import GaliLanding from './gali-landing';
 import './portfolio-motion.css';
+import './portfolio-studio.css';
 type Mode='professional'|'landing'|'fun';
 type WorkProps={active:boolean;onExplore:()=>void;onChoose:()=>void};
 type VillageProps={onReady?:()=>void;onError?:()=>void;onExit:()=>void};
@@ -27,7 +28,16 @@ export default function PortfolioEntry({initialGame=false,initialLanding=false,i
   {Work&&<div hidden={mode!=='professional'}><Work active={mode==='professional'} onExplore={()=>void choose('landing')} onChoose={()=>showChoice()}/></div>}
   {mode==='landing'&&<GaliLanding onPlay={()=>void choose('fun')} onBack={()=>showChoice()} loading={pending==='fun'} error={error}/>}
   {Village&&mode==='fun'&&<Village onReady={ready} onError={failed} onExit={()=>void choose('landing')}/>}
-  {mode===null&&<main className={"entry-gate"+(night?" folio-night":"")}><header><span>VANSH BHATI</span><div className="entry-utilities"><span>DATA / BUSINESS / STARTUPS</span><button className="entry-theme-toggle" onClick={toggleTheme} aria-label={night?'Switch to light mode':'Switch to dark mode'}>{night?'☼ Light':'☾ Dark'}</button></div></header><div className="entry-intro"><span className="entry-kicker">A PORTFOLIO WITH TWO WAYS IN</span><h1 ref={entry} tabIndex={-1}>How would you<br/>like to <em>meet me?</em></h1><p>The same person. Two different perspectives.</p></div><div className="entry-paths"><button disabled={!!pending} onClick={()=>void choose('professional')} className="entry-path entry-work"><span className="entry-path-number">01 / THE DIRECT ROUTE</span><div className="entry-paper" aria-hidden="true"><i/><i/><i/><b>VB.</b></div><strong>See the work.</strong><p>Selected projects, how I think,<br/>and what I can help you solve.</p><span className="entry-route">{pending==='professional'?'Opening the work…':'View my work'}<span aria-hidden="true">↗</span></span></button><button disabled={!!pending} onClick={()=>void choose('landing')} className="entry-path entry-world"><span className="entry-path-number">02 / THE SCENIC ROUTE</span><img className="entry-game-preview" src="/gali-assets/landing-rajwada.webp" alt="" aria-hidden="true"/><strong>Enter my world.</strong><p>A playable 3D city.<br/>Drive, explore and race with friends.</p><span className="entry-route">Discover GALI: Indore<span aria-hidden="true">↗</span></span></button></div><div className="entry-status" role="status" aria-live="polite">{error|| (pending?'Opening your chosen experience…':'Choose a route. You can switch at any time.')}</div><footer><span>ANALYST. BUILDER. WRITER.</span><span>BASED IN INDORE, INDIA</span></footer></main>}
+  {mode===null&&<main className={"entry-gate entry-studio"+(night?" folio-night":"")}>
+   <header><span className="entry-studio-logo">vansh<span>.</span></span><div className="entry-utilities"><span>ANALYST · BUILDER · WRITER</span><button className="entry-theme-toggle" onClick={toggleTheme} aria-label={night?'Switch to light mode':'Switch to dark mode'}>{night?'☼ Light':'☾ Dark'}</button></div></header>
+   <div className="entry-intro"><p>Hey, welcome to my little corner of the internet.</p><h1 ref={entry} tabIndex={-1}>Two ways to <em>meet me.</em></h1></div>
+   <div className="entry-paths">
+    <button disabled={!!pending} onClick={()=>void choose('professional')} className="entry-path entry-work"><div className="entry-card-sun" aria-hidden="true"/><img className="entry-portrait" src="/vansh-portrait.webp" alt="" aria-hidden="true" fetchPriority="high"/><div className="entry-card-text"><span className="entry-path-number">THE DIRECT ROUTE</span><strong>See the<br/>work.</strong><p>Projects, analysis, design and the things I build.</p><span className="entry-route">{pending==='professional'?'Opening the work…':'View portfolio'}<span aria-hidden="true">↗</span></span></div></button>
+    <button disabled={!!pending} onClick={()=>void choose('landing')} className="entry-path entry-world"><img className="entry-game-preview" src="/gali-assets/landing-rajwada.webp" alt="" aria-hidden="true"/><div className="entry-card-text"><span className="entry-path-number">THE SCENIC ROUTE</span><strong>Enter my<br/>world.</strong><p>Race and explore my hometown in a playable 3D city.</p><span className="entry-route">Discover GALI<span aria-hidden="true">↗</span></span></div></button>
+   </div>
+   <div className="entry-status" role="status" aria-live="polite">{error||(pending?'Opening your chosen experience…':'')}</div>
+   <footer><span>VANSH BHATI</span><span>Made with curiosity · Indore, India</span></footer>
+  </main>}
   {mode==='fun'&&!villageReady&&<div className={"experience-loading"+(night?" folio-night":"")} role="status"><span>GALI / INDORE</span><h2>Entering<br/>the city.</h2><p>{villageFailed?"The game couldn’t finish loading. Check your connection and reload.":"Loading the game…"}</p>{villageFailed&&<button onClick={()=>window.location.reload()}>Reload game ↻</button>}</div>}
  </>;
 }
