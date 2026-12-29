@@ -259,5 +259,158 @@
     "evidence": "The public overview describes the analytical focus. Detailed source data, methods and findings have not been published.",
     "outcome": "An operations and performance analysis project organized around business questions and decision support.",
     "featured": false
+  },
+  {
+    "id": "offscript",
+    "number": "12",
+    "title": "Offscript",
+    "room": "founder",
+    "tag": "SOCIAL EXPERIENCE PLATFORM",
+    "type": "prototype",
+    "featured": true,
+    "summary": "A city-first social playground for curated, small-group experiences that make meeting new people less awkward.",
+    "intro": "I built Offscript to explore a different kind of social product: instead of swiping through profiles or scrolling a feed, people meet around a shared activity. The Stranger Project is its Ahmedabad launch concept.",
+    "question": "How can a product help strangers move from curiosity to an actual shared experience, without making the interaction feel like networking or dating?",
+    "stack": [
+      "Next.js",
+      "React",
+      "TypeScript",
+      "Tailwind CSS",
+      "Supabase",
+      "PostgreSQL"
+    ],
+    "work": [
+      "Structured discovery around cities, activity templates, sessions and launch campaigns rather than an endless feed.",
+      "Built the participant registration and hosted-group administration workflows, alongside a demo mode for testing without a live database.",
+      "Designed a relational data model with Supabase authentication, private participant records and row-level security for permissions."
+    ],
+    "evidence": "The source implements city and session discovery, registration controls, launch campaigns, organizer workflows, feedback and a mutual-selection connection model. The current launch focuses on The Stranger Project.",
+    "outcome": "A working product prototype with participant and organizer journeys. Public adoption, attendance and retention metrics have not yet been verified.",
+    "build": {
+      "architecture": "A Next.js App Router interface connects participant and organizer workflows to a TypeScript state layer. Supabase provides authenticated PostgreSQL persistence and row-level permissions. Demo data uses its own browser storage rather than the live database.",
+      "tools": [
+        {
+          "name": "Next.js + React",
+          "why": "Route-based web experience, interactive forms and the organizer UI."
+        },
+        {
+          "name": "TypeScript",
+          "why": "Typed city, session, registration and campaign entities."
+        },
+        {
+          "name": "Tailwind CSS",
+          "why": "Responsive, consistent visual language across launch and admin screens."
+        },
+        {
+          "name": "Supabase + PostgreSQL",
+          "why": "Authentication, relational records and row-level access rules."
+        },
+        {
+          "name": "Browser storage",
+          "why": "Separate seeded demo mode to test product journeys without live accounts."
+        }
+      ],
+      "flow": [
+        {
+          "title": "Discover",
+          "description": "Explore an active city and a published experience or launch campaign."
+        },
+        {
+          "title": "Register",
+          "description": "Submit registration and consent for the selected experience."
+        },
+        {
+          "title": "Organize",
+          "description": "An organizer reviews registrations, manages groups and coordinates the hosted event."
+        },
+        {
+          "title": "Follow up",
+          "description": "The platform models feedback and mutual-only connections after an experience."
+        }
+      ],
+      "decisions": [
+        "Use a shared activity as the social icebreaker rather than profile-first matching.",
+        "Keep private contact details and event access under authenticated permissions.",
+        "Separate demo workflows from persistent participant data; validate the journey before expanding the product."
+      ],
+      "status": "Implemented web product and launch concept. Organizer and data-model capabilities are not a claim that every planned participant feature is currently public. No measured adoption figures."
+    }
+  },
+  {
+    "id": "gali",
+    "number": "13",
+    "title": "GALI — Indore in 3D",
+    "room": "founder",
+    "tag": "BROWSER GAME / INTERACTIVE WORLD",
+    "type": "prototype",
+    "featured": true,
+    "summary": "An original 3D tribute to Indore: race through the city, explore Rajwada and Sarafa, talk to local characters and help keep the streets clean.",
+    "intro": "I wanted the scenic side of my portfolio to feel like a real place rather than a collection of links. GALI turns my hometown into a playable, compact browser world, with an intentionally simple loop: explore, race and optionally clean up litter.",
+    "question": "How can an open-world experience feel distinctively Indori and remain accessible in a browser without a heavy game download?",
+    "stack": [
+      "Next.js",
+      "React",
+      "JavaScript",
+      "Three.js",
+      "Rapier",
+      "Web Audio",
+      "Supabase Realtime"
+    ],
+    "work": [
+      "Designed a procedural city inspired by Rajwada and Sarafa, with daytime and nighttime scenes, original characters, local signs and in-world interactions.",
+      "Built walking and driving controls, third-person camera tracking, road boundaries and collision handling, a race circuit and optional cleanup.",
+      "Added keyboard and touch controls, local progress, ambient sound and user-provided Indori voice clips; separated the game bundle from the portfolio and game landing page."
+    ],
+    "evidence": "The playable solo world and race flow use the actual browser game. Development includes tests for world layout and gameplay behavior, plus adaptive rendering settings and a lightweight fallback.",
+    "outcome": "Playable solo exploration, racing and optional cleanup in a browser. Room-code multiplayer infrastructure exists, but live room connection has not been verified.",
+    "build": {
+      "architecture": "Next.js serves the portfolio and lightweight game landing. On Play, the game loads a procedural city and simulation, with Three.js/WebGL for rendering and Rapier for physics where supported. Browser storage retains solo progress; Supabase Realtime is the experimental room transport.",
+      "tools": [
+        {
+          "name": "Next.js + React",
+          "why": "Game shell, loading state, HUD and separate portfolio/landing routes."
+        },
+        {
+          "name": "Three.js + WebGL",
+          "why": "Real-time rendering of the procedural city, lighting, characters and vehicles."
+        },
+        {
+          "name": "Rapier + JavaScript",
+          "why": "Driving simulation, collision handling and movement constraints."
+        },
+        {
+          "name": "Web Audio",
+          "why": "Ambient city audio, interaction sounds and compressed Indori dialogue."
+        },
+        {
+          "name": "Supabase Realtime",
+          "why": "Room-code race prototype using Presence and Broadcast; connection remains unverified."
+        }
+      ],
+      "flow": [
+        {
+          "title": "Enter Indore",
+          "description": "Load the lightweight landing, then initialize the city only when Play is pressed."
+        },
+        {
+          "title": "Explore",
+          "description": "Walk and drive around landmarks; the camera follows the player and E interacts with NPCs."
+        },
+        {
+          "title": "Race or clean",
+          "description": "Start a checkpoint race or collect optional street litter while exploring the city."
+        },
+        {
+          "title": "Return anytime",
+          "description": "Local progress stays in the browser; day/night scenes and touch controls support different ways to play."
+        }
+      ],
+      "decisions": [
+        "Generate geometry and reuse visual assets rather than ship a heavyweight city model.",
+        "Keep the core loop open and simple: no compulsory mission chain.",
+        "Lazy-load the renderer and scale render quality for weaker devices; solo play remains independent of room connectivity."
+      ],
+      "status": "Solo game playable; room-code multiplayer is an experimental feature. End-to-end multiplayer and broad low-end performance testing are still outstanding."
+    }
   }
 ]
