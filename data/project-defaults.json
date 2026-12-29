@@ -10,7 +10,10 @@
     "stack": [
       "React",
       "Python",
-      "MongoDB"
+      "MongoDB",
+      "Git",
+      "REST APIs",
+      "Postman"
     ],
     "intro": "A CRM and analytics product for offline gaming parlours, built end to end and being used by 6–20 parlours. Signal to Saturday is the portfolio name for this work.",
     "question": "How can a gaming parlour bring its customers, bookings, events, and operating data into one useful system?",
@@ -21,7 +24,82 @@
     ],
     "evidence": "The dashboard brings together busy periods and slot utilization, returning customers, bookings and event attendance, and revenue by customer or activity.",
     "outcome": "In use across 6–20 parlours. Before-and-after data, CRM records, and owner feedback showed better slot utilization and more bookings or event attendance.",
-    "featured": true
+    "featured": true,
+    "build": {
+      "architecture": "The original Signal to Saturday case study describes a React operations workspace, Python application logic and MongoDB records for customers, bookings and reporting. The diagram illustrates that declared build, from a venue booking to the information used by the operator.",
+      "tools": [
+        {
+          "name": "React",
+          "did": "Built the reception-facing interface for customer lookup, booking workflows and the analytics dashboard.",
+          "why": "One usable workspace connects the daily actions of staff with reporting."
+        },
+        {
+          "name": "Python",
+          "did": "Worked on backend logic connecting customer, booking, event and membership information with operational reporting.",
+          "why": "Separate the operational rules and data processing from the interface."
+        },
+        {
+          "name": "MongoDB",
+          "did": "Structured application data for customer profiles, bookings, sessions and events so it could support CRM and analytics workflows.",
+          "why": "A flexible document model accommodates related venue activities and customer history."
+        },
+        {
+          "name": "Git",
+          "did": "Versioned changes to the CRM interface, backend logic and reporting workflows.",
+          "why": "Keep iterations traceable, compare changes and make ongoing development easier to maintain."
+        },
+        {
+          "name": "REST APIs",
+          "did": "Connected the CRM interface and backend through API requests supporting operational customer and booking workflows.",
+          "why": "Connect application features or integrations using consistent HTTP request and response contracts."
+        },
+        {
+          "name": "Postman",
+          "did": "Used Postman to check CRM API request inputs, responses and errors while working on integrations.",
+          "why": "Inspect requests and verify response behavior independently of the user interface."
+        }
+      ],
+      "flow": [
+        {
+          "title": "Reception",
+          "technology": "Venue staff",
+          "description": "A staff member receives a customer and chooses a booking or walk-in.",
+          "handoff": "Booking request"
+        },
+        {
+          "title": "Workspace",
+          "technology": "React",
+          "description": "The interface collects customer and slot details.",
+          "handoff": "Customer + slot"
+        },
+        {
+          "title": "Business logic",
+          "technology": "Python",
+          "description": "The application handles the booking information and supports CRM operations.",
+          "handoff": "Booking record"
+        },
+        {
+          "title": "Records",
+          "technology": "MongoDB",
+          "description": "Customer, session and booking information becomes available to reporting workflows.",
+          "handoff": "Operational records"
+        },
+        {
+          "title": "Insights",
+          "technology": "React dashboard",
+          "description": "Operators review occupancy, returning customers and event or revenue information.",
+          "handoff": ""
+        }
+      ],
+      "decisions": [
+        "Start with the reception workflow rather than a dashboard in isolation.",
+        "Connect operational records with customer and booking analytics.",
+        "Keep the public examples separate from real client information."
+      ],
+      "status": "The original portfolio reports adoption by multiple venues. No additional metrics or live deployment architecture are asserted here.",
+      "kind": "System architecture",
+      "basis": "Based on the original portfolio's declared React / Python / MongoDB implementation. A separate, newer parlour CRM repository documents a different local MVP stack; this case study does not conflate the two builds."
+    }
   },
   {
     "id": "wvl",
@@ -35,7 +113,12 @@
       "Kotlin",
       "Jetpack Compose",
       "Next.js",
-      "Spotify API"
+      "Spotify API",
+      "TypeScript",
+      "Local storage",
+      "Git",
+      "REST APIs",
+      "Postman"
     ],
     "intro": "I built WhenVanshListens because I wanted a more intentional way to enjoy music: save recommendations, plan what to hear and visualize the artists, albums and tracks I explore. I built the mobile Android app to be ad-free, with a companion web experience.",
     "question": "What if listening to music felt personal rather than like an endless feed—and I could see and organize my music journey?",
@@ -49,7 +132,97 @@
     "outcome": "A working personal music project spanning native Android, web engineering and product design. The Android version was built to be ad-free; browser playback depends on Spotify service access and capabilities.",
     "featured": true,
     "repository": "https://github.com/whenvanshcodes/WVL",
-    "website": "https://web-fawn-five-77.vercel.app/"
+    "website": "https://web-fawn-five-77.vercel.app/",
+    "build": {
+      "architecture": "The native Android experience is organized into Compose UI, view models, music entities, catalog integration and an Android media host. A separate Next.js/TypeScript companion handles the web interface and supported Spotify authentication/playback integration.",
+      "tools": [
+        {
+          "name": "Kotlin",
+          "did": "Developed Android logic for the music inbox, listening plans, metadata models and application interactions.",
+          "why": "A native Android language supports the existing application modules."
+        },
+        {
+          "name": "Jetpack Compose",
+          "did": "Created the responsive native interface and Sound Atlas relationship visualization using Compose Canvas.",
+          "why": "Declarative UI makes screens and graph interaction easier to organize."
+        },
+        {
+          "name": "Next.js",
+          "did": "Developed the companion web interface and its account and listening workflow.",
+          "why": "A browser-accessible companion offers a separate experience from the Android app."
+        },
+        {
+          "name": "TypeScript",
+          "did": "Used typed web-client code for music entities and authentication/playback interactions.",
+          "why": "Types make the companion application's state and integration contracts easier to maintain."
+        },
+        {
+          "name": "Spotify API",
+          "did": "Connected supported catalog, metadata and authentication flows, including PKCE in the companion web client.",
+          "why": "The app can organize music around real catalog information; playback depends on service capabilities."
+        },
+        {
+          "name": "Local storage",
+          "did": "Used local private storage for the inbox and listening organization, with duplicate and status handling.",
+          "why": "Personal organization state stays available on the Android device."
+        },
+        {
+          "name": "Git",
+          "did": "Tracked iterations of the Android app, companion web experience and music-organizing features.",
+          "why": "Keep iterations traceable, compare changes and make ongoing development easier to maintain."
+        },
+        {
+          "name": "REST APIs",
+          "did": "Worked with API requests for the companion web experience and supported music metadata and catalog integrations.",
+          "why": "Connect application features or integrations using consistent HTTP request and response contracts."
+        },
+        {
+          "name": "Postman",
+          "did": "Used Postman to inspect API request formats and responses during integration work.",
+          "why": "Inspect requests and verify response behavior independently of the user interface."
+        }
+      ],
+      "flow": [
+        {
+          "title": "Capture",
+          "technology": "Android share menu",
+          "description": "Save a music recommendation from another app or a browser.",
+          "handoff": "Shared music link"
+        },
+        {
+          "title": "Organize",
+          "technology": "Kotlin + Compose",
+          "description": "Normalize the link, organize inbox status and listening plans.",
+          "handoff": "Track / album metadata"
+        },
+        {
+          "title": "Catalog",
+          "technology": "Spotify API",
+          "description": "Retrieve available artist, album and track information through supported integration.",
+          "handoff": "Catalog relationships"
+        },
+        {
+          "title": "Explore",
+          "technology": "Compose Canvas",
+          "description": "Visualize relationships within Sound Atlas and navigate listening history.",
+          "handoff": "Selected music"
+        },
+        {
+          "title": "Companion",
+          "technology": "Next.js + TypeScript",
+          "description": "The separate web companion offers account and listening controls supported by the service.",
+          "handoff": ""
+        }
+      ],
+      "decisions": [
+        "Separate music organization from playback availability.",
+        "Provide a native experience and a separate browser companion.",
+        "Use verified metadata for graph relationships rather than inventing connections."
+      ],
+      "status": "Android and web implementations are documented. Access to catalog/playback features depends on platform capabilities; no protected music is included in this portfolio.",
+      "kind": "Application workflow",
+      "basis": "Based on the WVL repository's README and the existing portfolio case study."
+    }
   },
   {
     "id": "operations",
@@ -61,7 +234,10 @@
     "stack": [
       "Automation",
       "Databases",
-      "Workflow design"
+      "Workflow design",
+      "Git",
+      "REST APIs",
+      "Postman"
     ],
     "intro": "An anonymized startup operations case study, centered on reducing repetitive manual work.",
     "question": "Which recurring manual steps can become a clearer, more dependable operating process?",
@@ -72,7 +248,81 @@
     ],
     "evidence": "The work reached a working version, with attention to adoption as well as the system itself.",
     "outcome": "Reported outcomes included faster work, fewer errors or missed items, an adopted process, and easier decisions. Company details and numerical results remain private.",
-    "featured": true
+    "featured": true,
+    "build": {
+      "architecture": "This is a process-design and automation case study rather than a disclosed software repository. The workflow connects a request or recurring task to a structured record, automation, handoff and operational reporting.",
+      "tools": [
+        {
+          "name": "Automation",
+          "did": "Helped turn repetitive manual steps into automated workflows and clearer task handoffs.",
+          "why": "Reduce avoidable repeated effort and omissions."
+        },
+        {
+          "name": "Databases",
+          "did": "Helped build a structured tracker or database so records had clearer ownership and status.",
+          "why": "Create a shared source of operational information."
+        },
+        {
+          "name": "Workflow design",
+          "did": "Mapped the business process, identified the manual bottleneck and coordinated implementation with the people using it.",
+          "why": "The system must fit the team's real operating process."
+        },
+        {
+          "name": "Git",
+          "did": "Tracked implementation changes to the automation and workflow-related project files.",
+          "why": "Keep iterations traceable, compare changes and make ongoing development easier to maintain."
+        },
+        {
+          "name": "REST APIs",
+          "did": "Worked with API-based integrations supporting automation and internal workflow implementation; private endpoint details are not disclosed.",
+          "why": "Connect application features or integrations using consistent HTTP request and response contracts."
+        },
+        {
+          "name": "Postman",
+          "did": "Used Postman to check relevant integration requests and responses during API work.",
+          "why": "Inspect requests and verify response behavior independently of the user interface."
+        }
+      ],
+      "flow": [
+        {
+          "title": "Request",
+          "technology": "Business process",
+          "description": "Identify a recurring request, task or manual step.",
+          "handoff": "Required information"
+        },
+        {
+          "title": "Capture",
+          "technology": "Structured tracker",
+          "description": "Record the necessary information with ownership and status.",
+          "handoff": "Structured record"
+        },
+        {
+          "title": "Automate",
+          "technology": "Workflow rules",
+          "description": "Apply the agreed automation to reduce repeated manual steps.",
+          "handoff": "Updated task"
+        },
+        {
+          "title": "Handoff",
+          "technology": "Team workflow",
+          "description": "Provide the next owner with the context needed to act.",
+          "handoff": "Status updates"
+        },
+        {
+          "title": "Review",
+          "technology": "Operational reporting",
+          "description": "Use reporting and feedback to identify missed items and further process improvement.",
+          "handoff": ""
+        }
+      ],
+      "decisions": [
+        "Define the problem and ownership before automating.",
+        "Design for adoption and clearer handoffs, not only technical completion."
+      ],
+      "status": "Working version described in the portfolio. Company-specific data, vendor configuration and exact automation implementation remain private.",
+      "kind": "Process flow",
+      "basis": "Illustrative workflow based on the disclosed experience; proprietary tool names and implementation details are not assumed."
+    }
   },
   {
     "id": "growth",
@@ -83,7 +333,8 @@
     "summary": "Research and business analysis supporting growth recommendations and product decisions at an early-stage startup.",
     "stack": [
       "Product management",
-      "Growth analysis"
+      "Growth analysis",
+      "Git"
     ],
     "intro": "An anonymized view of growth analysis and product management carried out as part of startup work.",
     "question": "What can a startup learn from the market before choosing where to focus its growth efforts?",
@@ -93,7 +344,66 @@
     ],
     "evidence": "This entry focuses on the research work and the business questions behind it. Private company findings are not reproduced.",
     "outcome": "Research connected market questions with recommendations for an early-stage startup.",
-    "featured": false
+    "featured": false,
+    "build": {
+      "architecture": "The growth work follows a research-to-decision process. Market questions inform research and business analysis; findings are organized into recommendations and product priorities to support startup execution.",
+      "tools": [
+        {
+          "name": "Product management",
+          "did": "Connected business questions and research with recommendations for product direction and priorities.",
+          "why": "Make the next product decision explicit and actionable."
+        },
+        {
+          "name": "Growth analysis",
+          "did": "Researched market context and growth questions, then contributed to business recommendations.",
+          "why": "Identify the uncertainty that matters for the next growth decision."
+        },
+        {
+          "name": "Git",
+          "did": "Kept project artifacts and iterations under version control as the research and recommendations evolved.",
+          "why": "Keep iterations traceable, compare changes and make ongoing development easier to maintain."
+        }
+      ],
+      "flow": [
+        {
+          "title": "Question",
+          "technology": "Product discovery",
+          "description": "Clarify the market or growth decision the team needs to make.",
+          "handoff": "Research question"
+        },
+        {
+          "title": "Research",
+          "technology": "Growth analysis",
+          "description": "Gather relevant market and business context.",
+          "handoff": "Research evidence"
+        },
+        {
+          "title": "Interpret",
+          "technology": "Business analysis",
+          "description": "Organize the information into findings relevant to the decision.",
+          "handoff": "Opportunities"
+        },
+        {
+          "title": "Prioritize",
+          "technology": "Product management",
+          "description": "Translate findings into recommendations and potential priorities.",
+          "handoff": "Recommended next steps"
+        },
+        {
+          "title": "Execute",
+          "technology": "Startup operations",
+          "description": "Discuss the recommendations with stakeholders and support the next action.",
+          "handoff": ""
+        }
+      ],
+      "decisions": [
+        "Start with the business decision, not a list of metrics.",
+        "Connect recommendations to the available evidence rather than declare unmeasured results."
+      ],
+      "status": "An anonymized contribution in startup research and product management; no private findings or verified performance figures are published.",
+      "kind": "Decision workflow",
+      "basis": "The existing case study confirms broad contributions, not a particular analytics vendor or experiment implementation."
+    }
   },
   {
     "id": "billing",
@@ -105,7 +415,10 @@
     "stack": [
       "Workflow design",
       "Billing systems",
-      "Operations"
+      "Operations",
+      "Git",
+      "REST APIs",
+      "Postman"
     ],
     "intro": "An anonymized startup workstream covering billing and finance workflows.",
     "question": "How can billing information and finance handoffs become easier to manage across a team?",
@@ -115,7 +428,81 @@
     ],
     "evidence": "The public entry describes the scope of the contribution while keeping internal financial information private.",
     "outcome": "Connected business process needs, internal data, and implementation across billing and finance workflows.",
-    "featured": false
+    "featured": false,
+    "build": {
+      "architecture": "This anonymized finance-operations workflow describes the relationship between internal billing information, structured records, process review and handoff. The diagram illustrates the disclosed contribution, not the company's private payment or accounting system.",
+      "tools": [
+        {
+          "name": "Workflow design",
+          "did": "Translated billing and finance process needs into clearer internal steps and handoffs.",
+          "why": "Clarify responsibilities and required information before implementation."
+        },
+        {
+          "name": "Billing systems",
+          "did": "Contributed to internal billing workflows connecting the necessary business information with system records.",
+          "why": "Keep billing inputs and downstream process information connected."
+        },
+        {
+          "name": "Operations",
+          "did": "Supported cross-team implementation and coordination of billing and finance workflows.",
+          "why": "Reduce ambiguity over who owns the next action."
+        },
+        {
+          "name": "Git",
+          "did": "Tracked changes to the billing workflow and associated implementation files.",
+          "why": "Keep iterations traceable, compare changes and make ongoing development easier to maintain."
+        },
+        {
+          "name": "REST APIs",
+          "did": "Worked with API-based integrations in billing-related workflow implementation, keeping private finance endpoints undisclosed.",
+          "why": "Connect application features or integrations using consistent HTTP request and response contracts."
+        },
+        {
+          "name": "Postman",
+          "did": "Used Postman to inspect relevant integration requests and responses without exposing financial data.",
+          "why": "Inspect requests and verify response behavior independently of the user interface."
+        }
+      ],
+      "flow": [
+        {
+          "title": "Capture",
+          "technology": "Billing inputs",
+          "description": "Collect the relevant transaction or billing information.",
+          "handoff": "Billing details"
+        },
+        {
+          "title": "Organize",
+          "technology": "Structured records",
+          "description": "Place the necessary information into the internal workflow records.",
+          "handoff": "Reviewable record"
+        },
+        {
+          "title": "Review",
+          "technology": "Finance workflow",
+          "description": "Follow the agreed internal review and exception-handling process.",
+          "handoff": "Reviewed record"
+        },
+        {
+          "title": "Handoff",
+          "technology": "Operations",
+          "description": "Coordinate the next action or settlement-related handoff.",
+          "handoff": "Status / handoff"
+        },
+        {
+          "title": "Track",
+          "technology": "Reporting",
+          "description": "Maintain visibility of outstanding items and follow-up needs.",
+          "handoff": ""
+        }
+      ],
+      "decisions": [
+        "Treat the finance handoff as part of the product workflow.",
+        "Avoid publishing private financial records or unverified settlement rules."
+      ],
+      "status": "Public case study describes the contribution only; finance configuration, payment providers and company records are not disclosed.",
+      "kind": "Process flow",
+      "basis": "Illustrative process based on the existing anonymized case study."
+    }
   },
   {
     "id": "city",
@@ -128,7 +515,11 @@
       "Java",
       "MySQL",
       "HTML / CSS / JS",
-      "Leaflet"
+      "Leaflet",
+      "Weather & news APIs",
+      "Git",
+      "REST APIs",
+      "Postman"
     ],
     "intro": "A city-services project bringing local information and public-service discovery into a web experience.",
     "question": "How can residents find city services and local information through one interface?",
@@ -139,7 +530,91 @@
     ],
     "evidence": "The product scope brings together maps, service categories, city information, and community complaint workflows.",
     "outcome": "A civic-tech interface connecting service discovery, city information, and a moderated complaint community.",
-    "featured": true
+    "featured": true,
+    "build": {
+      "architecture": "The existing City Buddy case study describes a Java/MySQL-backed web product with an HTML, CSS and JavaScript interface. Leaflet renders location-based discovery; news and weather APIs add city context.",
+      "tools": [
+        {
+          "name": "Java",
+          "did": "Developed the backend portion of the civic-service project as described in the portfolio.",
+          "why": "Separate application logic from the browser-facing interface."
+        },
+        {
+          "name": "MySQL",
+          "did": "Used relational storage for the structured information in the civic-service project.",
+          "why": "Represent organized application records in tables."
+        },
+        {
+          "name": "HTML / CSS / JS",
+          "did": "Built the browser interface for city information, service categories, maps and community access.",
+          "why": "Make the city information simple to browse in a standard web browser."
+        },
+        {
+          "name": "Leaflet",
+          "did": "Integrated an interactive map for local service discovery.",
+          "why": "Show location context visually instead of listing services only as text."
+        },
+        {
+          "name": "Weather & news APIs",
+          "did": "Integrated external weather and news information into the city experience.",
+          "why": "Bring useful local context into the same interface."
+        },
+        {
+          "name": "Git",
+          "did": "Versioned changes to the civic platform, map integrations and application interface.",
+          "why": "Keep iterations traceable, compare changes and make ongoing development easier to maintain."
+        },
+        {
+          "name": "REST APIs",
+          "did": "Integrated API requests for city context including news and weather, alongside the platform application workflow.",
+          "why": "Connect application features or integrations using consistent HTTP request and response contracts."
+        },
+        {
+          "name": "Postman",
+          "did": "Used Postman to check the format and responses of relevant service and information API requests.",
+          "why": "Inspect requests and verify response behavior independently of the user interface."
+        }
+      ],
+      "flow": [
+        {
+          "title": "Discover",
+          "technology": "HTML / CSS / JS",
+          "description": "A resident selects city information, a service category or the map.",
+          "handoff": "Search / category"
+        },
+        {
+          "title": "Application",
+          "technology": "Java",
+          "description": "The application's backend supports the city-service data workflow.",
+          "handoff": "Service request"
+        },
+        {
+          "title": "Service records",
+          "technology": "MySQL",
+          "description": "Structured city information supports the product's discovery experience.",
+          "handoff": "Service information"
+        },
+        {
+          "title": "Map + context",
+          "technology": "Leaflet + APIs",
+          "description": "The interface renders mapped places and available news or weather information.",
+          "handoff": "Map / updates"
+        },
+        {
+          "title": "Community",
+          "technology": "Moderation workflow",
+          "description": "The case study scopes a complaint-only forum with admin approval.",
+          "handoff": ""
+        }
+      ],
+      "decisions": [
+        "Prioritize useful local information and maps rather than a generic portal.",
+        "Scope complaint moderation explicitly so the community has a clear purpose."
+      ],
+      "status": "Civic-tech project described in the portfolio; complaint moderation was scoped, and a current public deployment was not verified.",
+      "kind": "System architecture",
+      "basis": "Based on the portfolio's existing declared Java, MySQL, HTML/CSS/JS and Leaflet stack. No additional backend implementation claims."
+    }
   },
   {
     "id": "tickets",
@@ -153,7 +628,10 @@
       "Express",
       "React",
       "Node.js",
-      "Razorpay"
+      "Razorpay",
+      "Git",
+      "REST APIs",
+      "Postman"
     ],
     "intro": "A MERN event-ticketing platform with an integrated booking flow.",
     "question": "How can an event-booking experience connect discovery, seat selection, and payment?",
@@ -164,7 +642,91 @@
     ],
     "evidence": "The project combines the customer-facing booking journey with application and payment integration.",
     "outcome": "Brought the event journey together: listings, authentication, seat selection, and payment integration.",
-    "featured": true
+    "featured": true,
+    "build": {
+      "architecture": "A MERN event-ticketing architecture connects React booking screens to REST APIs built with Express and Node.js, MongoDB application records and a Razorpay payment integration.",
+      "tools": [
+        {
+          "name": "MongoDB",
+          "did": "Used the database layer of the MERN application for event and booking-related records.",
+          "why": "Store application records behind the booking flow."
+        },
+        {
+          "name": "Express",
+          "did": "Built REST API interactions connecting customer-facing flows and application logic.",
+          "why": "Provide clear endpoints between the browser and backend."
+        },
+        {
+          "name": "React",
+          "did": "Built the customer-facing event listing, login and seat-selection experience.",
+          "why": "Interactive screen state supports the booking journey."
+        },
+        {
+          "name": "Node.js",
+          "did": "Used the server runtime as part of the MERN backend supporting the REST API.",
+          "why": "Run server-side application logic in JavaScript."
+        },
+        {
+          "name": "Razorpay",
+          "did": "Integrated payment functionality into the booking flow.",
+          "why": "Connect checkout to the payment provider rather than handling payment details directly."
+        },
+        {
+          "name": "Git",
+          "did": "Tracked changes to the MERN booking flow, APIs and checkout integration.",
+          "why": "Keep iterations traceable, compare changes and make ongoing development easier to maintain."
+        },
+        {
+          "name": "REST APIs",
+          "did": "Built REST API interactions between the React booking interface and Express/Node.js backend, including the checkout journey.",
+          "why": "Connect application features or integrations using consistent HTTP request and response contracts."
+        },
+        {
+          "name": "Postman",
+          "did": "Used Postman to check booking and application API inputs, responses and error handling.",
+          "why": "Inspect requests and verify response behavior independently of the user interface."
+        }
+      ],
+      "flow": [
+        {
+          "title": "Browse",
+          "technology": "React",
+          "description": "The visitor discovers events and signs in before choosing seats.",
+          "handoff": "Event + seat choice"
+        },
+        {
+          "title": "Booking API",
+          "technology": "Express + Node.js",
+          "description": "The REST API connects the selected booking information to server logic.",
+          "handoff": "Booking details"
+        },
+        {
+          "title": "Records",
+          "technology": "MongoDB",
+          "description": "The backend uses application records for events and booking information.",
+          "handoff": "Checkout context"
+        },
+        {
+          "title": "Checkout",
+          "technology": "Razorpay",
+          "description": "The user continues into the integrated payment flow.",
+          "handoff": "Payment result"
+        },
+        {
+          "title": "Booking view",
+          "technology": "React",
+          "description": "The user returns to the application experience after checkout.",
+          "handoff": ""
+        }
+      ],
+      "decisions": [
+        "Keep discovery, seat selection and payment connected in one user journey.",
+        "Separate frontend interaction, application API and payment integration."
+      ],
+      "status": "Booking functionality and payment integration described in the existing case study; current live payment behavior and production reconciliation are not independently verified.",
+      "kind": "System architecture",
+      "basis": "Based on the declared MERN and Razorpay stack in the portfolio; exact payment verification or booking-lock implementation is not claimed."
+    }
   },
   {
     "id": "churn",
@@ -178,7 +740,8 @@
       "Pandas",
       "NumPy",
       "Scikit-learn",
-      "XGBoost"
+      "XGBoost",
+      "Git"
     ],
     "intro": "A customer churn prediction project using the Telco dataset.",
     "question": "Which customer patterns help distinguish likely churn, and how do different classifiers compare?",
@@ -190,7 +753,82 @@
     "evidence": "The analytical focus is on patterns, features, and classification performance, rather than relying on a single accuracy number.",
     "outcome": "Compared classifiers using F1 and ROC-AUC, with exploratory analysis and feature engineering shaping the work.",
     "featured": false,
-    "repository": "https://github.com/whenvanshcodes/churn-predcition"
+    "repository": "https://github.com/whenvanshcodes/churn-predcition",
+    "build": {
+      "architecture": "A supervised learning workflow takes the Telco churn dataset through Python, Pandas and NumPy for exploration and feature preparation, then scikit-learn and XGBoost for model comparison and evaluation.",
+      "tools": [
+        {
+          "name": "Python",
+          "did": "Implemented the analysis workflow and ran model comparisons on the Telco customer churn data.",
+          "why": "A single language connects data preparation, model training and evaluation."
+        },
+        {
+          "name": "Pandas",
+          "did": "Explored the tabular dataset and prepared the customer features for model comparison.",
+          "why": "Dataframes make it practical to inspect columns and transform structured records."
+        },
+        {
+          "name": "NumPy",
+          "did": "Used array-based operations during feature preparation and numerical analysis.",
+          "why": "Numerical arrays support data processing and model inputs."
+        },
+        {
+          "name": "Scikit-learn",
+          "did": "Compared Logistic Regression and Random Forest classifiers and used F1-score and ROC-AUC evaluation.",
+          "why": "Establish interpretable baseline models and common evaluation measures."
+        },
+        {
+          "name": "XGBoost",
+          "did": "Included a gradient-boosted tree classifier in the model comparison.",
+          "why": "Compare another modeling approach against the baselines instead of relying on one model."
+        },
+        {
+          "name": "Git",
+          "did": "Versioned analysis code, feature-preparation changes and model-comparison iterations.",
+          "why": "Keep iterations traceable, compare changes and make ongoing development easier to maintain."
+        }
+      ],
+      "flow": [
+        {
+          "title": "Dataset",
+          "technology": "Telco churn data",
+          "description": "Start with customer records and the churn target from the benchmark dataset.",
+          "handoff": "Customer rows"
+        },
+        {
+          "title": "Explore + clean",
+          "technology": "Pandas + NumPy",
+          "description": "Explore distributions and prepare features for the classification task.",
+          "handoff": "Model-ready features"
+        },
+        {
+          "title": "Train",
+          "technology": "Scikit-learn",
+          "description": "Compare Logistic Regression and Random Forest.",
+          "handoff": "Baseline predictions"
+        },
+        {
+          "title": "Compare",
+          "technology": "XGBoost",
+          "description": "Evaluate a boosted-tree classifier alongside the other models.",
+          "handoff": "Risk predictions"
+        },
+        {
+          "title": "Evaluate",
+          "technology": "F1 / ROC-AUC",
+          "description": "Compare model behavior using more than a single accuracy number.",
+          "handoff": ""
+        }
+      ],
+      "decisions": [
+        "Use exploratory patterns to guide feature preparation.",
+        "Compare multiple classifiers with the same evaluation approach.",
+        "Do not interpret classification output as a proven causal explanation of churn."
+      ],
+      "status": "An analytical model-comparison project. No unverified performance number or production churn model is claimed.",
+      "kind": "Data pipeline",
+      "basis": "Based on the portfolio's existing methods; the connected churn repository has a minimal README, so additional implementation specifics are not assumed."
+    }
   },
   {
     "id": "fraud",
@@ -203,7 +841,10 @@
       "Python",
       "Scikit-learn",
       "XGBoost",
-      "SMOTE"
+      "SMOTE",
+      "Matplotlib",
+      "Seaborn",
+      "Git"
     ],
     "intro": "A classification project focused on identifying fraudulent credit card transactions.",
     "question": "How can a classifier identify rare fraudulent transactions in an imbalanced dataset?",
@@ -215,7 +856,87 @@
     "evidence": "The project centers on detecting the minority class and evaluating more than headline accuracy.",
     "outcome": "Explored rare-event classification using imbalance treatment and precision-focused model evaluation.",
     "featured": false,
-    "repository": "https://github.com/whenvanshcodes/cc-fraud"
+    "repository": "https://github.com/whenvanshcodes/cc-fraud",
+    "build": {
+      "architecture": "A Python machine-learning pipeline handles an imbalanced credit-card transaction dataset. SMOTE addresses minority-class representation for training, XGBoost models classification, and scikit-learn metrics and visualizations support evaluation.",
+      "tools": [
+        {
+          "name": "Python",
+          "did": "Built the model exploration and processing workflow for imbalanced transaction classification.",
+          "why": "Connect data preparation, training and model evaluation."
+        },
+        {
+          "name": "Scikit-learn",
+          "did": "Evaluated the classifier using precision, recall, F1-score and ROC-AUC.",
+          "why": "Measure false positives and minority-class detection, not accuracy alone."
+        },
+        {
+          "name": "XGBoost",
+          "did": "Trained the fraud-classification model using boosted trees.",
+          "why": "A tree-boosting classifier can learn non-linear patterns from structured features."
+        },
+        {
+          "name": "SMOTE",
+          "did": "Applied synthetic minority oversampling as an imbalance-handling method.",
+          "why": "Provide more minority-class examples for model learning; oversampling is a training-data method."
+        },
+        {
+          "name": "Matplotlib",
+          "did": "Visualized model results as part of the evaluation workflow.",
+          "why": "Make model behavior easier to communicate."
+        },
+        {
+          "name": "Seaborn",
+          "did": "Created analytical visualizations supporting the interpretation of results.",
+          "why": "Use visual summaries to examine classification behavior."
+        },
+        {
+          "name": "Git",
+          "did": "Tracked changes to the classification pipeline, sampling and evaluation code.",
+          "why": "Keep iterations traceable, compare changes and make ongoing development easier to maintain."
+        }
+      ],
+      "flow": [
+        {
+          "title": "Transactions",
+          "technology": "Imbalanced dataset",
+          "description": "Begin with transaction examples and relatively rare fraud labels.",
+          "handoff": "Transaction features"
+        },
+        {
+          "title": "Prepare",
+          "technology": "Python / scikit-learn",
+          "description": "Organize features and labels for classification.",
+          "handoff": "Training features"
+        },
+        {
+          "title": "Balance",
+          "technology": "SMOTE",
+          "description": "Use minority-class oversampling as a training-stage technique.",
+          "handoff": "Balanced training inputs"
+        },
+        {
+          "title": "Classify",
+          "technology": "XGBoost",
+          "description": "Fit a classifier and generate predicted fraud risk.",
+          "handoff": "Predicted scores"
+        },
+        {
+          "title": "Evaluate",
+          "technology": "Scikit-learn + plots",
+          "description": "Review precision, recall, F1 and ROC-AUC with result visualizations.",
+          "handoff": ""
+        }
+      ],
+      "decisions": [
+        "Focus on minority-class detection and false-positive tradeoffs.",
+        "Oversampling belongs in training; the public portfolio does not establish the exact split or validation protocol.",
+        "Treat risk scores as analytical outputs rather than confirmed fraud."
+      ],
+      "status": "Academic fraud-classification project; not a deployed banking fraud decision system.",
+      "kind": "Data pipeline",
+      "basis": "Based on declared project methods. The exact data split, parameter settings and performance values were not verified."
+    }
   },
   {
     "id": "currency",
@@ -226,18 +947,115 @@
     "summary": "An image-classification project exploring convolutional neural networks for real-versus-fake currency detection.",
     "stack": [
       "Python",
-      "CNN",
-      "Image classification"
+      "Flask",
+      "TensorFlow / Keras",
+      "MobileNetV2 / CNN",
+      "OpenCV / PIL",
+      "HTML / CSS / JS",
+      "Git",
+      "REST APIs",
+      "Postman"
     ],
     "intro": "A fake currency detection project using a convolutional neural network approach.",
     "question": "What can an image-based model learn about the difference between real and fake currency examples?",
     "work": [
-      "Worked on real-versus-fake image classification with a MobileNetV2 or related CNN approach.",
-      "Explored image preparation, model training, and prediction behavior."
+      "Developed the Flask web prediction flow and browser upload/confidence interface.",
+      "Used MobileNetV2 transfer learning with TensorFlow/Keras for binary image classification.",
+      "Added OpenCV-based image-quality analysis and contextual feedback to support interpretation."
     ],
-    "evidence": "An exploratory computer-vision project centered on image-based detection, model training, and prediction behavior.",
+    "evidence": "The connected major-project repository contains model training, preprocessing, prediction, confidence visualization, and rule-based image-quality analysis.",
     "outcome": "Explored image classification for currency authenticity and the limits of model generalization.",
-    "featured": false
+    "featured": false,
+    "build": {
+      "architecture": "The documented fake-currency detector uses a browser upload interface and Flask /predict endpoint, image preprocessing, a MobileNetV2 transfer-learning classifier and OpenCV image-quality analysis. Its response includes classification and confidence, with image-quality explanations.",
+      "tools": [
+        {
+          "name": "Python",
+          "did": "Implemented model-training, preprocessing and prediction logic in the major-project codebase.",
+          "why": "Use a common language for the ML workflow and web backend."
+        },
+        {
+          "name": "Flask",
+          "did": "Built the browser-facing prediction endpoint that accepts an uploaded image and returns a result.",
+          "why": "Expose model inference through a lightweight HTTP interface."
+        },
+        {
+          "name": "TensorFlow / Keras",
+          "did": "Built and trained the binary image-classification network with transfer learning.",
+          "why": "Provide the neural-network training and inference framework."
+        },
+        {
+          "name": "MobileNetV2 / CNN",
+          "did": "Used MobileNetV2 pretrained features with a binary prediction head to classify currency images.",
+          "why": "Transfer learning is a practical way to work with a limited image dataset."
+        },
+        {
+          "name": "OpenCV / PIL",
+          "did": "Used image preparation and quality-analysis tools; OpenCV checks such as Laplacian variance, edge detection and contrast support explanations.",
+          "why": "Image quality can affect predictions, and visual checks help explain possible limitations."
+        },
+        {
+          "name": "HTML / CSS / JS",
+          "did": "Built the upload interface, confidence display and feedback around the model result.",
+          "why": "Make inference understandable without requiring users to run Python code."
+        },
+        {
+          "name": "Git",
+          "did": "Versioned training, Flask prediction, image-analysis and frontend changes.",
+          "why": "Keep iterations traceable, compare changes and make ongoing development easier to maintain."
+        },
+        {
+          "name": "REST APIs",
+          "did": "Implemented the Flask HTTP prediction interface that accepts an image and returns classification and confidence information.",
+          "why": "Connect application features or integrations using consistent HTTP request and response contracts."
+        },
+        {
+          "name": "Postman",
+          "did": "Used Postman to inspect prediction endpoint requests and responses during backend integration.",
+          "why": "Inspect requests and verify response behavior independently of the user interface."
+        }
+      ],
+      "flow": [
+        {
+          "title": "Upload",
+          "technology": "HTML / CSS / JS",
+          "description": "The visitor submits a note image through the web interface.",
+          "handoff": "Image file"
+        },
+        {
+          "title": "Request",
+          "technology": "Flask / Python",
+          "description": "The prediction route accepts the upload and calls preprocessing.",
+          "handoff": "Prepared image"
+        },
+        {
+          "title": "Infer",
+          "technology": "TensorFlow + MobileNetV2",
+          "description": "The model predicts the binary class and produces a score.",
+          "handoff": "Probability"
+        },
+        {
+          "title": "Explain",
+          "technology": "OpenCV",
+          "description": "Image-quality checks provide contextual signals about blur, edges or contrast.",
+          "handoff": "Result + context"
+        },
+        {
+          "title": "Display",
+          "technology": "Browser UI",
+          "description": "The response presents a model classification and confidence, not a guarantee of authenticity.",
+          "handoff": ""
+        }
+      ],
+      "decisions": [
+        "Use transfer learning rather than training a large vision network from scratch.",
+        "Present a confidence score alongside image-quality feedback.",
+        "Do not treat image-only classification as official currency authentication."
+      ],
+      "status": "Major-project prototype confirmed in the repository. Model results depend on image quality and generalization; no accuracy or financial guarantee is asserted.",
+      "kind": "ML inference pipeline",
+      "basis": "Based on the counterfietteam repository README, app.py, train_model.py and explainability.py."
+    }
   },
   {
     "id": "business",
@@ -249,7 +1067,8 @@
     "stack": [
       "Business analysis",
       "Data analysis",
-      "Performance"
+      "Performance",
+      "Git"
     ],
     "intro": "An operations-focused business analytics project examining performance interpretation and decision support.",
     "question": "What do operating and performance measures tell us about where to investigate or improve?",
@@ -258,6 +1077,322 @@
     ],
     "evidence": "The public overview describes the analytical focus. Detailed source data, methods and findings have not been published.",
     "outcome": "An operations and performance analysis project organized around business questions and decision support.",
-    "featured": false
+    "featured": false,
+    "build": {
+      "architecture": "This project is a disclosed operations/performance analysis workstream. Its diagram shows the conceptual path from business questions to operating measures, interpretation and recommendations rather than alleging a particular proprietary data pipeline.",
+      "tools": [
+        {
+          "name": "Business analysis",
+          "did": "Framed the operating-performance questions and decision context.",
+          "why": "Start with the decision a stakeholder needs to make."
+        },
+        {
+          "name": "Data analysis",
+          "did": "Focused the analysis on interpreting operating information in relation to business questions.",
+          "why": "Seek useful patterns and identify areas for further investigation."
+        },
+        {
+          "name": "Performance",
+          "did": "Organized the work around interpreting operating performance and supporting decisions.",
+          "why": "Connect the measures to concrete operational questions."
+        },
+        {
+          "name": "Git",
+          "did": "Kept analysis-related project files and iterations under version control.",
+          "why": "Keep iterations traceable, compare changes and make ongoing development easier to maintain."
+        }
+      ],
+      "flow": [
+        {
+          "title": "Question",
+          "technology": "Business analysis",
+          "description": "Identify the operational decision or performance issue.",
+          "handoff": "Business question"
+        },
+        {
+          "title": "Measures",
+          "technology": "Operating data",
+          "description": "Identify relevant performance measures and their context.",
+          "handoff": "Relevant information"
+        },
+        {
+          "title": "Interpret",
+          "technology": "Data analysis",
+          "description": "Examine what the measures suggest and where further investigation is needed.",
+          "handoff": "Analytical observations"
+        },
+        {
+          "title": "Recommend",
+          "technology": "Decision support",
+          "description": "Structure the observations into questions, recommendations or next actions.",
+          "handoff": ""
+        }
+      ],
+      "decisions": [
+        "Distinguish analysis from evidence of improvement.",
+        "Do not treat confidential or unpublished measures as public project outcomes."
+      ],
+      "status": "Only the broad analytical focus is disclosed; exact datasets, tools and findings have not been published.",
+      "kind": "Analysis workflow",
+      "basis": "Illustrative analytical process based on the existing public overview, not a claim of a specific undisclosed tool or dataset."
+    }
+  },
+  {
+    "id": "offscript",
+    "number": "12",
+    "title": "Offscript",
+    "room": "founder",
+    "tag": "SOCIAL EXPERIENCE PLATFORM",
+    "type": "prototype",
+    "featured": true,
+    "summary": "A city-first social playground for curated, small-group experiences that make meeting new people less awkward.",
+    "intro": "I built Offscript to explore a different kind of social product: instead of swiping through profiles or scrolling a feed, people meet around a shared activity. The Stranger Project is its Ahmedabad launch concept.",
+    "question": "How can a product help strangers move from curiosity to an actual shared experience, without making the interaction feel like networking or dating?",
+    "stack": [
+      "Next.js",
+      "React",
+      "TypeScript",
+      "Tailwind CSS",
+      "Supabase",
+      "PostgreSQL",
+      "Browser storage",
+      "Git",
+      "REST APIs",
+      "Postman"
+    ],
+    "work": [
+      "Structured discovery around cities, activity templates, sessions and launch campaigns rather than an endless feed.",
+      "Built the participant registration and hosted-group administration workflows, alongside a demo mode for testing without a live database.",
+      "Designed a relational data model with Supabase authentication, private participant records and row-level security for permissions."
+    ],
+    "evidence": "The source implements city and session discovery, registration controls, launch campaigns, organizer workflows, feedback and a mutual-selection connection model. The current launch focuses on The Stranger Project.",
+    "outcome": "A working product prototype with participant and organizer journeys. Public adoption, attendance and retention metrics have not yet been verified.",
+    "build": {
+      "architecture": "A Next.js App Router interface connects participant and organizer workflows to a TypeScript state layer. Supabase provides authenticated PostgreSQL persistence and row-level permissions. Demo data uses separate browser storage.",
+      "tools": [
+        {
+          "name": "Next.js",
+          "did": "Built the route-based experience for discovery, registration, launch campaigns and organizer workflows.",
+          "why": "The App Router organizes public and organizer-facing screens."
+        },
+        {
+          "name": "React",
+          "did": "Developed the interactive participant forms, discovery interface and organizer UI.",
+          "why": "Component state supports multi-step interactions."
+        },
+        {
+          "name": "TypeScript",
+          "did": "Modeled cities, templates, sessions, registrations and campaigns with typed entities.",
+          "why": "Types make the relationship between entities easier to maintain."
+        },
+        {
+          "name": "Tailwind CSS",
+          "did": "Designed the responsive visual language for the launch and administrative screens.",
+          "why": "Use shared styles without a large UI runtime."
+        },
+        {
+          "name": "Supabase",
+          "did": "Connected authentication and database access, including participant and organizer permissions.",
+          "why": "Authentication and row-level policies protect private participant information."
+        },
+        {
+          "name": "PostgreSQL",
+          "did": "Designed relational records for cities, experiences, sessions, registrations and groups.",
+          "why": "A relational schema tracks the connections between the platform's core entities."
+        },
+        {
+          "name": "Browser storage",
+          "did": "Separated seeded demo workflows from live participant persistence.",
+          "why": "Explore and test the product without a live account."
+        },
+        {
+          "name": "Git",
+          "did": "Tracked feature development, schema changes, registration and organizer-workflow updates.",
+          "why": "Keep iterations traceable, compare changes and make ongoing development easier to maintain."
+        },
+        {
+          "name": "REST APIs",
+          "did": "Worked with Supabase application-data API requests supporting authentication, registration and organizer workflows.",
+          "why": "Connect application features or integrations using consistent HTTP request and response contracts."
+        },
+        {
+          "name": "Postman",
+          "did": "Used Postman to inspect relevant API request and response behavior during integration work.",
+          "why": "Inspect requests and verify response behavior independently of the user interface."
+        }
+      ],
+      "flow": [
+        {
+          "title": "Discover + register",
+          "technology": "Participant",
+          "description": "A visitor selects a published experience or launch campaign and submits registration information.",
+          "handoff": "Registration"
+        },
+        {
+          "title": "Experience UI",
+          "technology": "Next.js + React",
+          "description": "The participant interface handles forms and workflow state using typed entities.",
+          "handoff": "Typed request"
+        },
+        {
+          "title": "Access rules",
+          "technology": "Supabase Auth / API",
+          "description": "Authentication and access policies govern which records can be read or written.",
+          "handoff": "Authorized operation"
+        },
+        {
+          "title": "Persistence",
+          "technology": "PostgreSQL",
+          "description": "Relational records connect cities, experiences, registrations and hosted groups.",
+          "handoff": "Registered participant"
+        },
+        {
+          "title": "Organize",
+          "technology": "Next.js admin",
+          "description": "The organizer interface supports reviewing registrations and coordinating hosted groups.",
+          "handoff": ""
+        }
+      ],
+      "decisions": [
+        "Use a shared activity as the social icebreaker rather than profile-first matching.",
+        "Keep private participant records and event access under authenticated permissions.",
+        "Separate demo workflows from persistent participant data."
+      ],
+      "status": "Implemented web product and launch concept. Organizer and data-model capabilities are not a claim that every planned participant feature is currently public. No measured adoption figures.",
+      "kind": "System architecture",
+      "basis": "Based on Offscript's source examined in the previous portfolio update."
+    }
+  },
+  {
+    "id": "gali",
+    "number": "13",
+    "title": "GALI — Indore in 3D",
+    "room": "founder",
+    "tag": "BROWSER GAME / INTERACTIVE WORLD",
+    "type": "prototype",
+    "featured": true,
+    "summary": "An original 3D tribute to Indore: race through the city, explore Rajwada and Sarafa, talk to local characters and help keep the streets clean.",
+    "intro": "I wanted the scenic side of my portfolio to feel like a real place rather than a collection of links. GALI turns my hometown into a playable, compact browser world, with an intentionally simple loop: explore, race and optionally clean up litter.",
+    "question": "How can an open-world experience feel distinctively Indori and remain accessible in a browser without a heavy game download?",
+    "stack": [
+      "Next.js",
+      "React",
+      "JavaScript",
+      "Three.js",
+      "Rapier",
+      "Web Audio",
+      "Supabase Realtime",
+      "Browser storage",
+      "Git",
+      "REST APIs",
+      "Postman"
+    ],
+    "work": [
+      "Designed a procedural city inspired by Rajwada and Sarafa, with daytime and nighttime scenes, original characters, local signs and in-world interactions.",
+      "Built walking and driving controls, third-person camera tracking, road boundaries and collision handling, a race circuit and optional cleanup.",
+      "Added keyboard and touch controls, local progress, ambient sound and user-provided Indori voice clips; separated the game bundle from the portfolio and game landing page."
+    ],
+    "evidence": "The playable solo world and race flow use the actual browser game. Development includes tests for world layout and gameplay behavior, plus adaptive rendering settings and a lightweight fallback.",
+    "outcome": "Playable solo exploration, racing and optional cleanup in a browser. Room-code multiplayer infrastructure exists, but live room connection has not been verified.",
+    "build": {
+      "architecture": "Next.js serves the portfolio and lightweight game landing. On Play, the game loads a procedural city and simulation, with Three.js/WebGL for rendering and Rapier for physics where supported. Browser storage retains solo progress; Supabase Realtime is the experimental room transport.",
+      "tools": [
+        {
+          "name": "Next.js",
+          "did": "Separated the game landing, portfolio and game initialization routes.",
+          "why": "Keep the portfolio lightweight until the player starts the game."
+        },
+        {
+          "name": "React",
+          "did": "Created the game shell, loading state and interactive interface around the 3D world.",
+          "why": "Manage user-facing state separately from simulation."
+        },
+        {
+          "name": "JavaScript",
+          "did": "Built the procedural city, interactions, gameplay rules and movement/race logic.",
+          "why": "Use browser-native logic to connect controls and simulation."
+        },
+        {
+          "name": "Three.js",
+          "did": "Rendered the procedural city, landmarks, characters, vehicles and lighting in WebGL.",
+          "why": "Draw a real-time browser world without a downloaded game engine."
+        },
+        {
+          "name": "Rapier",
+          "did": "Integrated physics support for movement and driving collision behavior where supported.",
+          "why": "Handle physical interactions with a dedicated physics engine."
+        },
+        {
+          "name": "Web Audio",
+          "did": "Added ambient and interaction sounds plus compressed Indori dialogue clips.",
+          "why": "Sound contributes to the city atmosphere and feedback."
+        },
+        {
+          "name": "Supabase Realtime",
+          "did": "Built experimental room-code infrastructure using Presence and Broadcast.",
+          "why": "Prototype multiplayer room messaging without coupling solo play to the server."
+        },
+        {
+          "name": "Browser storage",
+          "did": "Added local solo progress persistence.",
+          "why": "Keep exploration and progress available without requiring a room connection."
+        },
+        {
+          "name": "Git",
+          "did": "Versioned procedural map, game logic, renderer, collision fixes and portfolio changes.",
+          "why": "Keep iterations traceable, compare changes and make ongoing development easier to maintain."
+        },
+        {
+          "name": "REST APIs",
+          "did": "Worked with the portfolio’s HTTP API interfaces supporting portfolio and game-related experiences; the game simulation itself stays browser-side.",
+          "why": "Connect application features or integrations using consistent HTTP request and response contracts."
+        },
+        {
+          "name": "Postman",
+          "did": "Used Postman to check relevant portfolio API requests; multiplayer Realtime networking is separate.",
+          "why": "Inspect requests and verify response behavior independently of the user interface."
+        }
+      ],
+      "flow": [
+        {
+          "title": "Enter city",
+          "technology": "Next.js + React",
+          "description": "Play opens the game shell and lazily loads the city simulation.",
+          "handoff": "Player controls"
+        },
+        {
+          "title": "Simulate",
+          "technology": "JavaScript + Rapier",
+          "description": "Gameplay logic and physics handle player movement, driving and collisions.",
+          "handoff": "World state"
+        },
+        {
+          "title": "Render",
+          "technology": "Three.js / WebGL",
+          "description": "Draw city geometry, vehicles, characters and camera views in the browser.",
+          "handoff": "Interactive scene"
+        },
+        {
+          "title": "Interact",
+          "technology": "Web Audio + game logic",
+          "description": "Provide race feedback, NPC dialogue and optional litter cleanup.",
+          "handoff": "Progress updates"
+        },
+        {
+          "title": "Persist",
+          "technology": "Browser storage",
+          "description": "Store solo progress locally; the separate room-code transport remains experimental.",
+          "handoff": ""
+        }
+      ],
+      "decisions": [
+        "Generate and reuse geometry and assets instead of shipping a heavyweight city model.",
+        "Keep the loop open: race, explore and optionally clean.",
+        "Lazy-load the renderer and scale rendering quality for weaker devices."
+      ],
+      "status": "Solo game playable; Supabase Realtime room connections remain experimental and end-to-end multiplayer and broad low-end testing are outstanding.",
+      "kind": "Game architecture",
+      "basis": "The playable game and source are part of this portfolio; the flow models the solo runtime only."
+    }
   }
 ]

@@ -1,0 +1,29 @@
+# GALI / Indore — city expansion
+Original, procedural browser game inspired by Indore, not a 1:1 geographic or photorealistic replica. The professional portfolio remains separate. `/?play=1` launches straight into the game and offers an immediate one-lap Race Around Indore, free roam, other race modes, and a friends lobby.
+
+## Play
+- WASD / arrows to move, drag to look, F to enter or leave your vehicle.
+- E talks to nearby locals, enters portfolio buildings and checks in at mission targets. Shift boosts, Space brakes, H horns.
+- R opens race selection; M opens the phone; P captures an in-game photograph. Mobile uses touch controls.
+- Seven playable courses: city circuit, auto grand prix, narrow-gali scooter race, midnight race, Gulawat race, personal ghost race, parking challenge. Poha Express is a timed delivery mission.
+- Thirteen original local NPCs, Hindi/Indori subtitles, optional device-native Hindi speech synthesis, with different pitch/rate by character. No imitation or recording of a real meme personality. Voice availability and accent depend on browser/device.
+- Eleven ordered, spatial missions: tour, poha, food trail, delivery, photo check-ins, Pixel, manuscript, startup, clean-up, dictionary, Gair. Press E at physically marked targets. Local coins, missions, discovered expressions, and personal records persist in localStorage; no leaderboard writes.
+- The phone opens missions, map, garage, race menus, records, environment settings and the photo camera. Four vehicle types, paint and three avatar outfits are selectable. Night lighting, rain and festival colour atmosphere are local visual effects.
+
+## World
+A stylised seven-storey Rajwada-inspired palace, sandstone and timber façade, projected old-city lanes, Sarafa night market, 56 Dukan food street, modern Vijay Nagar, Chhatri promenade, temple square, cricket ground and Gulawat-inspired lotus pond and curved road. The eight districts are compressed fictional geography. The map uses actual game coordinates, not an external map tile service. Checkpoint racing avoids the pedestrian-only market lane. World building chunks are procedural; no borrowed game assets.
+
+## Implementation and deployment
+Native WebGL procedural geometry and a client-generated sign atlas, client-side physics, character models and audio effects. No new npm dependency, large CDN asset, or server-side game loop. Nearby chunk rendering and capped pixel density; inactive local menus and background tabs suspend animation. Audio/speech start after a visitor action. Content API loads only in a portfolio location. Game data and records stay on the device, and photography produces a download only when requested.
+
+Multiplayer uses the existing project's Supabase Realtime Broadcast/Presence, isolated anonymous client, 2–6 drivers, code/URL invitations and local interpolated state. The default city course is shared. Channel protocol v2 allows expanded city coordinates/checkpoint count. No game database changes. The prior preview failed anonymous Realtime subscription with CHANNEL_ERROR; the connected Supabase account did not expose the portfolio project. Verify its enabled Realtime guest access and two-device race before calling multiplayer functional. Rooms are transient social games, not anti-cheat-authoritative.
+
+## Verification
+Run `node tests/indore-city.cjs`: destination uniqueness and reachability, NPC quest references, all eleven mission target lists, seven courses and every segment clear of building collisions, parking stop condition, AI opponent completion, 4 vehicles, camera, and geometry. Smoke-test Vercel preview: direct race popup, race countdown, free roam E interaction and subtitles, phone, timed delivery, maps and garage. Benchmark mobile on a physical device before making FPS claims.
+
+## GALI 3 refinement (preview)
+- **Three.js 0.188** lazy-loaded on the game route: directional sunlight, hemisphere lighting, ACES tone mapping, fog and gradient sky, vertex materials and procedural world-space surface texture, desktop soft shadow maps. Adaptive canvas resolution under sustained slow rendering; mobile disables shadow maps. The previous WebGL renderer remains a fallback for devices without enhanced graphics. Models remain original procedural geometry (no borrowed assets or production-quality GLB rigging yet).
+- **Rapier 0.21** static shape sweeps and slide, plus road masks and bounded substeps: cars can't cross off-road surfaces or the pedestrian-only Sarafa lane. Acceleration, braking, coasting, speed-sensitive steering and lateral grip are smoothed. Camera uses collision-aware spring follow, speed-sensitive distance/FOV and a shoulder-height walking view. Race route no longer requires the middle-of-road U-turn.
+- Starts free roam at the palace frontage, with garden enclosure, heritage shop façades, Hindi signs, traffic lights, shaded stalls and original memorial silhouette. Persistent closed traffic paths and animated sidewalk pedestrians, city bus and waste vehicle models. Other districts retain their existing stylized geometry.
+- E speaks in-world without a modal. Y accepts a mission, N exits, walking away dismisses. Eight unique user-provided full voice clips normalized and compressed to mono 48kbps MP3, loaded only when requested or nearby; they are **not transcribed or individually aligned**. Identified NPCs are assigned clips by voice role. Other NPCs use browser TTS. No claim that the recording matches the old written line. Existing dialogue dictionary remains text-based.
+- Local minimap centers on the player; race checkpoints remain visible. Mobile controls maintained. Automated tests cover destinations, drive boundaries, closed traffic paths and camera collision. Actual cross-device multiplayer and physical low-end FPS are still not verified; production merge requires a successful preview check.

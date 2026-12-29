@@ -3,7 +3,7 @@ import {useEffect,useState,type FormEvent} from 'react';
 import defaults from '../data/portfolio-defaults.json';
 import projectDefaults from '../data/project-defaults.json';
 import {usePortfolioTheme} from './use-portfolio-theme';
-type Project=typeof projectDefaults[number]&{archived?:boolean;pm?:Record<string,string>};
+type Project=Omit<typeof projectDefaults[number],'build'>&{build?:typeof projectDefaults[number]['build'];archived?:boolean;pm?:Record<string,string>};
 type Media={id:string;project_id:string;url:string;caption:string;note?:string};
 type Writing={id:string;title:string;category:string;excerpt:string;body:string;published:boolean|number};
 type Message={id:string;name:string;email:string;topic:string;message:string;is_read:number;created_at:number};

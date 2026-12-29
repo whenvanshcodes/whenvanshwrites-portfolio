@@ -1,0 +1,107 @@
+/* Career-focused interface. Scoped to the professional route; no game or entrance changes. */
+.folio-editorial.folio-studio.folio-career{--fe-paper:#f5f7fa;--fe-ink:#152235;--fe-muted:#526277;--fe-line:#d9e0e8;--fe-accent:#12647b;--fe-sage:#e2edf1;--fe-blue:#eaf0f7;--fe-raised:#fff;--studio-yellow:#12647b;--career-primary:#12647b;--career-on-primary:#fff;--studio-type:'Space Grotesk','DM Sans',Arial,sans-serif;--studio-display:'Space Grotesk','DM Sans',Arial,sans-serif}
+.folio-editorial.folio-studio.folio-career.folio-night{--fe-paper:#101923;--fe-ink:#e9f0f7;--fe-muted:#a9b7c7;--fe-line:#2b3a4a;--fe-accent:#7dd6e2;--fe-sage:#243945;--fe-blue:#223344;--fe-raised:#172532;--studio-yellow:#87dbe4;--career-primary:#87dbe4;--career-on-primary:#10232c}
+.folio-career .folio-sheet{max-width:1320px;padding-inline:clamp(22px,5vw,70px)}
+.folio-career .folio-reading-progress{background:var(--fe-accent)}
+.folio-studio.folio-career .folio-masthead{padding:17px 0;gap:18px}
+.folio-editorial.folio-studio.folio-career .folio-wordmark{display:flex;align-items:center;gap:10px;text-transform:none;color:var(--fe-ink);letter-spacing:-.045em;font:600 17px/1.3 var(--studio-type)}
+.folio-career .folio-wordmark .career-brand-mark{display:grid;place-items:center;background:var(--career-primary);color:var(--career-on-primary);width:38px;height:38px;border-radius:9px;font:700 14px/1 var(--studio-type);letter-spacing:-.07em;margin:0}
+.folio-career .folio-wordmark .career-brand-name{display:block;font:inherit;letter-spacing:inherit;color:inherit;margin:0}
+.folio-studio.folio-career .folio-masthead nav{gap:24px;font-size:13px}
+.folio-career .career-nav-resume{padding:10px 15px!important;border-radius:7px;min-height:42px;border:1px solid var(--fe-line);color:var(--fe-accent);font-weight:600;white-space:nowrap}
+.folio-career .career-nav-resume:after{display:none}
+.folio-editorial.folio-studio.folio-career .folio-portrait-hero{grid-template-columns:minmax(0,1.6fr) minmax(0,.9fr);gap:clamp(25px,6vw,88px);padding:clamp(34px,5vw,74px) 0;align-items:center}
+.folio-studio.folio-career .folio-hero-copy{padding:0}
+.folio-career .career-hero-name{font:600 17px/1.5 var(--studio-type);letter-spacing:.015em;margin:0 0 17px;color:var(--fe-accent)}
+.folio-editorial.folio-studio.folio-career .folio-introduction .career-headline{font:600 clamp(39px,5.15vw,74px)/1.06 var(--studio-type);letter-spacing:-.073em;white-space:normal;color:var(--fe-ink);margin:0 0 18px}
+.folio-career .career-headline .folio-name-line{display:block;overflow:hidden;padding:0 .05em .055em 0}
+.folio-career .career-headline .folio-name-line:nth-child(2)>span{animation-delay:.08s}
+.folio-career .career-headline .folio-name-line:nth-child(3)>span{animation-delay:.16s}
+.folio-studio.folio-career .folio-hero-period{color:var(--fe-accent)}
+.folio-career .career-statement{font:400 clamp(15px,1.4vw,18px)/1.65 'DM Sans',Arial,sans-serif;color:var(--fe-muted);max-width:565px;margin:0}
+.folio-studio.folio-career .folio-intro-actions{margin-top:23px;gap:9px}
+.folio-studio.folio-career .folio-intro-actions>a{border-radius:8px;border-color:var(--fe-line);padding:13px 17px;min-height:46px}
+.folio-studio.folio-career .folio-intro-actions>a.studio-primary{background:var(--career-primary);border-color:var(--career-primary);color:var(--career-on-primary)}
+.folio-career .career-profile-links{display:flex;align-items:center;gap:19px;margin-top:18px;color:var(--fe-muted);font:500 13px/1.6 var(--studio-type)}
+.folio-career .career-profile-links a:hover{color:var(--fe-accent)}
+.folio-career .career-profile-card{max-width:425px;width:100%;justify-self:end;background:var(--fe-raised);border:1px solid var(--fe-line);border-radius:15px;overflow:hidden;box-shadow:0 10px 36px #1224320c}
+.folio-editorial.folio-studio.folio-career .folio-portrait-card{width:100%;min-height:0;aspect-ratio:1.13;background:#dce6e7;display:flex;border:0;border-radius:0;isolation:isolate;max-height:365px;overflow:hidden}
+.folio-career .career-portrait-bg{position:absolute;inset:0;background:radial-gradient(ellipse at 55% 60%,#e8eeeb 0 40%,#c4d1d2 40.3% 41%,transparent 41.3%),linear-gradient(145deg,#dbe7e6,#bdcdd1);z-index:-1}
+.folio-career .career-portrait-bg:after{content:'';position:absolute;inset:0;opacity:.22;background-image:linear-gradient(#6f8f8e28 1px,transparent 1px),linear-gradient(90deg,#6f8f8e28 1px,transparent 1px);background-size:36px 36px}
+.folio-studio.folio-career .folio-portrait-card>img{width:110%;height:119%;transform:translateX(-50%);object-fit:contain;object-position:center bottom;filter:drop-shadow(0 7px 10px #28444925)}
+.folio-career .career-profile-caption{display:grid;gap:3px;padding:16px 22px;color:var(--fe-ink)}
+.folio-career .career-profile-caption strong{font:600 20px/1.2 var(--studio-type);letter-spacing:-.04em}
+.folio-career .career-profile-caption>span{font:500 14px/1.5 var(--studio-type);color:var(--fe-muted)}
+.folio-career .career-profile-caption small{font:500 12px/1.5 var(--studio-type);color:var(--fe-accent)}
+.folio-studio.folio-career .folio-section-title{align-items:flex-end;gap:20px;margin-bottom:23px}
+.folio-studio.folio-career .folio-section-title h2,.folio-studio.folio-career .folio-about-row h2{font:600 clamp(31px,3.2vw,47px)/1.12 var(--studio-type);letter-spacing:-.06em;margin:0;color:var(--fe-ink)}
+.folio-career .career-section-subtitle{margin:8px 0 0;color:var(--fe-muted);font:400 15px/1.6 'DM Sans',Arial,sans-serif;max-width:720px}
+.folio-career .career-case-count{font:500 12px/1.5 var(--studio-type);color:var(--fe-muted);white-space:nowrap}
+.folio-studio.folio-career .folio-work{padding:clamp(34px,5vw,66px) 0}
+.folio-career .career-filterbar{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:0 0 18px;flex-wrap:wrap}
+.folio-career .career-tabs{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.folio-editorial.folio-career .career-tabs button{padding:9px 12px;border:1px solid var(--fe-line);border-radius:7px;min-height:40px;font:500 13px/1.2 var(--studio-type);color:var(--fe-muted);transition:background .2s,color .2s}
+.folio-editorial.folio-career .career-tabs button:hover{background:var(--fe-sage);color:var(--fe-ink)}
+.folio-editorial.folio-career .career-tabs button[aria-pressed=true]{background:var(--career-primary);border-color:var(--career-primary);color:var(--career-on-primary)}
+.folio-career .career-search{display:block;min-width:205px;max-width:100%}
+.folio-career .career-search input{width:100%;min-height:40px;box-sizing:border-box;padding:10px 12px;background:var(--fe-raised);border:1px solid var(--fe-line);border-radius:7px;color:var(--fe-ink);font:400 13px var(--studio-type)}
+.career-sr-only{position:absolute!important;width:1px;height:1px;margin:-1px;clip:rect(0,0,0,0);overflow:hidden;white-space:nowrap}
+.folio-studio.folio-career .career-project-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px;align-items:stretch}
+.folio-editorial.folio-studio.folio-career .folio-project{display:flex;flex-direction:column;border-radius:12px;border:1px solid var(--fe-line);box-shadow:none;min-width:0}
+.folio-editorial.folio-studio.folio-career .folio-project-image{width:100%;height:auto;aspect-ratio:1.64;padding:20px;background:#e0e9ed;border-radius:0;transform:perspective(900px) rotateX(var(--tilt-y,0deg)) rotateY(var(--tilt-x,0deg))}
+.folio-editorial.folio-studio.folio-career .folio-project:nth-child(4n+2) .folio-project-image{background:#dce8e3}
+.folio-editorial.folio-studio.folio-career .folio-project:nth-child(4n+3) .folio-project-image{background:#e5e8ed}
+.folio-editorial.folio-studio.folio-career .folio-project:nth-child(4n+4) .folio-project-image{background:#dfe9ec}
+.folio-career .folio-project-image .studio-card-arrow{width:31px;height:31px;right:10px;top:10px;font-size:18px;background:#193b4a;color:#fff}
+.folio-career .folio-project-image .folio-preview-label{bottom:7px;left:9px;font-size:8px}
+.folio-career .folio-project-placeholder{display:flex;flex-direction:column;justify-content:center;align-items:flex-start;padding:16px;background:#f6f8fa83;border-color:#9bb6bd;color:#264956}
+.folio-career .folio-project-placeholder>span{font:600 clamp(22px,2.4vw,34px)/1.08 var(--studio-type);letter-spacing:-.05em;overflow-wrap:normal;margin-bottom:10px}
+.folio-career .folio-project-placeholder>p{font:500 10px/1.4 'DM Mono',monospace;color:#35606b}
+.folio-studio.folio-career .studio-project-body{display:flex;flex-direction:column;flex:1;padding:18px 19px;width:100%}
+.folio-career .career-project-areas{display:flex;flex-wrap:wrap;gap:5px;margin:0 0 12px}
+.folio-career .career-project-areas>span{display:inline-block;font:500 10px/1.25 var(--studio-type);border:1px solid var(--fe-line);background:var(--fe-sage);padding:4px 7px;border-radius:4px;color:var(--fe-accent)}
+.folio-studio.folio-career .folio-project h3{font:600 clamp(20px,2vw,28px)/1.15 var(--studio-type);letter-spacing:-.045em;margin:0 0 10px}
+.folio-studio.folio-career .studio-project-body>p{margin:0 0 15px;font-size:13px;line-height:1.55}
+.folio-career .career-outcome{margin-top:auto;padding:12px 0 0;border-top:1px solid var(--fe-line)}
+.folio-career .career-outcome>span{display:block;font:600 11px/1.4 var(--studio-type);color:var(--fe-accent);margin-bottom:6px}
+.folio-career .career-outcome p{font:400 12px/1.6 'DM Sans',Arial,sans-serif;color:var(--fe-muted);margin:0}
+.folio-career .career-case-link{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:14px;padding-top:11px;border-top:1px solid var(--fe-line);color:var(--fe-accent);font:600 12px/1.4 var(--studio-type)}
+.folio-career .career-case-link>span{font-size:16px}
+.folio-editorial.folio-career .folio-more{border:1px solid var(--fe-line);border-radius:7px;color:var(--fe-accent);font-size:13px}
+.folio-editorial.folio-studio.folio-career .folio-more:hover{background:var(--career-primary);color:var(--career-on-primary);border-color:var(--career-primary)}
+.folio-career .career-empty{padding:24px 0;grid-column:1/-1;color:var(--fe-muted)}
+.folio-studio.folio-career .folio-service-section{border-top:1px solid var(--fe-line);padding:clamp(34px,5vw,65px) 0}
+.folio-career .career-expertise-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px}
+.folio-career .career-expertise-card{display:flex;flex-direction:column;background:var(--fe-raised);border:1px solid var(--fe-line);border-radius:12px;padding:24px;min-width:0}
+.folio-career .career-expertise-icon{display:grid;place-items:center;width:43px;height:43px;background:var(--fe-sage);border-radius:9px;color:var(--fe-accent);font:600 26px/1 var(--studio-type);margin-bottom:17px}
+.folio-career .career-expertise-card h3{font:600 23px/1.2 var(--studio-type);letter-spacing:-.04em;margin:0 0 11px}
+.folio-career .career-expertise-card p{color:var(--fe-muted);font:400 14px/1.65 'DM Sans',Arial,sans-serif;margin:0 0 18px}
+.folio-career .career-expertise-card ul{margin:0 0 18px;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:6px}
+.folio-career .career-expertise-card li{display:inline-block;background:var(--fe-sage);color:var(--fe-ink);font:500 12px/1.35 var(--studio-type);border-radius:4px;padding:6px 8px}
+.folio-editorial.folio-career .career-expertise-card button{margin-top:auto;padding-top:13px;border-top:1px solid var(--fe-line);font:600 13px var(--studio-type);color:var(--fe-accent)}
+.folio-career .career-services-details{margin-top:17px}
+.folio-career .career-services-details .studio-services{grid-template-columns:repeat(2,minmax(0,1fr));padding:5px 0 20px}
+.folio-editorial.folio-studio.folio-career .folio-about{padding:clamp(35px,5vw,65px) 0;border-color:var(--fe-line)}
+.folio-studio.folio-career .folio-about-row{grid-template-columns:minmax(0,.72fr) minmax(0,1.28fr);gap:clamp(25px,4vw,55px);padding-bottom:32px}
+.folio-career .studio-about-copy>p{font-size:16px;line-height:1.7}
+.folio-career .studio-timeline>article{border-radius:9px}
+.folio-career .folio-toolkit>div>span{border-radius:5px}
+.folio-studio.folio-career .folio-creative-zone{padding:clamp(35px,5vw,65px) 0}
+.folio-editorial.folio-studio.folio-career .career-game-feature{min-height:220px;margin:0 0 15px;padding:28px;border-radius:12px}
+.folio-career .career-game-feature h3{font:600 clamp(22px,3vw,39px)/1.15 var(--studio-type);letter-spacing:-.045em;margin:0 0 10px;color:#fff}
+.folio-career .career-game-feature strong{background:#e0eef3;color:#173746;border-radius:7px}
+.folio-editorial.folio-studio.folio-career .studio-creative>:is(a,button){min-height:145px;padding:17px!important;background:var(--fe-raised);border-color:var(--fe-line);color:var(--fe-ink);border-radius:9px}
+.folio-career .studio-creative .studio-creative-icon{display:none}
+.folio-career .studio-creative strong{font-size:22px;letter-spacing:-.04em;margin:6px 0 13px}
+.folio-career .studio-creative .studio-creative-cta{color:var(--fe-accent)}
+.folio-editorial.folio-studio.folio-career .folio-contact{background:#1d4255;color:#fff;border-radius:12px;padding:clamp(29px,4vw,52px);grid-template-columns:minmax(0,1fr) auto;align-items:center}
+.folio-editorial.folio-studio.folio-career .folio-contact h2{font:600 clamp(32px,4vw,50px)/1.05 var(--studio-type);letter-spacing:-.05em;color:#fff;margin:0 0 12px}
+.folio-editorial.folio-studio.folio-career .folio-contact p{color:#d9e7ec;font-size:15px}
+.folio-editorial.folio-studio.folio-career .studio-contact-actions>button{background:#e9f6f7;color:#1b4052;border-color:#e9f6f7;border-radius:8px}
+.folio-studio.folio-career .studio-contact-actions>a{color:#e2edf2}
+.folio-studio.folio-career .folio-modal .folio-action{background:var(--career-primary);color:var(--career-on-primary);border-radius:7px}
+.folio-career .folio-modal .career-project-areas{margin-bottom:12px}
+@media(max-width:1050px){.folio-studio.folio-career .folio-masthead nav{gap:14px}.folio-studio.folio-career .career-project-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.folio-career .career-expertise-card{padding:17px}.folio-career .career-expertise-card h3{font-size:20px}}
+@media(min-width:761px) and (max-height:740px){.folio-editorial.folio-studio.folio-career .folio-portrait-hero{padding:26px 0 36px}.folio-editorial.folio-studio.folio-career .folio-introduction .career-headline{font-size:clamp(39px,4.65vw,66px)}.folio-editorial.folio-studio.folio-career .folio-portrait-card{max-height:310px}}
+@media(max-width:760px){.folio-career .folio-sheet{padding-inline:17px}.folio-studio.folio-career .folio-masthead{display:flex;flex-wrap:wrap;padding:10px 0;gap:7px}.folio-studio.folio-career .folio-masthead nav{width:100%;justify-content:space-between;gap:7px;flex-wrap:wrap;font-size:12px}.folio-studio.folio-career .folio-masthead nav>a[href="#folio-services"]{display:inline-flex}.folio-studio.folio-career .folio-masthead nav>a[href="#folio-about"]{display:inline-flex}.folio-studio.folio-career .folio-masthead nav>a[href="#folio-contact"]{display:none}.folio-career .career-nav-resume{min-height:34px;padding:6px 8px!important;font-size:11px}.folio-editorial.folio-studio.folio-career .folio-portrait-hero{grid-template-columns:1fr;gap:23px;padding:24px 0 32px}.folio-editorial.folio-studio.folio-career .folio-introduction .career-headline{font-size:clamp(37px,9vw,58px);line-height:1.07}.folio-career .career-hero-name{font-size:15px;margin-bottom:13px}.folio-career .career-statement{font-size:15px}.folio-career .career-profile-card{max-width:none;justify-self:stretch;display:grid;grid-template-columns:132px minmax(0,1fr);align-items:center}.folio-editorial.folio-studio.folio-career .folio-portrait-card{aspect-ratio:1;height:auto;max-height:none}.folio-studio.folio-career .folio-portrait-card>img{height:115%;width:110%}.folio-career .career-profile-caption{padding:12px 14px}.folio-career .career-profile-caption strong{font-size:18px}.folio-career .career-profile-caption>span{font-size:13px}.folio-career .career-profile-caption small{font-size:11px}.folio-studio.folio-career .folio-section-title{flex-direction:column;align-items:flex-start;gap:10px}.folio-career .career-case-count{display:none}.folio-career .career-filterbar{align-items:stretch;gap:11px}.folio-career .career-tabs{gap:5px}.folio-editorial.folio-career .career-tabs button{font-size:12px;padding:7px 9px;min-height:37px}.folio-career .career-search{width:100%}.folio-studio.folio-career .career-project-grid{grid-template-columns:1fr;gap:12px}.folio-editorial.folio-studio.folio-career .folio-project-image{aspect-ratio:1.7}.folio-career .career-expertise-grid{grid-template-columns:1fr;gap:12px}.folio-career .career-services-details .studio-services{grid-template-columns:1fr}.folio-studio.folio-career .folio-about-row{grid-template-columns:1fr;gap:18px}.folio-editorial.folio-studio.folio-career .folio-contact{grid-template-columns:1fr;gap:22px}.folio-editorial.folio-studio.folio-career .career-game-feature{min-height:240px}}
+@media(prefers-reduced-motion:reduce){.folio-career .folio-portrait-card,.folio-career .folio-portrait-card>img{animation:none!important}}
