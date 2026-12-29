@@ -4,6 +4,7 @@ import {usePortfolioTheme} from './use-portfolio-theme';
 import GaliLanding from './gali-landing';
 import './portfolio-motion.css';
 import './portfolio-studio.css';
+import './portfolio-career.css';
 type Mode='professional'|'landing'|'fun';
 type WorkProps={active:boolean;onExplore:()=>void;onChoose:()=>void};
 type VillageProps={onReady?:()=>void;onError?:()=>void;onExit:()=>void};
