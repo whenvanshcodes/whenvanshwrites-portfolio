@@ -10,14 +10,14 @@ for(const q of game.missions){assert(q.steps.length>0&&q.reward>0);for(const id 
 for(const n of game.characters){assert(n.line&&n.voice&&n.reply);if(n.quest)assert(game.missions.some(m=>m.id===n.quest));}
 assert.equal(game.nearest(game.spawn()).id,'bhiya','spawn has local NPC interaction');
 let p=game.spawn();for(let i=0;i<120;i++)game.step(p,new Set(['up']),1/60,0);
-assert(p.z<38&&p.z>25,'walking moves forward');
+assert(p.z<game.spawn().z-9&&p.z>game.spawn().z-13,'walking moves forward');
 p=game.spawn();for(let i=0;i<60;i++)game.step(p,new Set(['up']),1/60,Math.PI/2);
-assert(p.x>4,'walking follows third-person camera');
-p={...game.spawn(),vehicle:'car',x:0,z:50};for(let i=0;i<90;i++)game.step(p,new Set(['up','boost']),1/60);
+assert(p.x>game.spawn().x+4,'walking follows third-person camera');
+p={...game.spawn(),vehicle:'car',x:0,z:50};for(let i=0;i<180;i++)game.step(p,new Set(['up','boost']),1/60);
 assert(p.speed>26&&p.nitro<.7);
 for(let i=0;i<120;i++)game.step(p,new Set(['brake']),1/60);
 assert(Math.abs(p.speed)<.001);
-for(const v of ['car','sport','auto','scooter']){let x={...game.spawn(),vehicle:v};for(let i=0;i<60;i++)game.step(x,new Set(['up']),1/60);assert(x.speed>0);}
+for(const v of ['car','sport','auto','scooter']){let x={...game.spawn(),vehicle:v,x:0,z:50};for(let i=0;i<60;i++)game.step(x,new Set(['up']),1/60);assert(x.speed>0);}
 for(const p of game.places)assert(!game.clearAt(p.x,p.z,.54),'building solid');
 const mesh=game.cityMesh();assert(mesh.data.length>10000&&mesh.data.length%30===0);assert(mesh.data.every(Number.isFinite));
 const chunks=game.districtMeshes();assert(chunks.length>=6);for(const c of chunks)assert(c.mesh.data.every(Number.isFinite));
@@ -27,11 +27,15 @@ for(let l=0;l<2;l++)for(let i=0;i<game.circuit.length;i++)assert(game.checkpoint
 assert(r.finish>0&&r.lap===2);
 for(const c of game.courses){
   const radius=game.vehicles[c.vehicle].radius;
-  for(let i=0;i<c.points.length;i++){const b=c.points[i],a=c.points[i-1]||b;for(let t=0;t<=1;t+=.025){const x=a.x+(b.x-a.x)*t,z=a.z+(b.z-a.z)*t;assert(game.clearAt(x,z,radius),c.id+' road segment blocked at '+[x,z]);}}
+  for(let i=0;i<c.points.length;i++){const b=c.points[i],a=c.points[i-1]||b;for(let t=0;t<=1;t+=.025){const x=a.x+(b.x-a.x)*t,z=a.z+(b.z-a.z)*t;assert(game.drivableAt(x,z,radius),c.id+' road segment blocked at '+[x,z]);}}
   const test={points:c.points,gate:0,lap:0,laps:1,finish:0,startAt:1000,parking:c.parking};
   for(let i=0;i<c.points.length;i++){const b=c.points[i];if(c.parking&&i===c.points.length-1)assert(!game.checkpoint(test,{...b,speed:5},2000+i*100),'parking requires stopping');assert(game.checkpoint(test,{...b,speed:0},2000+i*100));}
   assert(test.finish>0,c.id+' race finish');
   if(c.bots){const bot={...game.GRID[1],points:c.points,gate:0,lap:0,laps:1,finish:false,max:game.vehicles[c.vehicle].speed*.7,speed:0};for(let i=0;i<24000&&!bot.finish;i++)game.opponentStep(bot,1/60);assert(bot.finish,c.id+' bot finishes');}
 }
 const vp=game.mul(game.perspective(Math.PI/3,1,.1,100),game.lookAt([0,3,8],[0,1,0]));assert(game.project(vp,0,1,0));assert.equal(game.project(vp,0,3,100),null);
+assert(!game.drivableAt(14,12,1.6),'cars cannot drive through open non-road terrain');assert(!game.drivableAt(-34,-74,1.3),'Sarafa remains pedestrian-only');
+const off={...game.spawn(),x:4.8,z:13,yaw:Math.PI/2,speed:0,vehicle:'car'};for(let i=0;i<240;i++)game.step(off,new Set(['up']),1/60);assert(off.x<6&&game.drivableAt(off.x,off.z,1.6),'road edge stops car');
+const loop=game.loopPath([[-2,56],[-2,-44],[32,-44],[32,56]],1.8),before=game.pathPose(loop,loop.total-.01),after=game.pathPose(loop,loop.total+.01);assert(Math.hypot(before.x-after.x,before.z-after.z)<.04,'traffic loop never teleports');
+const anchor=[0,1.5,-64],eye=game.cameraLimit([0,3,-81],anchor);assert(eye[2]>-70,'camera is shortened before palace wall');
 console.log('PASS: 39 unique destinations, local characters, all 11 missions, expanded geometry, vehicle controls, 7 navigable race circuits, parking stop, bot completion, and camera.');
