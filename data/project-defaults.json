@@ -10,7 +10,10 @@
     "stack": [
       "React",
       "Python",
-      "MongoDB"
+      "MongoDB",
+      "Git",
+      "REST APIs",
+      "Postman"
     ],
     "intro": "A CRM and analytics product for offline gaming parlours, built end to end and being used by 6–20 parlours. Signal to Saturday is the portfolio name for this work.",
     "question": "How can a gaming parlour bring its customers, bookings, events, and operating data into one useful system?",
@@ -39,6 +42,21 @@
           "name": "MongoDB",
           "did": "Structured application data for customer profiles, bookings, sessions and events so it could support CRM and analytics workflows.",
           "why": "A flexible document model accommodates related venue activities and customer history."
+        },
+        {
+          "name": "Git",
+          "did": "Versioned changes to the CRM interface, backend logic and reporting workflows.",
+          "why": "Keep iterations traceable, compare changes and make ongoing development easier to maintain."
+        },
+        {
+          "name": "REST APIs",
+          "did": "Connected the CRM interface and backend through API requests supporting operational customer and booking workflows.",
+          "why": "Connect application features or integrations using consistent HTTP request and response contracts."
+        },
+        {
+          "name": "Postman",
+          "did": "Used Postman to check CRM API request inputs, responses and errors while working on integrations.",
+          "why": "Inspect requests and verify response behavior independently of the user interface."
         }
       ],
       "flow": [
@@ -97,7 +115,10 @@
       "Next.js",
       "Spotify API",
       "TypeScript",
-      "Local storage"
+      "Local storage",
+      "Git",
+      "REST APIs",
+      "Postman"
     ],
     "intro": "I built WhenVanshListens because I wanted a more intentional way to enjoy music: save recommendations, plan what to hear and visualize the artists, albums and tracks I explore. I built the mobile Android app to be ad-free, with a companion web experience.",
     "question": "What if listening to music felt personal rather than like an endless feed—and I could see and organize my music journey?",
@@ -144,6 +165,21 @@
           "name": "Local storage",
           "did": "Used local private storage for the inbox and listening organization, with duplicate and status handling.",
           "why": "Personal organization state stays available on the Android device."
+        },
+        {
+          "name": "Git",
+          "did": "Tracked iterations of the Android app, companion web experience and music-organizing features.",
+          "why": "Keep iterations traceable, compare changes and make ongoing development easier to maintain."
+        },
+        {
+          "name": "REST APIs",
+          "did": "Worked with API requests for the companion web experience and supported music metadata and catalog integrations.",
+          "why": "Connect application features or integrations using consistent HTTP request and response contracts."
+        },
+        {
+          "name": "Postman",
+          "did": "Used Postman to inspect API request formats and responses during integration work.",
+          "why": "Inspect requests and verify response behavior independently of the user interface."
         }
       ],
       "flow": [
@@ -198,7 +234,10 @@
     "stack": [
       "Automation",
       "Databases",
-      "Workflow design"
+      "Workflow design",
+      "Git",
+      "REST APIs",
+      "Postman"
     ],
     "intro": "An anonymized startup operations case study, centered on reducing repetitive manual work.",
     "question": "Which recurring manual steps can become a clearer, more dependable operating process?",
@@ -227,6 +266,21 @@
           "name": "Workflow design",
           "did": "Mapped the business process, identified the manual bottleneck and coordinated implementation with the people using it.",
           "why": "The system must fit the team's real operating process."
+        },
+        {
+          "name": "Git",
+          "did": "Tracked implementation changes to the automation and workflow-related project files.",
+          "why": "Keep iterations traceable, compare changes and make ongoing development easier to maintain."
+        },
+        {
+          "name": "REST APIs",
+          "did": "Worked with API-based integrations supporting automation and internal workflow implementation; private endpoint details are not disclosed.",
+          "why": "Connect application features or integrations using consistent HTTP request and response contracts."
+        },
+        {
+          "name": "Postman",
+          "did": "Used Postman to check relevant integration requests and responses during API work.",
+          "why": "Inspect requests and verify response behavior independently of the user interface."
         }
       ],
       "flow": [
@@ -279,7 +333,8 @@
     "summary": "Research and business analysis supporting growth recommendations and product decisions at an early-stage startup.",
     "stack": [
       "Product management",
-      "Growth analysis"
+      "Growth analysis",
+      "Git"
     ],
     "intro": "An anonymized view of growth analysis and product management carried out as part of startup work.",
     "question": "What can a startup learn from the market before choosing where to focus its growth efforts?",
@@ -302,6 +357,11 @@
           "name": "Growth analysis",
           "did": "Researched market context and growth questions, then contributed to business recommendations.",
           "why": "Identify the uncertainty that matters for the next growth decision."
+        },
+        {
+          "name": "Git",
+          "did": "Kept project artifacts and iterations under version control as the research and recommendations evolved.",
+          "why": "Keep iterations traceable, compare changes and make ongoing development easier to maintain."
         }
       ],
       "flow": [
@@ -355,7 +415,10 @@
     "stack": [
       "Workflow design",
       "Billing systems",
-      "Operations"
+      "Operations",
+      "Git",
+      "REST APIs",
+      "Postman"
     ],
     "intro": "An anonymized startup workstream covering billing and finance workflows.",
     "question": "How can billing information and finance handoffs become easier to manage across a team?",
@@ -383,6 +446,21 @@
           "name": "Operations",
           "did": "Supported cross-team implementation and coordination of billing and finance workflows.",
           "why": "Reduce ambiguity over who owns the next action."
+        },
+        {
+          "name": "Git",
+          "did": "Tracked changes to the billing workflow and associated implementation files.",
+          "why": "Keep iterations traceable, compare changes and make ongoing development easier to maintain."
+        },
+        {
+          "name": "REST APIs",
+          "did": "Worked with API-based integrations in billing-related workflow implementation, keeping private finance endpoints undisclosed.",
+          "why": "Connect application features or integrations using consistent HTTP request and response contracts."
+        },
+        {
+          "name": "Postman",
+          "did": "Used Postman to inspect relevant integration requests and responses without exposing financial data.",
+          "why": "Inspect requests and verify response behavior independently of the user interface."
         }
       ],
       "flow": [
@@ -438,7 +516,10 @@
       "MySQL",
       "HTML / CSS / JS",
       "Leaflet",
-      "Weather & news APIs"
+      "Weather & news APIs",
+      "Git",
+      "REST APIs",
+      "Postman"
     ],
     "intro": "A city-services project bringing local information and public-service discovery into a web experience.",
     "question": "How can residents find city services and local information through one interface?",
@@ -477,6 +558,21 @@
           "name": "Weather & news APIs",
           "did": "Integrated external weather and news information into the city experience.",
           "why": "Bring useful local context into the same interface."
+        },
+        {
+          "name": "Git",
+          "did": "Versioned changes to the civic platform, map integrations and application interface.",
+          "why": "Keep iterations traceable, compare changes and make ongoing development easier to maintain."
+        },
+        {
+          "name": "REST APIs",
+          "did": "Integrated API requests for city context including news and weather, alongside the platform application workflow.",
+          "why": "Connect application features or integrations using consistent HTTP request and response contracts."
+        },
+        {
+          "name": "Postman",
+          "did": "Used Postman to check the format and responses of relevant service and information API requests.",
+          "why": "Inspect requests and verify response behavior independently of the user interface."
         }
       ],
       "flow": [
@@ -532,7 +628,10 @@
       "Express",
       "React",
       "Node.js",
-      "Razorpay"
+      "Razorpay",
+      "Git",
+      "REST APIs",
+      "Postman"
     ],
     "intro": "A MERN event-ticketing platform with an integrated booking flow.",
     "question": "How can an event-booking experience connect discovery, seat selection, and payment?",
@@ -571,6 +670,21 @@
           "name": "Razorpay",
           "did": "Integrated payment functionality into the booking flow.",
           "why": "Connect checkout to the payment provider rather than handling payment details directly."
+        },
+        {
+          "name": "Git",
+          "did": "Tracked changes to the MERN booking flow, APIs and checkout integration.",
+          "why": "Keep iterations traceable, compare changes and make ongoing development easier to maintain."
+        },
+        {
+          "name": "REST APIs",
+          "did": "Built REST API interactions between the React booking interface and Express/Node.js backend, including the checkout journey.",
+          "why": "Connect application features or integrations using consistent HTTP request and response contracts."
+        },
+        {
+          "name": "Postman",
+          "did": "Used Postman to check booking and application API inputs, responses and error handling.",
+          "why": "Inspect requests and verify response behavior independently of the user interface."
         }
       ],
       "flow": [
@@ -626,7 +740,8 @@
       "Pandas",
       "NumPy",
       "Scikit-learn",
-      "XGBoost"
+      "XGBoost",
+      "Git"
     ],
     "intro": "A customer churn prediction project using the Telco dataset.",
     "question": "Which customer patterns help distinguish likely churn, and how do different classifiers compare?",
@@ -666,6 +781,11 @@
           "name": "XGBoost",
           "did": "Included a gradient-boosted tree classifier in the model comparison.",
           "why": "Compare another modeling approach against the baselines instead of relying on one model."
+        },
+        {
+          "name": "Git",
+          "did": "Versioned analysis code, feature-preparation changes and model-comparison iterations.",
+          "why": "Keep iterations traceable, compare changes and make ongoing development easier to maintain."
         }
       ],
       "flow": [
@@ -723,7 +843,8 @@
       "XGBoost",
       "SMOTE",
       "Matplotlib",
-      "Seaborn"
+      "Seaborn",
+      "Git"
     ],
     "intro": "A classification project focused on identifying fraudulent credit card transactions.",
     "question": "How can a classifier identify rare fraudulent transactions in an imbalanced dataset?",
@@ -768,6 +889,11 @@
           "name": "Seaborn",
           "did": "Created analytical visualizations supporting the interpretation of results.",
           "why": "Use visual summaries to examine classification behavior."
+        },
+        {
+          "name": "Git",
+          "did": "Tracked changes to the classification pipeline, sampling and evaluation code.",
+          "why": "Keep iterations traceable, compare changes and make ongoing development easier to maintain."
         }
       ],
       "flow": [
@@ -825,7 +951,10 @@
       "TensorFlow / Keras",
       "MobileNetV2 / CNN",
       "OpenCV / PIL",
-      "HTML / CSS / JS"
+      "HTML / CSS / JS",
+      "Git",
+      "REST APIs",
+      "Postman"
     ],
     "intro": "A fake currency detection project using a convolutional neural network approach.",
     "question": "What can an image-based model learn about the difference between real and fake currency examples?",
@@ -869,6 +998,21 @@
           "name": "HTML / CSS / JS",
           "did": "Built the upload interface, confidence display and feedback around the model result.",
           "why": "Make inference understandable without requiring users to run Python code."
+        },
+        {
+          "name": "Git",
+          "did": "Versioned training, Flask prediction, image-analysis and frontend changes.",
+          "why": "Keep iterations traceable, compare changes and make ongoing development easier to maintain."
+        },
+        {
+          "name": "REST APIs",
+          "did": "Implemented the Flask HTTP prediction interface that accepts an image and returns classification and confidence information.",
+          "why": "Connect application features or integrations using consistent HTTP request and response contracts."
+        },
+        {
+          "name": "Postman",
+          "did": "Used Postman to inspect prediction endpoint requests and responses during backend integration.",
+          "why": "Inspect requests and verify response behavior independently of the user interface."
         }
       ],
       "flow": [
@@ -923,7 +1067,8 @@
     "stack": [
       "Business analysis",
       "Data analysis",
-      "Performance"
+      "Performance",
+      "Git"
     ],
     "intro": "An operations-focused business analytics project examining performance interpretation and decision support.",
     "question": "What do operating and performance measures tell us about where to investigate or improve?",
@@ -950,6 +1095,11 @@
           "name": "Performance",
           "did": "Organized the work around interpreting operating performance and supporting decisions.",
           "why": "Connect the measures to concrete operational questions."
+        },
+        {
+          "name": "Git",
+          "did": "Kept analysis-related project files and iterations under version control.",
+          "why": "Keep iterations traceable, compare changes and make ongoing development easier to maintain."
         }
       ],
       "flow": [
@@ -1005,7 +1155,10 @@
       "Tailwind CSS",
       "Supabase",
       "PostgreSQL",
-      "Browser storage"
+      "Browser storage",
+      "Git",
+      "REST APIs",
+      "Postman"
     ],
     "work": [
       "Structured discovery around cities, activity templates, sessions and launch campaigns rather than an endless feed.",
@@ -1051,6 +1204,21 @@
           "name": "Browser storage",
           "did": "Separated seeded demo workflows from live participant persistence.",
           "why": "Explore and test the product without a live account."
+        },
+        {
+          "name": "Git",
+          "did": "Tracked feature development, schema changes, registration and organizer-workflow updates.",
+          "why": "Keep iterations traceable, compare changes and make ongoing development easier to maintain."
+        },
+        {
+          "name": "REST APIs",
+          "did": "Worked with Supabase application-data API requests supporting authentication, registration and organizer workflows.",
+          "why": "Connect application features or integrations using consistent HTTP request and response contracts."
+        },
+        {
+          "name": "Postman",
+          "did": "Used Postman to inspect relevant API request and response behavior during integration work.",
+          "why": "Inspect requests and verify response behavior independently of the user interface."
         }
       ],
       "flow": [
@@ -1114,7 +1282,10 @@
       "Rapier",
       "Web Audio",
       "Supabase Realtime",
-      "Browser storage"
+      "Browser storage",
+      "Git",
+      "REST APIs",
+      "Postman"
     ],
     "work": [
       "Designed a procedural city inspired by Rajwada and Sarafa, with daytime and nighttime scenes, original characters, local signs and in-world interactions.",
@@ -1165,6 +1336,21 @@
           "name": "Browser storage",
           "did": "Added local solo progress persistence.",
           "why": "Keep exploration and progress available without requiring a room connection."
+        },
+        {
+          "name": "Git",
+          "did": "Versioned procedural map, game logic, renderer, collision fixes and portfolio changes.",
+          "why": "Keep iterations traceable, compare changes and make ongoing development easier to maintain."
+        },
+        {
+          "name": "REST APIs",
+          "did": "Worked with the portfolio’s HTTP API interfaces supporting portfolio and game-related experiences; the game simulation itself stays browser-side.",
+          "why": "Connect application features or integrations using consistent HTTP request and response contracts."
+        },
+        {
+          "name": "Postman",
+          "did": "Used Postman to check relevant portfolio API requests; multiplayer Realtime networking is separate.",
+          "why": "Inspect requests and verify response behavior independently of the user interface."
         }
       ],
       "flow": [

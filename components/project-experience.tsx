@@ -7,17 +7,17 @@ export type BuildDetails={architecture:string;tools:ToolDetail[];flow:FlowStage[
 type VisualProject={id:string;title:string;tag:string};
 type Cover={title:[string,string];context:string;field:string;paper:string;ink:string;accent:string;motif:string};
 const covers:Record<string,Cover>={
- signal:{title:['signal to','saturday.'],context:'VENUE OPERATIONS / CRM',field:'#bd695b',paper:'#ffdc76',ink:'#201b1a',accent:'#b74b3d',motif:'ticket'},
- wvl:{title:['when vansh','listens.'],context:'MUSIC / SOUND ATLAS',field:'#1d3b79',paper:'#0b1020',ink:'#d7e8ff',accent:'#6d9dff',motif:'record'},
- operations:{title:['work','flows.'],context:'SYSTEMS / AUTOMATION',field:'#8aa69a',paper:'#d9efc5',ink:'#19312b',accent:'#398277',motif:'nodes'},
- growth:{title:['growth','signals.'],context:'MARKET / PRODUCT STRATEGY',field:'#bd8ac8',paper:'#f1bed0',ink:'#44223b',accent:'#af3972',motif:'growth'},
- billing:{title:['billing','in flow.'],context:'FINANCE / SYSTEMS',field:'#ac6d57',paper:'#f6dfba',ink:'#422a20',accent:'#d46440',motif:'ledger'},
- city:{title:['city','buddy.'],context:'DISCOVERY / CIVIC TECH',field:'#6692bd',paper:'#d9edf1',ink:'#18395a',accent:'#24729c',motif:'map'},
- tickets:{title:['quick','tickets.'],context:'BOOKING / CHECKOUT',field:'#a894cf',paper:'#f3d7f3',ink:'#3a2456',accent:'#8756b2',motif:'seats'},
- churn:{title:['churn','decoded.'],context:'RETENTION / PREDICTION',field:'#468e86',paper:'#a5efd5',ink:'#113c36',accent:'#087b73',motif:'chart'},
- fraud:{title:['fraud','signals.'],context:'RISK / CLASSIFICATION',field:'#a95049',paper:'#27201f',ink:'#fff1df',accent:'#f38468',motif:'scan'},
- currency:{title:['real or','fake?'],context:'VISION / AUTHENTICITY',field:'#8185b3',paper:'#d8d7f1',ink:'#37305a',accent:'#7362b5',motif:'note'},
- business:{title:['operating','insight.'],context:'BUSINESS / PERFORMANCE',field:'#97a2b5',paper:'#ecefe7',ink:'#293f53',accent:'#527a91',motif:'bars'}
+ signal:{title:['signal to','saturday.'],context:'VENUE OPERATIONS / CRM',field:'#F2A8D5',paper:'#D8F36A',ink:'#191919',accent:'#405CFF',motif:'ticket'},
+ wvl:{title:['when vansh','listens.'],context:'MUSIC / SOUND ATLAS',field:'#405CFF',paper:'#191919',ink:'#F7F4EB',accent:'#D8F36A',motif:'record'},
+ operations:{title:['work','flows.'],context:'SYSTEMS / AUTOMATION',field:'#D8F36A',paper:'#E8EDFF',ink:'#191919',accent:'#405CFF',motif:'nodes'},
+ growth:{title:['growth','signals.'],context:'MARKET / PRODUCT STRATEGY',field:'#405CFF',paper:'#F2A8D5',ink:'#191919',accent:'#FF7048',motif:'growth'},
+ billing:{title:['billing','in flow.'],context:'FINANCE / SYSTEMS',field:'#FF7048',paper:'#F7F4EB',ink:'#191919',accent:'#405CFF',motif:'ledger'},
+ city:{title:['city','buddy.'],context:'DISCOVERY / CIVIC TECH',field:'#405CFF',paper:'#E8EDFF',ink:'#191919',accent:'#405CFF',motif:'map'},
+ tickets:{title:['quick','tickets.'],context:'BOOKING / CHECKOUT',field:'#F2A8D5',paper:'#FF7048',ink:'#191919',accent:'#191919',motif:'seats'},
+ churn:{title:['churn','decoded.'],context:'RETENTION / PREDICTION',field:'#405CFF',paper:'#D8F36A',ink:'#191919',accent:'#405CFF',motif:'chart'},
+ fraud:{title:['fraud','signals.'],context:'RISK / CLASSIFICATION',field:'#FF7048',paper:'#191919',ink:'#F7F4EB',accent:'#FF7048',motif:'scan'},
+ currency:{title:['real or','fake?'],context:'VISION / AUTHENTICITY',field:'#D8F36A',paper:'#F2A8D5',ink:'#191919',accent:'#405CFF',motif:'note'},
+ business:{title:['operating','insight.'],context:'BUSINESS / PERFORMANCE',field:'#F2A8D5',paper:'#E8EDFF',ink:'#191919',accent:'#405CFF',motif:'bars'}
 };
 export function ProjectVisual({project}:{project:VisualProject}){
  if(project.id==='gali')return <div className="cinema-gali-art"><img src="/gali-assets/landing-rajwada.webp" alt="Actual game capture: Rajwada in the GALI browser game" width={1100} height={660} loading="lazy" decoding="async"/><div className="cinema-game-inset"><img src="/gali-assets/landing-sarafa.webp" alt="Actual game capture: Sarafa Bazaar at night" width={1100} height={660} loading="lazy" decoding="async"/></div><div className="cinema-gali-mark" aria-hidden="true">GALI<span>.</span></div><span className="cinema-art-credit">In-game captures</span></div>;
@@ -27,17 +27,22 @@ export function ProjectVisual({project}:{project:VisualProject}){
    <div className="cinema-art-poster"><span className="cinema-art-context">{c.context}</span><div className="cinema-art-graphic" aria-hidden="true">{Array.from({length:7},(_,i)=><i key={i}/>)}</div><strong className="cinema-art-title">{c.title.map((line,i)=><span key={i}>{line}</span>)}</strong><span className="cinema-art-foot">{project.title}</span></div><span className="cinema-art-credit">Project artwork</span>
  </div>;
 }
-export function TechChips({tools,onSelect,label='Technology',className=''}:{tools:string[];onSelect:(tool:string)=>void;label?:string;className?:string}){
- return <div className={'cinema-tech-chips '+className} role="group" aria-label={label}>{tools.map(name=><button type="button" key={name} onClick={()=>onSelect(name)} aria-label={'How I used '+name}>{name}<span aria-hidden="true">↗</span></button>)}</div>;
+export function TechChips({tools,onSelect,label='Technology',className='',selected}:{tools:string[];onSelect:(tool:string)=>void;label?:string;className?:string;selected?:string|null}){
+ return <div className={'cinema-tech-chips '+className} role="group" aria-label={label}>{tools.map(name=><button type="button" key={name} onClick={()=>onSelect(name)} aria-pressed={selected!==undefined?selected===name:undefined} aria-label={'How I used '+name}>{name}<span aria-hidden="true">{selected===name?'−':'+'}</span></button>)}</div>;
+}
+export function ProjectTechPreview({tools,build,label}:{tools:string[];build?:BuildDetails;label:string}){
+ const [selected,setSelected]=useState<string|null>(null);
+ const names=Array.from(new Set([...tools.slice(0,3),...['Git','REST APIs','Postman'].filter(t=>tools.includes(t))]));
+ const detail=build?.tools.find(t=>t.name===selected);
+ return <div className="playground-card-tech"><TechChips tools={names} onSelect={name=>setSelected(previous=>previous===name?null:name)} label={label} selected={selected}/>{selected&&<div className="playground-inline-tool" role="status"><strong>{selected}</strong><p>{detail?.did||'This technology is included in the project stack. More implementation notes are not yet published.'}</p>{detail?.why&&<small>{detail.why}</small>}</div>}</div>;
 }
 export function TechnicalBuild({build,initialTool}:{build:BuildDetails;initialTool?:string|null}){
  const [selected,setSelected]=useState(initialTool&&build.tools.some(t=>t.name===initialTool)?initialTool:build.tools[0]?.name);
- const techRef=useRef<HTMLElement>(null);
  const tool=build.tools.find(t=>t.name===selected)||build.tools[0];
- useEffect(()=>{if(initialTool&&build.tools.some(t=>t.name===initialTool)){setSelected(initialTool);requestAnimationFrame(()=>techRef.current?.scrollIntoView({block:'start'}));}},[initialTool,build]);
+ useEffect(()=>{if(initialTool&&build.tools.some(t=>t.name===initialTool)){setSelected(initialTool);}},[initialTool,build]);
  return <section className="cinema-build" aria-label="Technical case study">
    <h3>How I built it</h3><p>{build.architecture}</p>
-   <section className="cinema-tool-explorer" ref={techRef} aria-label="Technology explorer">
+   <section className="cinema-tool-explorer" aria-label="Technology explorer">
     <h4>Explore the technology</h4><p className="cinema-tech-instruction">Select a tool to see my contribution.</p>
     <div className="cinema-tech-chips cinema-explorer-chips" role="group" aria-label="Project technologies">{build.tools.map(t=><button type="button" key={t.name} aria-pressed={tool?.name===t.name} onClick={()=>setSelected(t.name)}>{t.name}<span aria-hidden="true">{tool?.name===t.name?'−':'+'}</span></button>)}</div>
     {tool&&<div className="cinema-tech-detail" aria-live="polite"><div className="cinema-tech-detail-title"><span>Technology</span><h5>{tool.name}</h5></div><div><h6>What I did</h6><p>{tool.did||tool.why}</p></div><div><h6>Why I used it</h6><p>{tool.why}</p></div></div>}

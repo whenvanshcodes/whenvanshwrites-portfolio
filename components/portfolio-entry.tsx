@@ -1,18 +1,19 @@
 'use client';
 import {useCallback,useEffect,useRef,useState,type ComponentType} from 'react';
-import {usePortfolioTheme} from './use-portfolio-theme';
+import {usePlaygroundTheme} from './use-portfolio-theme';
 import GaliLanding from './gali-landing';
 import './portfolio-motion.css';
 import './portfolio-studio.css';
 import './portfolio-career.css';
 import './portfolio-cinema.css';
+import './portfolio-playground.css';
 type Mode='professional'|'landing'|'fun';
 type WorkProps={active:boolean;onExplore:()=>void;onChoose:()=>void};
 type VillageProps={onReady?:()=>void;onError?:()=>void;onExit:()=>void};
 declare global{interface Window{__portfolioEntryManaged?:boolean;}}
 function routeMode():Mode|null{const q=new URLSearchParams(window.location.search);if(q.get('play')==='1')return 'fun';if(q.get('game')==='1')return 'landing';if(q.get('view')==='professional'||q.get('work')==='1')return 'professional';return null;}
 function writeRoute(next:Mode|null){const u=new URL(window.location.href);for(const key of ['play','game','view','work'])u.searchParams.delete(key);if(next!=='fun')u.searchParams.delete('room');if(next!=='professional')u.searchParams.delete('project');if(next==='fun')u.searchParams.set('play','1');if(next==='landing')u.searchParams.set('game','1');if(next==='professional')u.searchParams.set('view','professional');u.hash='';if(u.href!==location.href)history.pushState(null,'',u);}
-export default function PortfolioEntry({initialGame=false,initialLanding=false,initialWork=false}:{initialGame?:boolean;initialLanding?:boolean;initialWork?:boolean}){const[night,toggleTheme]=usePortfolioTheme();
+export default function PortfolioEntry({initialGame=false,initialLanding=false,initialWork=false}:{initialGame?:boolean;initialLanding?:boolean;initialWork?:boolean}){const[night,toggleTheme]=usePlaygroundTheme();
  const[mode,setMode]=useState<Mode|null>(initialGame?'fun':initialLanding?'landing':null),[pending,setPending]=useState<Mode|null>(initialGame?'fun':initialWork?'professional':null),[error,setError]=useState('');
  const[Work,setWork]=useState<ComponentType<WorkProps>|null>(null),[Village,setVillage]=useState<ComponentType<VillageProps>|null>(null),[villageReady,setVillageReady]=useState(false),[villageFailed,setVillageFailed]=useState(false);
  const entry=useRef<HTMLHeadingElement>(null),initialPlay=useRef(false),generation=useRef(0),current=useRef<Mode|null>(mode);
@@ -30,9 +31,9 @@ export default function PortfolioEntry({initialGame=false,initialLanding=false,i
   {Work&&<div hidden={mode!=='professional'}><Work active={mode==='professional'} onExplore={()=>void choose('landing')} onChoose={()=>showChoice()}/></div>}
   {mode==='landing'&&<GaliLanding onPlay={()=>void choose('fun')} onBack={()=>showChoice()} loading={pending==='fun'} error={error}/>}
   {Village&&mode==='fun'&&<Village onReady={ready} onError={failed} onExit={()=>void choose('landing')}/>}
-  {mode===null&&<main className={"entry-gate entry-studio"+(night?" folio-night":"")}>
-   <header><span className="entry-studio-logo">vansh<span>.</span></span><div className="entry-utilities"><span>ANALYST · BUILDER · WRITER</span><button className="entry-theme-toggle" onClick={toggleTheme} aria-label={night?'Switch to light mode':'Switch to dark mode'}>{night?'☼ Light':'☾ Dark'}</button></div></header>
-   <div className="entry-intro"><p>Hey, welcome to my little corner of the internet.</p><h1 ref={entry} tabIndex={-1}>Two ways to <em>meet me.</em></h1></div>
+  {mode===null&&<main className={"entry-gate entry-studio entry-playground"+(night?" folio-night":"")}>
+   <header><span className="entry-studio-logo">vansh<span>.</span></span><div className="entry-utilities"><span>VANSH BHATI / PORTFOLIO</span><button className="entry-theme-toggle" onClick={toggleTheme} aria-label={night?'Switch to light mode':'Switch to dark mode'}>{night?'☼ Light':'☾ Dark'}</button></div></header>
+   <div className="entry-intro"><p>Product · Data · Business · Creative experiments</p><h1 ref={entry} tabIndex={-1}>Two ways to <em>meet me.</em></h1></div>
    <div className="entry-paths">
     <button disabled={!!pending} onClick={()=>void choose('professional')} className="entry-path entry-work"><div className="entry-card-sun" aria-hidden="true"/><img className="entry-portrait" src="/vansh-portrait.webp" alt="" aria-hidden="true" fetchPriority="high"/><div className="entry-card-text"><span className="entry-path-number">THE DIRECT ROUTE</span><strong>See the<br/>work.</strong><p>Projects, analysis, design and the things I build.</p><span className="entry-route">{pending==='professional'?'Opening the work…':'View portfolio'}<span aria-hidden="true">↗</span></span></div></button>
     <button disabled={!!pending} onClick={()=>void choose('landing')} className="entry-path entry-world"><img className="entry-game-preview" src="/gali-assets/landing-rajwada.webp" alt="" aria-hidden="true"/><div className="entry-card-text"><span className="entry-path-number">THE SCENIC ROUTE</span><strong>Enter my<br/>world.</strong><p>Race and explore my hometown in a playable 3D city.</p><span className="entry-route">Discover GALI<span aria-hidden="true">↗</span></span></div></button>
