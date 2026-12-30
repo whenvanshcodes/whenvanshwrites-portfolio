@@ -1,0 +1,14 @@
+const fs=require('node:fs'),assert=require('node:assert/strict'),vm=require('node:vm');
+const head=JSON.parse(fs.readFileSync('public/gali-assets/indore-human-head.json'));
+const glb=fs.readFileSync('public/gali-assets/indore-scooter.glb');
+assert.equal(glb.toString('ascii',0,4),'glTF');assert.equal(glb.readUInt32LE(8),glb.length);assert(glb.length<1.3*1024*1024);
+const len=glb.readUInt32LE(12),gltf=JSON.parse(glb.toString('utf8',20,20+len));assert(gltf.asset.copyright.includes('Nadia Ribitis'));assert.equal(gltf.meshes.length,1);assert(gltf.images.length>=3);
+assert(head.positions.length===head.normals.length&&head.positions.length%3===0);
+assert(head.indices.every(i=>i>=0&&i<head.positions.length/3));assert(head.indices.length/3<2500);
+vm.runInThisContext(fs.readFileSync('public/indore-city.js','utf8'));
+const g=global.IndoreCity,p=g.characters[0],fallback=g.namedPersonParts(p).body.data.length;
+global.IndoreHumanHead=head;
+const detailed=g.namedPersonParts(p).body.data;assert(detailed.length>fallback&&detailed.every(Number.isFinite));assert(g.namedPersonParts(p,true).body.data.length<detailed.length*.4);
+const lib=fs.readFileSync('lib/indore-renderer.js','utf8');assert(lib.includes('new GLTFLoader()')&&lib.includes('scooterModel')&&lib.includes('streetTexture'));
+assert(fs.readFileSync('public/gali-assets/ASSET-CREDITS.md','utf8').includes('CC BY 4.0'));
+console.log('PASS: textured '+Math.round(glb.length/1024)+' KiB scooter GLB, 2,313-triangle anatomical head, valid mesh, head LOD, shared texture, credits.');
