@@ -1,0 +1,15 @@
+# GALI asset credits
+
+- **Legacy vintage motor scooter (retained, no longer loaded)**: “Old Scooter” by Nadia Ribitis, [original model](https://sketchfab.com/3d-models/old-scooter-5e9b5072b2224ba982366490ad5f31d9), licensed [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Sourced from the attributed GLB in the SceneView public web demo (sceneview/sceneview.github.io, blob 882f56ca4cb647a69b57bb4b76bae13596e5dbe8). Adaptations: textures resized and recompressed for web; orientation and scale normalized to the GALI world.
+- **Anatomical character heads**: MakeHuman hm08 base mesh, CC0 dedication September 2020, copyright Data Collection AB, Joel Palmius, and Jonas Hauquier. [Source](https://github.com/makehumancommunity/makehuman/blob/master/makehuman/data/3dobjs/base.obj), blob d26635e9326e3cca30778fd7b9c00062b03cce09. Adaptations: head extracted, reduced to 2,313 triangles in Blender, positions/normals converted to game units. Game hair, skin variations, clothes, animation and identities are original.
+- **Activa-style commuter scooter**: original low-poly model authored in Blender for GALI (source: scripts/build-activa-model.py). First-person hands, dashboard, mirrors and all four street materials are original AI-generated artwork, compressed to WebP. The scooter is an independent fan-made depiction, not affiliated with Honda.
+- **Indori residents and outskirts**: original AI-generated portraits, full-body sprites, clothing strips, outer-neighbourhood facades, temple architecture and overhead lotus texture. 16 fictional identities; the three cameos are invented homages to Indore's comedy, mushaira and photography culture, not actual personalities. Original real-time bodies, rigged limb movement and collision shapes remain part of GALI.
+- Architecture atlas, procedural vehicles, street geometry, UI, original character identities and writing are GALI project assets.
+
+No models, textures, characters, or interface elements were taken from Gali Gali.
+
+## GALI 4.0 – Indore, With Friends
+
+- **Skinned residents**: CC0 MakeHuman hm08 clothing proxy and visible head/hands from the same source above; custom 15-bone game skeleton, joint weights, fabric UV projection, footwear and original animation (scripts/build-gali-resident.py). The body under clothing is not rendered. The high-resolution fictional portraits and fabric atlas are original generated assets. Existing sixteen identities remain available through the lower-detail atlas.
+- **New urban façades and asphalt**: original generated architecture references inspired by Indore, and a repeatable asphalt material. These are not surveyed or photographic reproductions of individual real buildings.
+- All original artwork is independent of the referenced games. The GALI city is an interpreted, condensed layout, not an exact map.

@@ -2,9 +2,12 @@ import { createClient } from '@supabase/supabase-js';
 
 export type RaceSnapshot = {raceId:string;x:number;z:number;yaw:number;speed:number;lap:number;gate:number;finish:number};
 export type Racer = {id:string;role:'host'|'guest';joinedAt:number};
-export type RaceStart = {id:string;startAt:number;mode:'online';index:number;laps:number};
+export type RaceCourse = 'rajwada'|'scooter';
+export type RaceStart = {id:string;startAt:number;mode:'online';index:number;laps:number;course:RaceCourse;size:number};
 export type Lobby = {code:string;host:boolean;members:Racer[];self:string};
-type Callbacks = {onLobby:(l:Lobby)=>void;onStart:(r:RaceStart)=>void;onRemote:(id:string,s:RaceSnapshot&{color:number})=>void;onLeave:(id:string)=>void;onError:(s:string)=>void};
+export const reactions=['Bhiyao!','Aaraam se!','Poha break?','Kantaap!','Chalo Rajwada!'] as const;
+export type RaceReaction=typeof reactions[number];
+type Callbacks = {onReaction?:(message:RaceReaction)=>void;onLobby:(l:Lobby)=>void;onStart:(r:RaceStart)=>void;onRemote:(id:string,s:RaceSnapshot&{color:number})=>void;onLeave:(id:string)=>void;onError:(s:string)=>void};
 const alphabet='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
 export const newRoomCode=()=>Array.from(crypto.getRandomValues(new Uint8Array(7)),b=>alphabet[b%alphabet.length]).join('');
 export const normalizeCode=(s:string)=>s.trim().toUpperCase().replace(/[^A-Z0-9]/g,'');
@@ -15,7 +18,7 @@ function validSnapshot(s:unknown):s is RaceSnapshot {
   const v=s as RaceSnapshot;
   return validId(v.raceId)&&numberIn(v.x,-100,100)&&numberIn(v.z,-96,96)&&numberIn(v.yaw,-30,30)&&numberIn(v.speed,-50,50)&&numberIn(v.lap,0,3)&&Number.isInteger(v.lap)&&numberIn(v.gate,0,24)&&Number.isInteger(v.gate)&&numberIn(v.finish,0,3600000);
 }
-export type RaceRoom={start:(laps:number)=>Promise<void>;sendState:(s:RaceSnapshot)=>void;close:()=>void};
+export type RaceRoom={start:(laps:number,course:RaceCourse)=>Promise<void>;sendState:(s:RaceSnapshot)=>void;react:(message:RaceReaction)=>void;close:()=>void};
 export async function connectRaceRoom(codeInput:string,host:boolean,callbacks:Callbacks):Promise<RaceRoom>{
   const code=normalizeCode(codeInput);
   if(!/^[A-HJ-NP-Z2-9]{7}$/.test(code))throw Error('Enter a valid seven-character room code.');
@@ -23,8 +26,8 @@ export async function connectRaceRoom(codeInput:string,host:boolean,callbacks:Ca
   if(!url||!key)throw Error('The portfolio Realtime project is not configured.');
   // Race identities are anonymous and separate from the portfolio owner session.
   const client=createClient(url,key,{auth:{persistSession:false,autoRefreshToken:false,detectSessionInUrl:false}}),id=crypto.randomUUID(),me:Racer={id,role:host?'host':'guest',joinedAt:Date.now()};
-  const channel=client.channel('indore-race:v2:'+code,{config:{private:false,broadcast:{self:false,ack:true},presence:{key:id}}});
-  let closed=false,connected=false,tracked=false,active='',roster:string[]=[],members:Racer[]=[],lastSent=0,requesting=false,started=false,connectionIssue='',timeout:ReturnType<typeof setTimeout>|undefined;
+  const channel=client.channel('indore-race:v3:'+code,{config:{private:false,broadcast:{self:false,ack:true},presence:{key:id}}});
+  let closed=false,connected=false,tracked=false,active='',roster:string[]=[],members:Racer[]=[],lastSent=0,lastReaction=0,requesting=false,started=false,connectionIssue='',timeout:ReturnType<typeof setTimeout>|undefined;
   let resolveReady:()=>void=()=>{},rejectReady:(e:Error)=>void=()=>{};
   const ready=new Promise<void>((resolve,reject)=>{resolveReady=resolve;rejectReady=reject;});
   function close(){if(closed)return;closed=true;clearTimeout(timeout);void client.removeChannel(channel).finally(()=>client.realtime.disconnect());}
@@ -50,8 +53,8 @@ export async function connectRaceRoom(codeInput:string,host:boolean,callbacks:Ca
     previous.filter(p=>!members.some(m=>p.id===m.id)).forEach(p=>callbacks.onLeave(p.id));
   }
   function acceptStart(p:Record<string,unknown>){
-    if(closed||p.host!==currentHost()?.id||!validId(p.id)||!numberIn(p.startAt,Date.now()-1000,Date.now()+15000)||!numberIn(p.laps,1,3)||!Number.isInteger(p.laps)||!Array.isArray(p.roster)||p.roster.length<2||p.roster.length>6||!p.roster.every(validId)||new Set(p.roster).size!==p.roster.length||!p.roster.includes(id))return;
-    active=p.id;roster=p.roster;started=true;lastSent=0;callbacks.onStart({id:active,startAt:p.startAt,mode:'online',index:roster.indexOf(id),laps:p.laps});
+    if(closed||started||!['rajwada','scooter'].includes(String(p.course))||p.host!==currentHost()?.id||!validId(p.id)||!numberIn(p.startAt,Date.now()-1000,Date.now()+15000)||!numberIn(p.laps,1,3)||!Number.isInteger(p.laps)||!Array.isArray(p.roster)||p.roster.length<2||p.roster.length>6||!p.roster.every(validId)||new Set(p.roster).size!==p.roster.length||!p.roster.includes(id))return;
+    active=p.id;roster=p.roster;started=true;lastSent=0;callbacks.onStart({id:active,startAt:p.startAt,mode:'online',index:roster.indexOf(id),laps:p.laps,course:p.course as RaceCourse,size:roster.length});
   }
   channel.on('presence',{event:'sync'},sync)
     .on('broadcast',{event:'start'},({payload})=>acceptStart(payload))
@@ -59,6 +62,7 @@ export async function connectRaceRoom(codeInput:string,host:boolean,callbacks:Ca
       if(!active||!validId(payload.id)||payload.id===id||!roster.includes(payload.id)||!members.some(m=>m.id===payload.id)||!validSnapshot(payload.state)||payload.state.raceId!==active)return;
       callbacks.onRemote(payload.id,{...payload.state,color:roster.indexOf(payload.id)});
     })
+    .on('broadcast',{event:'reaction'},({payload})=>{if(active&&roster.includes(payload.id)&&payload.id!==id&&members.some(m=>m.id===payload.id)&&payload.raceId===active&&reactions.includes(payload.message))callbacks.onReaction?.(payload.message);})
     .on('broadcast',{event:'busy'},({payload})=>{if(!host&&!started&&payload.host===currentHost()?.id&&payload.id===id)fail('A race is already in progress. Ask the host to create a new room.');})
     .on('presence',{event:'join'},({newPresences})=>{if(host&&started)for(const p of newPresences){if(validId(p.id)&&!roster.includes(p.id))void send('busy',{host:id,id:p.id});}})
     .subscribe((status,err)=>{
@@ -73,13 +77,15 @@ export async function connectRaceRoom(codeInput:string,host:boolean,callbacks:Ca
   timeout=setTimeout(()=>fail(connectionIssue||(host?'Could not create a room. Realtime may be unavailable.':'Room not found or Realtime is unavailable. Ask the host for a fresh code.')),12000);
   await ready;
   return {
-    async start(laps){
+    async start(laps,course){
+      if(course!=='rajwada'&&course!=='scooter')throw Error('Select a valid racing vehicle.');
       if(!host||!connected||started||members.length<2)throw Error('Wait for at least one friend to join.');
       const ids=members.slice(0,6).map(m=>m.id);
-      const payload={host:id,id:crypto.randomUUID(),startAt:Date.now()+4500,laps:Math.max(1,Math.min(3,Math.floor(laps))),roster:ids};
+      const payload={host:id,id:crypto.randomUUID(),startAt:Date.now()+4500,laps:Math.max(1,Math.min(3,Math.floor(laps))),roster:ids,course};
       const result=await send('start',payload);if(result!=='ok')throw Error('Start signal failed. Please try again.');acceptStart(payload);
     },
     sendState(state){if(!connected||!active||state.raceId!==active||Date.now()-lastSent<115)return;lastSent=Date.now();void send('state',{id,state}).catch(()=>{});},
+    react(message){if(!connected||!active||!reactions.includes(message)||Date.now()-lastReaction<1800)return;lastReaction=Date.now();void send('reaction',{id,raceId:active,message}).catch(()=>{});},
     close,
   };
 }
