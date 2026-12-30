@@ -1,0 +1,22 @@
+const assert = require('node:assert/strict');
+(async () => {
+  const { entrySlug, entryPath, findEntry, safeJsonLd, description } = await import('../lib/archive-seo.ts');
+  const { earthquakes, naturalEvents, orbit, weather, cities, aircraft, web, coords } = await import('../lib/observatory.ts');
+  const writing = { id: '1234-abcd', title: 'मेरी कहानी' };
+  assert.equal(findEntry([writing], entrySlug(writing)), writing);
+  assert.equal(findEntry([writing], 'older-title--1234-abcd'), writing);
+  assert.equal(findEntry([writing], 'anything--not-public'), undefined);
+  assert.ok(entryPath('writing', writing).includes(encodeURIComponent('मेरी-कहानी')));
+  assert.ok(!safeJsonLd({ body: '</script>' }).includes('<'));
+  assert.equal(description('', 'fallback'), 'fallback');
+  assert.equal(coords(181, 0), null);
+  assert.throws(() => earthquakes({}));
+  assert.equal(earthquakes({features:[{id:'q',geometry:{coordinates:[75,22]},properties:{mag:3,time:100}}]}).count,1);
+  assert.equal(naturalEvents({events:[{id:'n',geometry:[{type:'Polygon',coordinates:[]}]}]}).count,0);
+  assert.equal(orbit({longitude:75,latitude:22,altitude:409.9}).count,410);
+  assert.equal(weather(cities.map(()=>({current:{temperature_2m:22}}))).count,cities.length);
+  const a=aircraft({states:[[0,0,0,0,0,75,22,0,false],[0,0,0,0,0,76,23,0,false],[0,0,0,0,0,76,23,0,true]]});
+  assert.equal(a.count,2);assert.equal(a.points.length,1);
+  assert.equal(web({items:[{articles:[{article:'Main_Page',views:1000},{article:'Science',views:50}]}]},'2026-01-01').count,50);
+  console.log('Observatory normalization and public archive URL tests passed.');
+})().catch(e=>{console.error(e);process.exit(1)});
