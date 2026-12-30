@@ -1,4 +1,5 @@
 export const dynamic = 'force-dynamic';
+export const maxDuration = 60;
 import {
   json,
   isOwner,
@@ -7,43 +8,20 @@ import {
   clean,
   imageType,
 } from '../../../lib/portfolio-api';
+import { getPhotoSeries } from '../../../lib/public-archive';
 
-export async function GET() {
-  const supabase = supabaseAdmin();
-  const [seriesRes, photosRes] = await Promise.all([
-    supabase
-      .from('photo_series')
-      .select('id, title, description, created_at')
-      .order('created_at', { ascending: false }),
-    supabase
-      .from('photos')
-      .select('id, series_id, caption, sort_order')
-      .order('sort_order', { ascending: true }),
-  ]);
-
-  const series = seriesRes.data || [];
-  const photos = photosRes.data || [];
-
-  return json({
-    series: series.map((s: any) => ({
-      ...s,
-      photos: photos
-        .filter((p: any) => p.series_id === s.id)
-        .map((p: any) => ({
-          id: p.id,
-          caption: p.caption,
-          url: '/api/photo/' + p.id,
-        })),
-    })),
-  });
+export async function GET(request: Request) {
+  if (new URL(request.url).searchParams.get('manage') === '1' && !(await isOwner(request))) return json({ error: 'Owner access required.' }, 403);
+  try { return json({ series: await getPhotoSeries() }); }
+  catch { return json({ error: 'The photography database is temporarily unavailable. Please try again.' }, 503); }
 }
 
 export async function POST(request: Request) {
   if (!(await isOwner(request)) || !sameOrigin(request))
     return json({ error: 'Owner access required.' }, 403);
 
-  if (Number(request.headers.get('content-length') || 0) > 45000000)
-    return json({ error: 'Keep a series under 40 MB.' }, 413);
+  if (Number(request.headers.get('content-length') || 0) > 4200000)
+    return json({ error: 'The upload exceeds the server limit. Optimize photos or use fewer images.' }, 413);
 
   let form: FormData;
   try {
@@ -60,14 +38,15 @@ export async function POST(request: Request) {
     return json({ error: 'Add a title and 1–12 photos.' }, 400);
 
   if (
-    files.some(x => x.size > 8 * 1024 * 1024) ||
-    files.reduce((n, f) => n + f.size, 0) > 40 * 1024 * 1024
+    files.some(x => x.size > 3800000) ||
+    files.reduce((n, f) => n + f.size, 0) > 3800000
   )
-    return json({ error: 'Use photos under 8 MB each, up to 40 MB per series.' }, 400);
+    return json({ error: 'Keep optimized photos under 3.8 MB total.' }, 400);
 
   const supabase = supabaseAdmin();
   const seriesId = crypto.randomUUID();
   const uploaded: string[] = [];
+  let createdSeries = false;
   const entries: { id: string; key: string; mime: string; caption: string; sort: number }[] = [];
 
   try {
@@ -102,6 +81,7 @@ export async function POST(request: Request) {
     });
 
     if (seriesError) throw seriesError;
+    createdSeries = true;
 
     const { error: photosError } = await supabase.from('photos').insert(
       entries.map(p => ({
@@ -118,6 +98,7 @@ export async function POST(request: Request) {
 
     return json({ ok: true, id: seriesId }, 201);
   } catch (e) {
+    if (createdSeries) await supabase.from('photo_series').delete().eq('id', seriesId);
     if (uploaded.length) {
       await supabase.storage.from('portfolio-media').remove(uploaded);
     }
@@ -148,13 +129,15 @@ export async function DELETE(request: Request) {
   const id = clean(b.id, 80);
   const supabase = supabaseAdmin();
 
-  const { data: photos } = await supabase
+  if (!id) return json({ error: 'Choose a photo series.' }, 400);
+  const { data: photos, error: photosError } = await supabase
     .from('photos')
     .select('object_key')
     .eq('series_id', id);
 
-  await supabase.from('photos').delete().eq('series_id', id);
-  await supabase.from('photo_series').delete().eq('id', id);
+  if (photosError) return json({ error: 'Could not find the series.' }, 503);
+  const { error: deleteError } = await supabase.from('photo_series').delete().eq('id', id);
+  if (deleteError) return json({ error: 'Could not remove the series.' }, 503);
 
   if (photos && photos.length > 0) {
     await supabase.storage.from('portfolio-media').remove(photos.map(p => p.object_key));
@@ -162,3 +145,4 @@ export async function DELETE(request: Request) {
 
   return json({ ok: true });
 }
+

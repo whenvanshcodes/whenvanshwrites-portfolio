@@ -40,7 +40,7 @@ export default function PortfolioEntry({initialGame=false,initialLanding=false,i
     <button disabled={!!pending} onClick={()=>void choose('landing')} className="entry-path entry-world"><img className="entry-game-preview" src="/gali-assets/landing-rajwada.webp" alt="" aria-hidden="true"/><div className="entry-card-text"><span className="entry-path-number">THE SCENIC ROUTE</span><strong>Enter my<br/>world.</strong><p>Race and explore my hometown in a playable 3D city.</p><span className="entry-route">Discover GALI<span aria-hidden="true">↗</span></span></div></button>
    </div>
    <div className="entry-status" role="status" aria-live="polite">{error||(pending?'Opening your chosen experience…':'')}</div>
-   <nav className="entry-public-links" aria-label="Public experiences"><a href="/observatory">Internet Observatory ↗</a><a href="/writing">Writing ↗</a><a href="/photography">Photography ↗</a></nav><footer><span>VANSH BHATI</span><span>Made with curiosity · Indore, India</span></footer>
+   <nav className="entry-public-links" aria-label="Public experiences"><a href="/writing">Writing ↗</a><a href="/photography">Photography ↗</a></nav><footer><span>VANSH BHATI</span><span>Made with curiosity · Indore, India</span></footer>
   </main>}
   {mode==='fun'&&!villageReady&&<div className={"experience-loading"+(night?" folio-night":"")} role="status"><span>GALI / INDORE</span><h2>Entering<br/>the city.</h2><p>{villageFailed?"The game couldn’t finish loading. Check your connection and reload.":"Loading the game…"}</p>{villageFailed&&<button onClick={()=>window.location.reload()}>Reload game ↻</button>}</div>}
  </>;

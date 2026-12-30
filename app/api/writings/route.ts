@@ -6,23 +6,19 @@ export async function GET(request: Request) {
   if (manage && !(await isOwner(request))) return json({ error: 'Owner access required.' }, 403);
 
   const supabase = supabaseAdmin();
-  let query = supabase
-    .from('writings')
-    .select('*')
-    .order('created_at', { ascending: false })
-    .limit(200);
-
-  if (!manage) {
-    query = query.eq('published', 1);
+  const writings = [];
+  const page = 200;
+  for (let from = 0;; from += page) {
+    let query = supabase.from('writings')
+      .select('id,title,category,excerpt,body,published,created_at,updated_at')
+      .order('created_at',{ascending:false}).order('id',{ascending:true});
+    if (!manage) query = query.eq('published', 1);
+    const { data, error } = await query.range(from, from + page - 1);
+    if (error || !data) return json({ error: 'The writing database is temporarily unavailable. Please try again.' }, 503);
+    writings.push(...data);
+    if (data.length < page) break;
   }
-
-  const { data, error } = await query;
-  if (error) {
-    console.error('Writings get error:', error);
-    return json({ writings: [] });
-  }
-
-  return json({ writings: data || [] });
+  return json({ writings });
 }
 
 async function mutate(request: Request, method: string) {
@@ -45,7 +41,8 @@ async function mutate(request: Request, method: string) {
 
   if (method === 'DELETE') {
     if (!id) return json({ error: 'Choose a writing.' }, 400);
-    await supabase.from('writings').delete().eq('id', id);
+    const { error } = await supabase.from('writings').delete().eq('id', id);
+    if (error) return json({ error: 'Could not remove the writing.' }, 503);
     return json({ ok: true });
   }
 
@@ -62,20 +59,11 @@ async function mutate(request: Request, method: string) {
 
   if (method === 'PATCH') {
     if (!id) return json({ error: 'Choose a writing.' }, 400);
-    const { data: exists } = await supabase.from('writings').select('id').eq('id', id).limit(1);
-    if (!exists || exists.length === 0) return json({ error: 'Writing not found.' }, 404);
-
-    await supabase
-      .from('writings')
-      .update({
-        title,
-        category,
-        excerpt,
-        body,
-        published,
-        updated_at: now,
-      })
-      .eq('id', id);
+    const { data: saved, error } = await supabase.from('writings')
+      .update({ title, category, excerpt, body, published, updated_at: now })
+      .eq('id', id).select('id').maybeSingle();
+    if (error) return json({ error: 'Could not save the changes. Please try again.' }, 503);
+    if (!saved) return json({ error: 'Writing not found.' }, 404);
 
     return json({ ok: true, id });
   }
@@ -103,3 +91,4 @@ async function mutate(request: Request, method: string) {
 export const POST = (r: Request) => mutate(r, 'POST');
 export const PATCH = (r: Request) => mutate(r, 'PATCH');
 export const DELETE = (r: Request) => mutate(r, 'DELETE');
+

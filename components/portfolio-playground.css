@@ -182,4 +182,4 @@
 
 .entry-public-links{display:flex;justify-content:center;flex-wrap:wrap;gap:8px 23px;padding:12px 0 4px;font:600 13px/1.5 "DM Sans",sans-serif}.entry-public-links a{color:inherit;text-decoration:underline;text-underline-offset:4px}.entry-public-links a:hover{color:var(--pg-cobalt)}
 
-.folio-studio .studio-creative.observatory-portfolio-card{grid-template-columns:1fr}.folio-studio .studio-creative.observatory-portfolio-card>a{min-height:180px;display:grid;grid-template-columns:auto 1fr;column-gap:22px;align-content:center}.observatory-portfolio-card .studio-creative-icon{grid-row:span 4}.observatory-portfolio-card .studio-creative-cta{justify-self:start}
+
