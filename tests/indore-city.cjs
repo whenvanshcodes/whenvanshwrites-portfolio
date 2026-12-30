@@ -76,13 +76,25 @@ for(const lane of [-1.55,0,1.55]){
   assert(bot.finish,'lane '+lane+' completes race');
 }
 // The actual traffic routes stay outside solid props (including long buses).
-for(const path of game.trafficRoutes)for(let d=0;d<path.total;d+=.2){
+for(const path of [...game.trafficRoutes,...game.raceTrafficRoutes])for(let d=0;d<path.total;d+=.2){
   const pose={...game.pathPose(path,d),vehicle:'bus'};
   assert(game.bodyDiscs(pose).every(c=>game.clearAt(c.x,c.z,c.r)),'traffic route stays clear of scenery');
 }
 for(const path of game.walkPaths)for(let d=0;d<path.total;d+=.2){
   const p=game.pathPose(path,d);assert(game.clearAt(p.x,p.z,.3),'pedestrian route does not cross scenery');
 }
+// A race begins on a clear grid, and all three AI cars can finish even
+// when the player remains stationary at the starting position.
+const traffic=Array.from({length:10},(_,i)=>({id:i,vehicle:['auto','car','scooter','car','car','bus','waste'][i%7]}));
+game.divertTraffic(traffic,game.raceTrafficRoutes);
+for(let i=0;i<traffic.length;i++){
+  assert(traffic[i].x<-29,'traffic is diverted before the race countdown');
+  for(let j=0;j<i;j++)assert(!game.bodyContact(traffic[i],traffic[j]),'diverted traffic has unique spawn spacing');
+}
+const racePlayer={...game.GRID[0],vehicle:'car',speed:0};
+const ai=[{x:-2.7,z:50,yaw:0},{x:-.2,z:50,yaw:0},{x:-2.7,z:55,yaw:0}].map((p,i)=>({...p,color:i+1,vehicle:'car',max:18*(.86+i*.09),lane:[-1.65,0,-1.65][i],speed:0,points:game.circuit,laps:1,lap:0,gate:0,finish:false}));
+for(let i=0;i<60*120;i++)for(const b of ai)game.opponentStep(b,1/60,[racePlayer,...ai]);
+assert(ai.every(b=>b.finish&&b.z<45),'three AI racers finish and clear the finish gate');
 const loop=game.loopPath([[-2,56],[-2,-44],[32,-44],[32,56]],1.8),before=game.pathPose(loop,loop.total-.01),after=game.pathPose(loop,loop.total+.01);assert(Math.hypot(before.x-after.x,before.z-after.z)<.04,'traffic loop never teleports');
 const anchor=[0,1.5,-64],eye=game.cameraLimit([0,3,-81],anchor);assert(eye[2]>-70,'camera is shortened before palace wall');
 console.log('PASS: 39 unique destinations, 6 optional litter pickups in any order, range/vehicle checks, snack vendors, one navigable city race, bot completion, camera, realistic shoulder transitions, cart placement, static and dynamic sliding impacts.');
