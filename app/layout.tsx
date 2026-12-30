@@ -1,16 +1,12 @@
 import type { Metadata } from "next";
 import "./globals.css";
 import { CreatorFlight } from "../components/creator-flight";
+import { siteOrigin } from "../lib/archive-seo";
 
 export const metadata: Metadata = {
   title: "whenvanshwrites",
   description: "Data analysis, business analysis and practical solutions for startups. Explore Vansh Bhati’s work and illustrated village.",
-  metadataBase: new URL(
-    process.env.NEXT_PUBLIC_SITE_URL ||
-      (process.env.VERCEL_PROJECT_PRODUCTION_URL
-        ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
-        : 'https://whenvanshwrites.is-a.dev')
-  ),
+  metadataBase: new URL(siteOrigin()),
   openGraph: {title:'whenvanshwrites',description:'Data analysis, business analysis and practical solutions for startups.',type:'website',images:[{url:'/portfolio-preview.png',width:1200,height:630,alt:'Vansh Bhati’s illustrated portfolio village'}]},
   twitter: {card:'summary_large_image',title:'whenvanshwrites',description:'Data analysis, business analysis and practical solutions for startups.',images:['/portfolio-preview.png']},
   icons: {

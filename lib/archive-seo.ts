@@ -1,5 +1,6 @@
-export const siteOrigin = () => (process.env.NEXT_PUBLIC_SITE_URL ||
-  (process.env.VERCEL_PROJECT_PRODUCTION_URL ? 'https://' + process.env.VERCEL_PROJECT_PRODUCTION_URL : 'https://vansh-portfolio-latest-source.vercel.app')).replace(/\/+$/, '');
+// Public identity is stable across Vercel deployments, previews and the custom domain.
+export const PUBLIC_SITE_ORIGIN = 'https://whenvanshcodes.is-a.dev';
+export const siteOrigin = () => PUBLIC_SITE_ORIGIN;
 export const absolute = (path: string) => new URL(path, siteOrigin()).href;
 export function entrySlug(entry: { title: string; id: string }) {
   const title = entry.title.normalize('NFKD').replace(/[\u0300-\u036f]/g, '').toLowerCase()
