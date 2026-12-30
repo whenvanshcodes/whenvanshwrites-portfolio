@@ -1,6 +1,6 @@
 'use client';
 import {useEffect,useMemo,useRef,useState} from 'react';
-import {layoutCard,drawCard,canvasBlob,zipImages,shareFilename,sourceLines,selectLineRange,type CardLayout,type CardTheme} from '../lib/writing-cards';
+import {WRITES_MONOGRAM_PATHS,layoutCard,drawCard,canvasBlob,zipImages,shareFilename,sourceLines,selectLineRange,type CardLayout,type CardTheme} from '../lib/writing-cards';
 
 type Props={title:string;body:string;category:string;domain:string;canonical:string};
 const themes:{id:CardTheme;label:string}[]=[{id:'paper',label:'Mehfil'},{id:'ink',label:'Midnight'},{id:'acid',label:'Rebel'}];
@@ -70,7 +70,7 @@ export default function WritingReader({title,body,category,domain,canonical}:Pro
   {highlight&&<button className="archive-highlight-action" type="button" onClick={useHighlight}>Share highlighted text ↗</button>}
   </div>
   <aside className="archive-share-studio" ref={studioRef} id="archive-share" aria-label="Share writing as an image">
-   <div className="archive-share-heading"><span aria-hidden="true">“</span><div><h2>Make it a quote.</h2><p>Share an original writing as an image.</p></div></div>
+   <div className="archive-share-heading"><svg className="archive-share-signature" width="38" height="38" viewBox="0 0 80 80" aria-hidden="true">{WRITES_MONOGRAM_PATHS.map((path,i)=><path d={path} key={i} fill="currentColor"/>)}</svg><div><h2>Make it a quote.</h2><p>Share an original writing as an image.</p></div></div>
    <div className="archive-share-tabs" role="group" aria-label="Text to share"><button type="button" aria-pressed={mode==='full'} onClick={()=>setMode('full')}>Entire piece</button><button type="button" aria-pressed={mode==='selection'} onClick={()=>setMode('selection')}>Selected lines</button></div>
    {mode==='selection'&&<div className="archive-range"><p>Highlight text in the poem, or choose a line range.</p>{highlight&&<button className="archive-highlight-option" type="button" aria-pressed={selectionMode==='highlight'} onClick={useHighlight}>Use highlighted text</button>}
     <div className="archive-line-inputs"><label>From line<input type="number" min={1} max={lines.length} value={first} onChange={e=>{const n=Math.max(1,Math.min(lines.length,Number(e.target.value)||1));setFirst(n);setLast(v=>Math.max(v,n));setSelectionMode('range');}}/></label><label>To line<input type="number" min={first} max={lines.length} value={last} onChange={e=>{setLast(Math.max(first,Math.min(lines.length,Number(e.target.value)||first)));setSelectionMode('range');}}/></label></div>

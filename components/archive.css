@@ -19,3 +19,32 @@
 @media(prefers-reduced-motion:reduce){.archive-shell *{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
 
 .archive-card-shape{display:flex;gap:5px;margin:0 0 8px;flex-wrap:wrap}.archive-card-shape button{font:600 11px var(--display);border:1px solid var(--ink);background:var(--paper);padding:5px 8px;color:var(--ink)}.archive-card-shape button[aria-pressed=true]{background:var(--acid)}.archive-image-size{font:500 10px var(--mono);margin:6px 0;color:#725a50;text-align:right}
+
+
+/* A quieter editorial motion language for the writing and image archives. */
+.archive-shell .archive-header .vb-writes-signature{animation:archive-signature-intro .65s both cubic-bezier(.2,.8,.2,1)}
+.archive-shell .archive-hero-copy{animation:archive-editorial-enter .7s .05s both cubic-bezier(.2,.8,.2,1)}
+.archive-shell .archive-photo-hero-frame{position:relative;isolation:isolate}
+.archive-photo-hero-frame>img{transition:transform .65s cubic-bezier(.2,.8,.2,1)}
+.archive-photo-float{position:absolute;bottom:8%;right:5%;display:flex;align-items:end;gap:0;z-index:2;pointer-events:none;max-width:50%}
+.archive-photo-float .archive-float-frame{position:relative;flex:1;min-width:0;max-width:96px;background:#efe6d2;padding:4px 4px 5px;box-shadow:1px 3px 8px #0008;transform:translateY(3px) rotate(-10deg);transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+.archive-photo-float .archive-float-frame:nth-child(2){transform:translateY(-7px) rotate(7deg);margin-left:-8px}
+.archive-photo-float .archive-float-frame:nth-child(3){transform:translateY(3px) rotate(-5deg);margin-left:-8px}
+.archive-photo-float .archive-float-frame img{width:100%;height:auto;aspect-ratio:1;object-fit:cover;transform:none!important;display:block}
+.archive-photo-float .archive-float-frame span{display:block;margin:3px 0 0;color:#302b21;font:500 8px/1 'DM Mono',monospace}
+.archive-photo-hero:hover .archive-float-frame:first-child{transform:translate(-4px,-5px) rotate(-13deg)}
+.archive-photo-hero:hover .archive-float-frame:nth-child(2){transform:translateY(-13px) rotate(5deg)}
+.archive-photo-hero:hover .archive-float-frame:nth-child(3){transform:translate(4px,-4px) rotate(-2deg)}
+.archive-cover-stack{gap:0;background:none;padding:5px;border:0}
+.archive-cover-stack img{border:3px solid #f4e8d6;box-shadow:1px 2px 6px #0006;transition:transform .25s;transform:rotate(-8deg)}
+.archive-cover-stack img+img{margin-left:-8px;transform:translateY(2px) rotate(7deg)}
+.archive-cover-stack img:nth-child(3){transform:rotate(-4deg)}
+.archive-gallery-card:hover .archive-cover-stack img:first-child{transform:translateX(-3px) rotate(-12deg)}
+.archive-gallery-card:hover .archive-cover-stack img:last-child{transform:translateX(4px) rotate(4deg)}
+.archive-share-heading .archive-share-signature{flex:none;width:40px;height:40px;color:#d92543;display:block}
+.archive-photos figure{transition:box-shadow .25s}
+.archive-photos figure:hover{box-shadow:6px 6px 0 #dd4354}
+@keyframes archive-signature-intro{from{opacity:0;transform:rotate(-12deg) translateY(5px)}to{opacity:1;transform:none}}
+@keyframes archive-editorial-enter{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+@media(max-width:650px){.archive-photo-float{bottom:7%;right:5%;max-width:50%}.archive-photo-float .archive-float-frame{padding:3px}.archive-photo-float .archive-float-frame span{font-size:7px}}
+@media(prefers-reduced-motion:reduce){.archive-shell .archive-hero-copy,.archive-shell .archive-header .vb-writes-signature{animation:none!important}.archive-photo-float .archive-float-frame,.archive-cover-stack img{transition:none!important}}

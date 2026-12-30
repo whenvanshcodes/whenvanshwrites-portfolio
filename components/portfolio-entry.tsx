@@ -9,6 +9,7 @@ import './portfolio-career.css';
 import './portfolio-cinema.css';
 import './portfolio-playground.css';
 import './portfolio-lab.css';
+import './portfolio-art-direction.css';
 type Mode='professional'|'landing'|'fun';
 type WorkProps={active:boolean;onExplore:()=>void;onChoose:()=>void};
 type VillageProps={onReady?:()=>void;onError?:()=>void;onExit:()=>void};
@@ -33,16 +34,16 @@ export default function PortfolioEntry({initialGame=false,initialLanding=false,i
   {Work&&<div hidden={mode!=='professional'}><Work active={mode==='professional'} onExplore={()=>void choose('landing')} onChoose={()=>showChoice()}/></div>}
   {mode==='landing'&&<GaliLanding onPlay={()=>void choose('fun')} onBack={()=>showChoice()} loading={pending==='fun'} error={error}/>}
   {Village&&mode==='fun'&&<Village onReady={ready} onError={failed} onExit={()=>void choose('landing')}/>}
-  {mode===null&&<main className={"entry-gate entry-studio entry-playground"+(night?" folio-night":"")}>
+  {mode===null&&<main className={"entry-gate entry-studio entry-playground entry-art"+(night?" folio-night":"")}>
    <header><div className="entry-brand-pair"><BrandMark kind="codes"/><a href="/writing" aria-label="Visit whenvanshwrites"><BrandMark kind="writes" compact/></a></div><div className="entry-utilities"><span>VANSH BHATI / PORTFOLIO</span><button className="entry-theme-toggle" onClick={toggleTheme} aria-label={night?'Switch to light mode':'Switch to dark mode'}>{night?'☼ Light':'☾ Dark'}</button></div></header>
    <div className="entry-intro"><p>Product · Data · Business · Creative experiments</p><h1 ref={entry} tabIndex={-1}>Two ways to <em>meet me.</em></h1></div>
    <div className="entry-paths">
     <button disabled={!!pending} onClick={()=>void choose('professional')} className="entry-path entry-work"><div className="entry-card-sun" aria-hidden="true"/><img className="entry-portrait" src="/vansh-portrait.webp" alt="" aria-hidden="true" fetchPriority="high"/><div className="entry-card-text"><span className="entry-path-number">THE DIRECT ROUTE</span><strong>See the<br/>work.</strong><p>Projects, analysis, design and the things I build.</p><span className="entry-route">{pending==='professional'?'Opening the work…':'View portfolio'}<span aria-hidden="true">↗</span></span></div></button>
     <button disabled={!!pending} onClick={()=>void choose('landing')} className="entry-path entry-world"><img className="entry-game-preview" src="/gali-assets/launch-cover.webp" alt="" aria-hidden="true"/><div className="entry-card-text"><span className="entry-path-number">THE SCENIC ROUTE</span><strong>Enter my<br/>world.</strong><p>Race and explore my hometown in a playable 3D city.</p><span className="entry-route">Discover GALI<span aria-hidden="true">↗</span></span></div></button>
    </div>
-   <div className="entry-status" role="status" aria-live="polite">{error||(pending?'Opening your chosen experience…':'')}</div>
+   <div className="entry-status" role="status" aria-live="polite">{pending&&!error&&<span className="art-loading-mark" aria-hidden="true"/>}{error||(pending?'Opening your chosen experience…':'')}</div>
    <nav className="entry-public-links" aria-label="Public experiences"><a href="/writing">Writing ↗</a><a href="/photography">Photography ↗</a></nav><footer><span>WHENVANSHCODES / WHENVANSHWRITES</span><span>Made with curiosity · Indore, India</span></footer>
   </main>}
-  {mode==='fun'&&!villageReady&&<div className={"experience-loading"+(night?" folio-night":"")} role="status"><span>GALI / INDORE</span><h2>Entering<br/>the city.</h2><p>{villageFailed?"The game couldn’t finish loading. Check your connection and reload.":"Loading the game…"}</p>{villageFailed&&<button onClick={()=>window.location.reload()}>Reload game ↻</button>}</div>}
+  {mode==='fun'&&!villageReady&&<div className={"experience-loading"+(night?" folio-night":"")} role="status"><span className="art-game-loading-logo">GALI<span>✳</span></span><h2>Entering<br/>the city.</h2>{!villageFailed&&<div className="art-loading-track" aria-hidden="true"><i/></div>}<p>{villageFailed?"The game couldn’t finish loading. Check your connection and reload.":"Loading the game…"}</p>{villageFailed&&<button onClick={()=>window.location.reload()}>Reload game ↻</button>}</div>}
  </>;
 }
