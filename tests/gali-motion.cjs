@@ -40,9 +40,21 @@ global.document={hidden:false,activeElement:null,addEventListener(k,f){handlers.
 global.localStorage={getItem:k=>storage.get(k)||null,setItem:(k,v)=>storage.set(k,v)};
 global.devicePixelRatio=1;global.requestAnimationFrame=f=>{pending=f;return ++seq;};global.cancelAnimationFrame=()=>{pending=null;};
 global.IndoreRender={createRenderer:()=>({cinematic:true,makeSign(){},upload:m=>({count:m.data.length}),draw(m,...v){assert(m&&v.every(Number.isFinite),'finite visible actor transform');draws++;},begin(){},end(){frames++;},dispose(){}})};
-const game=g.mount(host,{onNPC:id=>events.push(id),onError:err=>{throw Error(err)}});
-function run(n){for(let i=0;i<n;i++){assert(pending,'frame scheduled');const f=pending;pending=null;clock+=16.667;f(clock);}}
+const game=g.mount(host,{onNPC:id=>events.push(id),onIntroShot:id=>events.push(id),onIntroEnd:()=>events.push('intro-end'),onError:err=>{throw Error(err)}});
+function run(n,ms=16.667){for(let i=0;i<n;i++){assert(pending,'frame scheduled');const f=pending;pending=null;clock+=ms;f(clock);}}
 function key(k,up=false){handlers.get('window:'+(up?'keyup':'keydown'))({key:k,preventDefault(){}});}
+// A checkpoint behind the driver is never presented as 'straight'.
+assert.equal(g.checkpointGuide({x:0,z:-60,yaw:0},{x:0,z:-46}).direction,'TURN AROUND');
+assert.equal(g.checkpointGuide({x:0,z:-46,yaw:0},{x:34,z:-46}).direction,'RIGHT');
+assert.equal(g.checkpointGuide({x:0,z:-46,yaw:0},{x:-34,z:-46}).direction,'LEFT');
+assert.equal(g.checkpointGuide({x:0,z:-35,yaw:0},{x:0,z:-46}).direction,'STRAIGHT');
+assert(g.districts.find(d=>d.id==='heritage').x>g.districts.find(d=>d.id==='old').x);
+assert(g.destinations.find(d=>d.id==='sarafa').x<0);
+const human={x:0,z:16,speed:1};assert(g.pedestrianHit(human,7,1,0));assert(human.reaction.fall);human.reaction.time=.7;assert(Math.abs(g.pedestrianReactionPose(human).roll)>1);assert(!g.pedestrianHit(human,7,1,0));human.reaction.time=2.1;assert(Math.abs(g.pedestrianReactionPose(human).roll)<.001);
+const slow={x:0,z:18};assert(g.pedestrianHit(slow,1.2,1,0));assert(!slow.reaction.fall);
+let contacted=false;const car={x:0,z:20,yaw:0,vehicle:'car',vx:0,vz:-10,speed:10};
+g.moveBody(car,.4,[{x:0,z:16,vehicle:'walk',onHit:s=>{contacted=s>3.5;}}]);assert(contacted,'vehicle collision invokes pedestrian reaction');
+assert(game.startIntro());run(8);assert.equal(host.dataset.intro,'true');assert(events.some(x=>String(x).includes('RAJWADA')));game.skipIntro();assert(events.includes('intro-end'));assert(game.startIntro());run(92,100);assert.equal(host.dataset.intro,'false');assert(events.some(x=>String(x).includes('SARAFA'))&&events.some(x=>String(x).includes('KRISHNAPURA')));game.setPaused(false);assert(game.rideScooter());run(4);assert.equal(host.dataset.riding,'scooter');key('f');run(4);game.reset();
 run(4);key('e');run(4);game.stopTalk();key('f');run(4);for(const vehicle of ['car','sport','auto','scooter']){game.setGarage(vehicle,2);key('w');run(16);key('w',true);}
 game.startNightTour();run(8);assert.equal(host.dataset.night,'true');
 game.startRace({id:'test',startAt:Date.now()-10,mode:'solo',index:0,laps:1,course:'rajwada'});run(30);assert.equal(game.state().raceId,'test');game.endRace();run(4);game.dispose();assert(frames>100&&draws>1000);console.log('PASS: '+frames+' controller frames across free-roam, vehicles, night, race, and dispose (renderer double; no GPU benchmark).');
