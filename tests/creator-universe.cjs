@@ -1,0 +1,18 @@
+const fs=require('node:fs');
+const assert=require('node:assert/strict');
+const read=p=>fs.readFileSync(require('node:path').join(__dirname,'..',p),'utf8');
+const flight=read('components/creator-flight.tsx'),css=read('components/creator-universe.css'),layout=read('app/layout.tsx'),work=read('components/professional-work.tsx'),portal=read('components/creator-universe.tsx'),archive=read('components/archive-shell.tsx');
+assert.match(layout,/<CreatorFlight\/>/);
+assert.match(work,/<CreatorUniverse\/>/);
+for(const target of ['writing','photography'])assert.match(portal,new RegExp('href="/'+target+'" data-creator-target="'+target+'"'));
+assert.match(archive,/href="\/\?view=professional" data-creator-target="codes"/);
+assert.match(flight,/event\.metaKey\|\|event\.ctrlKey/);
+assert.match(flight,/prefers-reduced-motion: reduce/);
+assert.match(flight,/event\.key==='Escape'/);
+assert.match(flight,/3900/);
+assert.match(flight,/router\.push\(current\.url/);
+assert.match(css,/creator-aperture/);
+assert.match(css,/creator-blueprint-return/);
+assert.match(css,/prefers-reduced-motion:reduce/);
+assert.doesNotMatch(flight,/WebGL|<video|requestAnimationFrame/);
+console.log('PASS: cross-world links, progressive enhancement, motion preferences, timeout, and distinct transitions.');

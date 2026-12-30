@@ -1,5 +1,6 @@
 'use client';
 import {BrandMark} from './brand-mark';
+import {CreatorUniverse} from './creator-universe';
 import {useEffect,useId,useRef,useState,type FormEvent,type ReactNode} from 'react';
 import defaults from '../data/portfolio-defaults.json';
 import seeds from '../data/project-defaults.json';
@@ -66,7 +67,7 @@ export default function ProfessionalWork({active,onExplore,onChoose}:{active:boo
  return <main className={'folio-editorial folio-studio folio-career folio-cinema folio-playground folio-art'+(night?' folio-night':'')} ref={main} tabIndex={-1} aria-label="Vansh Bhati professional portfolio">
   <a className="folio-skip" href="#folio-work">Skip to case studies</a><div className="folio-reading-progress" aria-hidden="true"/>
   <div className="folio-sheet">
-   <header className="folio-masthead"><button className="folio-wordmark" onClick={onChoose} aria-label="Vansh Bhati — choose an experience"><BrandMark kind="codes"/></button><nav aria-label="Portfolio navigation"><a href="#folio-work">Case studies</a><a href="#folio-lab">The lab</a><a href="#folio-services">Expertise</a><a href="#folio-about">Experience</a><a href="#folio-tools">Stack</a><a href="#folio-contact">Contact</a><button className="folio-theme-icon" onClick={theme} aria-label={night?'Switch to daylight':'Switch to night'}>{night?'☼':'☾'}</button><a className="career-nav-resume" href="/resume/vansh-bhati-resume.pdf" target="_blank" rel="noopener noreferrer">Resume ↗</a></nav></header>
+   <header className="folio-masthead"><button className="folio-wordmark" onClick={onChoose} aria-label="Vansh Bhati — choose an experience"><BrandMark kind="codes"/></button><nav aria-label="Portfolio navigation"><a href="#folio-work">Case studies</a><a href="#folio-lab">The lab</a><a href="#folio-services">Expertise</a><a href="#folio-about">Experience</a><a href="#folio-tools">Stack</a><a href="#folio-contact">Contact</a><a href="/writing" data-creator-target="writing">Writing</a><button className="folio-theme-icon" onClick={theme} aria-label={night?'Switch to daylight':'Switch to night'}>{night?'☼':'☾'}</button><a className="career-nav-resume" href="/resume/vansh-bhati-resume.pdf" target="_blank" rel="noopener noreferrer">Resume ↗</a></nav></header>
    <section className="cinema-hero" aria-label="Introduction">
     <div className="cinema-hero-main">
      <div className="cinema-hero-copy">
@@ -108,7 +109,8 @@ export default function ProfessionalWork({active,onExplore,onChoose}:{active:boo
    </section>
    <section className="folio-creative-zone" aria-labelledby="creative-title">
     <div className="folio-section-title"><div><h2 id="creative-title">Beyond work<span className="cinema-period">.</span></h2><p className="career-section-subtitle">{profile.story}</p></div></div>
-    <div className="folio-creative studio-creative"><a className="studio-creative-book" href="https://www.amazon.in/Mannat-Ka-Dhaga-Adhoori-Mohabbat-ebook/dp/B0GCHWSR8L" target="_blank" rel="noopener noreferrer"><span className="studio-creative-icon" aria-hidden="true">“</span><small>PUBLISHED FICTION</small><strong>Mannat Ka Dhaga</strong><span className="studio-creative-cta">Read the book ↗</span></a><a href="/writing"><span className="studio-creative-icon" aria-hidden="true">✎</span><BrandMark kind="writes" compact/><strong>Writing &amp; essays</strong><span className="studio-creative-cta">Explore writing ↗</span></a><a href="/photography"><span className="studio-creative-icon" aria-hidden="true">◎</span><small>PHOTO SERIES</small><strong>Through my lens</strong><span className="studio-creative-cta">View photographs ↗</span></a></div>
+    <CreatorUniverse/>
+    <a className="creator-book-link" href="https://www.amazon.in/Mannat-Ka-Dhaga-Adhoori-Mohabbat-ebook/dp/B0GCHWSR8L" target="_blank" rel="noopener noreferrer"><span><small>Published fiction</small>Mannat Ka Dhaga</span><span>Read the book ↗</span></a>
     <div className="folio-socials"><a href="https://www.instagram.com/whenvanshwrites" target="_blank" rel="noopener noreferrer">Instagram ↗</a><a href="https://www.youtube.com/@whenvanshwrites" target="_blank" rel="noopener noreferrer">YouTube ↗</a></div>
     <InstagramFeed/>
    </section>

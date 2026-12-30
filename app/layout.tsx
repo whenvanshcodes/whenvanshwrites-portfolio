@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import "./globals.css";
+import { CreatorFlight } from "../components/creator-flight";
 
 export const metadata: Metadata = {
   title: "whenvanshwrites",
@@ -48,7 +49,7 @@ export default function RootLayout({
           }}
         />
       </head>
-      <body className="antialiased">{children}</body>
+      <body className="antialiased">{children}<CreatorFlight/></body>
     </html>
   );
 }
