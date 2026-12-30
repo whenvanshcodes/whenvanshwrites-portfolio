@@ -39,8 +39,50 @@ for(const c of game.courses){
   if(c.bots){const bot={...game.GRID[1],points:c.points,gate:0,lap:0,laps:1,finish:false,max:game.vehicles[c.vehicle].speed*.7,speed:0};for(let i=0;i<24000&&!bot.finish;i++)game.opponentStep(bot,1/60);assert(bot.finish,c.id+' bot finishes');}
 }
 const vp=game.mul(game.perspective(Math.PI/3,1,.1,100),game.lookAt([0,3,8],[0,1,0]));assert(game.project(vp,0,1,0));assert.equal(game.project(vp,0,3,100),null);
-assert(!game.drivableAt(14,12,1.6),'cars cannot drive through open non-road terrain');assert(!game.drivableAt(-34,-74,1.3),'Sarafa remains pedestrian-only');
-const off={...game.spawn(),x:4.8,z:13,yaw:Math.PI/2,speed:0,vehicle:'car'};for(let i=0;i<240;i++)game.step(off,new Set(['up']),1/60);assert(off.x<6&&game.drivableAt(off.x,off.z,1.6),'road edge stops car');
+assert(!game.drivableAt(14,12,1.6),'solid building remains blocked');
+assert(!game.drivableAt(-34,-74,1.3),'Sarafa remains pedestrian-only');
+// Road edges are a continuous surface, not an invisible wall.
+assert(game.drivableAt(9,23,1.06),'open shoulder is accessible');
+assert(game.surfaceGrip(0,24)>game.surfaceGrip(9,24),'off-road traction is lower');
+const off={...game.spawn(),x:4.8,z:24,yaw:Math.PI/2,speed:8,vx:8,vehicle:'car'};
+for(let i=0;i<30;i++)game.step(off,new Set(['up']),1/60);
+assert(off.x>8&&off.speed>7&&off.impact===0,'road to shoulder is smooth');
+// Every rendered cart has one collider and is outside the road, including cross streets.
+const boxes=game.obstacles.filter(b=>b.kind==='cart');
+assert.equal(boxes.length,game.marketCarts.length);
+for(const c of game.marketCarts){
+  const b=boxes.find(b=>b.x===c.x&&b.z===c.z);assert(b);
+  assert(!game.clearAt(c.x,c.z,.54),'cart is solid for pedestrians');
+  for(const dx of [-b.w/2,b.w/2])for(const dz of [-b.d/2,b.d/2])assert(game.roadDistance(c.x+dx,c.z+dz)>.15,'cart footprint outside road');
+}
+const car=(x,z,yaw=0,vx=0,vz=0)=>({...game.spawn(),vehicle:'car',x,z,yaw,vx,vz,speed:Math.hypot(vx,vz)});
+let scrape=car(7.6,-37,0,3,-13),hit=0;
+for(let i=0;i<15;i++){game.moveBody(scrape,1/60);hit=Math.max(hit,scrape.impact);}
+assert(hit>0&&scrape.vz<-11&&scrape.z<-40,'glancing cart impact slides along edge');
+const front=car(9.9,-34,0,0,-22);
+for(let i=0;i<30;i++)game.moveBody(front,1/60);
+assert(front.z>-36.5&&Math.abs(front.vz)<3,'fast frontal cart hit stops without tunnelling');
+for(const d of game.bodyDiscs(front))assert(game.clearAt(d.x,d.z,d.r),'body does not penetrate stall');
+const adjacent={vehicle:'car',x:2.3,z:23,yaw:0,speed:5};let side=car(0,24,0,3,-13);hit=0;
+for(let i=0;i<15;i++){adjacent.z-=5/60;game.moveBody(side,1/60,[adjacent]);hit=Math.max(hit,side.impact);}
+assert(hit>0&&side.vz<-10&&!game.bodyContact(side,adjacent),'car sideswipe preserves forward velocity');
+const lead={vehicle:'car',x:0,z:23,yaw:0,speed:5};let trailing=car(0,30,0,0,-18);
+for(let i=0;i<40;i++){lead.z-=5/60;game.moveBody(trailing,1/60,[lead]);}
+assert(trailing.vz<-2&&trailing.vz>-7&&!game.bodyContact(trailing,lead),'rear-end contact slows toward lead car speed rather than zero');
+// Verify three independent AI racing lines complete all 13 checkpoints.
+for(const lane of [-1.55,0,1.55]){
+  const bot={...game.GRID[1],vehicle:'car',lane,points:game.circuit,gate:0,lap:0,laps:1,finish:false,max:18,speed:0};
+  for(let i=0;i<24000&&!bot.finish;i++)game.opponentStep(bot,1/60);
+  assert(bot.finish,'lane '+lane+' completes race');
+}
+// The actual traffic routes stay outside solid props (including long buses).
+for(const path of game.trafficRoutes)for(let d=0;d<path.total;d+=.2){
+  const pose={...game.pathPose(path,d),vehicle:'bus'};
+  assert(game.bodyDiscs(pose).every(c=>game.clearAt(c.x,c.z,c.r)),'traffic route stays clear of scenery');
+}
+for(const path of game.walkPaths)for(let d=0;d<path.total;d+=.2){
+  const p=game.pathPose(path,d);assert(game.clearAt(p.x,p.z,.3),'pedestrian route does not cross scenery');
+}
 const loop=game.loopPath([[-2,56],[-2,-44],[32,-44],[32,56]],1.8),before=game.pathPose(loop,loop.total-.01),after=game.pathPose(loop,loop.total+.01);assert(Math.hypot(before.x-after.x,before.z-after.z)<.04,'traffic loop never teleports');
 const anchor=[0,1.5,-64],eye=game.cameraLimit([0,3,-81],anchor);assert(eye[2]>-70,'camera is shortened before palace wall');
-console.log('PASS: 39 unique destinations, 6 optional litter pickups in any order, range/vehicle checks, snack vendors, one navigable city race, bot completion, and camera.');
+console.log('PASS: 39 unique destinations, 6 optional litter pickups in any order, range/vehicle checks, snack vendors, one navigable city race, bot completion, camera, realistic shoulder transitions, cart placement, static and dynamic sliding impacts.');
