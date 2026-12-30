@@ -2,9 +2,13 @@ const assert=require('node:assert/strict');
 require('node:vm').runInThisContext(require('node:fs').readFileSync('public/indore-city.js','utf8'));
 const game=global.IndoreCity;
 assert.equal(game.places.length,12);
-assert(game.destinations.length>=39&&game.characters.length===13&&game.litter.length===6&&game.courses.length===1);
+assert(game.destinations.length>=39&&game.characters.length===16&&game.litter.length===6&&game.courses.length===1);
 assert.equal(new Set(game.destinations.map(p=>p.id)).size,game.destinations.length);
 assert.equal(game.spawn().vehicle,'walk');
+assert(game.cityInfill.length>=25&&game.walkPaths.length>=18,'city has dense new structures and distributed walk paths');
+for(const b of game.cityInfill)assert(!game.clearAt(b.x,b.z,.54),'new building consistently solid');
+assert(game.streetLifeActors().length>=30,'street-life population expanded');
+for(let i=1;i<game.countryRoad.length;i++){const a=game.countryRoad[i-1],b=game.countryRoad[i];for(let t=0;t<=1;t+=.025){assert(game.clearAt(a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t,1.6),'Gulawat scenic lane remains traversable');}}
 for(const p of game.destinations){assert(Number.isFinite(p.doorX)&&Number.isFinite(p.doorZ));assert(game.clearAt(p.doorX,p.doorZ,.54),p.id+' must be reachable on foot');}
 for(const n of game.characters)assert(n.line&&n.voice&&n.reply&&!n.quest);
 for(const id of Object.keys(game.snacks))assert(game.characters.some(n=>n.id===id));
@@ -97,4 +101,4 @@ for(let i=0;i<60*120;i++)for(const b of ai)game.opponentStep(b,1/60,[racePlayer,
 assert(ai.every(b=>b.finish&&b.z<45),'three AI racers finish and clear the finish gate');
 const loop=game.loopPath([[-2,56],[-2,-44],[32,-44],[32,56]],1.8),before=game.pathPose(loop,loop.total-.01),after=game.pathPose(loop,loop.total+.01);assert(Math.hypot(before.x-after.x,before.z-after.z)<.04,'traffic loop never teleports');
 const anchor=[0,1.5,-64],eye=game.cameraLimit([0,3,-81],anchor);assert(eye[2]>-70,'camera is shortened before palace wall');
-console.log('PASS: 39 unique destinations, 6 optional litter pickups in any order, range/vehicle checks, snack vendors, one navigable city race, bot completion, camera, realistic shoulder transitions, cart placement, static and dynamic sliding impacts.');
+console.log('PASS: expanded unique destinations, 6 optional litter pickups in any order, range/vehicle checks, snack vendors, one navigable city race, bot completion, camera, realistic shoulder transitions, cart placement, static and dynamic sliding impacts.');

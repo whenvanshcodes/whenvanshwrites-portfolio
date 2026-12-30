@@ -28,18 +28,18 @@ for(let i=0;i<1000;i++){const old={...p};g.pedestrianStep(p,1/60,i/60,{x:100,z:1
 const old={...p};for(let i=0;i<60;i++)g.pedestrianStep(p,1/60,20,{x:p.x,z:p.z},[]);assert.deepEqual([p.x,p.z],[old.x,old.z]);assert.equal(p.activity,'yield');
 assert(fs.statSync('public/gali-assets/indore-market-ambience.mp3').size<125*1024);
 const renderer=fs.readFileSync('lib/indore-renderer.js','utf8');assert.match(renderer,/new T\.InstancedMesh/);assert.match(renderer,/instanceMatrix\*galiPosition/);assert.match(renderer,/const grades=/);
-console.log('PASS: 6 vehicle classes, distinct body silhouettes, steerable wheels, compact meshes, 13 character LODs, gestures, '+actors.length+' market actors, continuous pedestrian behaviour, instanced renderer and compact ambience.');
+console.log('PASS: 6 vehicle classes, distinct body silhouettes, steerable wheels, compact meshes, 16 character LODs, gestures, '+actors.length+' market actors, continuous pedestrian behaviour, instanced renderer and compact ambience.');
 // Run real controller frames against a finite-transform renderer double, including
 // the draw path for every vehicle, night market, NPC interaction and race.
 const nodes=new Map(),handlers=new Map(),storage=new Map(),events=[];
 const ctx2=new Proxy({}, {get(o,k){return k in o?o[k]:(()=>{});},set(o,k,v){o[k]=v;return true;}});
 function node(id){if(!nodes.has(id))nodes.set(id,{id,width:142,height:142,clientWidth:1024,clientHeight:640,dataset:{},style:{},textContent:'',hidden:false,getContext:()=>ctx2,closest:()=>node('parent'),focus(){},addEventListener(k,f){handlers.set(id+':'+k,f);},removeEventListener(k){handlers.delete(id+':'+k);}});return nodes.get(id);}
-const host={dataset:{},querySelector:s=>node(s.slice(1)),querySelectorAll:()=>[]};let pending=null,seq=0,draws=0,frames=0,clock=10,cockpitVisible=false;
+const host={dataset:{},querySelector:s=>node(s.slice(1)),querySelectorAll:()=>[]};let pending=null,seq=0,draws=0,frames=0,clock=10,cockpitVisible=false,spriteDraws=0;
 global.window={matchMedia:()=>({matches:false}),addEventListener(k,f){handlers.set('window:'+k,f);},removeEventListener(k){handlers.delete('window:'+k);}};
 global.document={hidden:false,activeElement:null,addEventListener(k,f){handlers.set('document:'+k,f);},removeEventListener(k){handlers.delete('document:'+k);}};
 global.localStorage={getItem:k=>storage.get(k)||null,setItem:(k,v)=>storage.set(k,v)};
 global.devicePixelRatio=1;global.requestAnimationFrame=f=>{pending=f;return ++seq;};global.cancelAnimationFrame=()=>{pending=null;};
-global.IndoreRender={createRenderer:()=>({cinematic:true,hasPhotoCockpit:true,setCockpit(visible,steer,speed){assert(Number.isFinite(steer)&&Number.isFinite(speed));cockpitVisible=visible;},makeSign(){},upload:m=>({count:m.data.length}),draw(m,...v){assert(m&&v.every(Number.isFinite),'finite visible actor transform');draws++;},begin(){},end(){frames++;},dispose(){}})};
+global.IndoreRender={photoPeople:true,humanHead:JSON.parse(fs.readFileSync('public/gali-assets/indore-human-head.json','utf8')),createRenderer:()=>({cinematic:true,makePersonSprite:tile=>({sprite:true,tile}),hasPhotoCockpit:true,setCockpit(visible,steer,speed){assert(Number.isFinite(steer)&&Number.isFinite(speed));cockpitVisible=visible;},makeSign(){},upload:m=>({count:m.data.length}),draw(m,...v){assert(m&&v.every(Number.isFinite),'finite visible actor transform');draws++;if(m.sprite)spriteDraws++;},begin(){},end(){frames++;},dispose(){}})};
 const game=g.mount(host,{onNPC:id=>events.push(id),onIntroShot:id=>events.push(id),onIntroEnd:()=>events.push('intro-end'),onError:err=>{throw Error(err)}});
 function run(n,ms=16.667){for(let i=0;i<n;i++){assert(pending,'frame scheduled');const f=pending;pending=null;clock+=ms;f(clock);}}
 function key(k,up=false){handlers.get('window:'+(up?'keyup':'keydown'))({key:k,preventDefault(){}});}
@@ -57,4 +57,4 @@ g.moveBody(car,.4,[{x:0,z:16,vehicle:'walk',onHit:s=>{contacted=s>3.5;}}]);asser
 assert(game.startIntro());run(8);assert.equal(host.dataset.intro,'true');assert(events.some(x=>String(x).includes('RAJWADA')));game.skipIntro();assert(events.includes('intro-end'));assert(game.startIntro());run(92,100);assert.equal(host.dataset.intro,'false');assert(events.some(x=>String(x).includes('SARAFA'))&&events.some(x=>String(x).includes('KRISHNAPURA')));game.setPaused(false);assert(game.rideScooter());run(4);assert.equal(host.dataset.riding,'scooter');assert(cockpitVisible);key('f');run(4);game.reset();run(2);assert(!cockpitVisible);
 run(4);key('e');run(4);game.stopTalk();key('f');run(4);for(const vehicle of ['car','sport','auto','scooter']){game.setGarage(vehicle,2);key('w');run(16);key('w',true);}
 game.startNightTour();run(8);assert.equal(host.dataset.night,'true');
-game.startRace({id:'test',startAt:Date.now()-10,mode:'solo',index:0,laps:1,course:'rajwada'});run(30);assert.equal(game.state().raceId,'test');game.endRace();run(4);game.dispose();assert(frames>100&&draws>1000);console.log('PASS: '+frames+' controller frames across free-roam, vehicles, night, race, and dispose (renderer double; no GPU benchmark).');
+game.startRace({id:'test',startAt:Date.now()-10,mode:'solo',index:0,laps:1,course:'rajwada'});run(30);assert.equal(game.state().raceId,'test');game.endRace();run(4);game.dispose();assert(frames>100&&draws>1000&&spriteDraws>0);console.log('PASS: '+frames+' controller frames across free-roam, vehicles, night, race, and dispose (renderer double; no GPU benchmark).');
