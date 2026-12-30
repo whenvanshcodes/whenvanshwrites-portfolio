@@ -215,3 +215,5 @@ html.gali-playing,body.gali-playing{overflow:hidden!important;overscroll-behavio
 @media(prefers-reduced-motion:reduce){#gali-game .gali-intro-caption{animation:none}}
 
 #gali-game .gali-asset-credit{display:block;color:#edd29e;font-size:11px;text-align:center;padding:7px;opacity:.86;text-decoration:underline;text-underline-offset:3px}
+
+@media(min-width:701px) and (pointer:fine){#gali-game[data-riding=scooter] .gali-action{left:auto;right:21px;bottom:151px;transform:none;flex-direction:column;align-items:flex-end}#gali-game[data-riding=scooter] .gali-action button{font-size:11px;padding:8px 12px}}

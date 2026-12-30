@@ -1151,12 +1151,22 @@
     }
     const cockpit=scooterCockpit();
     const riderArms=(()=>{const m=new Mesh(false);
-      for(const side of [-1,1]){
-        m.ellipsoid(side*.335,1.14,-.51,.069,.046,.060,'#B98058',0,18,10);
-        m.ellipsoid(side*.33,1.125,-.48,.030,.040,.062,'#BC835C',0,14,8);
-        m.ellipsoid(side*.365,1.12,-.36,.065,.068,.20,'#C08B66',0,18,10);
-        m.ellipsoid(side*.40,1.095,-.12,.083,.077,.18,'#506D79',0,18,10);
-        m.ellipsoid(side*.385,1.108,-.23,.078,.078,.041,'#3D555C',0,16,8);
+      function limb(a,b,rx,ry,col){
+        const d=b.map((v,i)=>v-a[i]),length=Math.hypot(...d),forward=d.map(v=>v/length);
+        const right=[forward[2],0,-forward[0]],rlen=Math.hypot(...right)||1;for(let i=0;i<3;i++)right[i]/=rlen;
+        const up=[forward[1]*right[2]-forward[2]*right[1],forward[2]*right[0]-forward[0]*right[2],forward[0]*right[1]-forward[1]*right[0]];
+        const c=a.map((v,i)=>(v+b[i])*.5),start=m.data.length;
+        m.ellipsoid(0,0,0,rx,ry,length*.52,col,0,20,10);
+        for(let i=start;i<m.data.length;i+=10){const [x,y,z,nx,ny,nz]=m.data.slice(i,i+6);for(let k=0;k<3;k++){m.data[i+k]=c[k]+right[k]*x+up[k]*y+forward[k]*z;m.data[i+3+k]=right[k]*nx+up[k]*ny+forward[k]*nz;}}
+      }
+      // Grip centers measured from the textured source mesh in normalized GALI units.
+      for(const grip of [[-.336,1.041,-.205],[.287,1.205,-.474]]){
+        const side=Math.sign(grip[0]),wrist=[grip[0]+side*.018,grip[1]-.025,grip[2]+.065],cuff=[side*.43,grip[1]-.16,.11],elbow=[side*.48,grip[1]-.22,.37];
+        limb(cuff,wrist,.065,.063,'#B98058');limb(elbow,cuff,.091,.084,'#506D79');
+        limb(cuff,[cuff[0]+side*.011,cuff[1]-.015,cuff[2]+.055],.09,.085,'#3D555C');
+        m.ellipsoid(grip[0],grip[1]+.034,grip[2]+.017,.063,.044,.064,'#BA865F',0,20,11);
+        for(let j=0;j<4;j++)m.ellipsoid(grip[0]+(j-1.5)*.021,grip[1]-.012,grip[2]-.026,.013,.022,.034,'#B98058',0,12,7);
+        m.ellipsoid(grip[0]-side*.055,grip[1]+.008,grip[2]+.015,.017,.031,.044,'#B98058',0,14,8);
       }return r.upload(m);
     })();
     const seatedRider=(()=>{const m=new Mesh(false),parts=humanParts('#6B866E','#B77D55','shirt','#303B43',false,true);
@@ -1393,7 +1403,7 @@
       let cameraFov=fov;
       if(riding){
         const h=player.yaw,lean=reduced?0:(player.steer||0)*clamp(speed/14,0,1)*.055;
-        const eye=[player.x+Math.cos(h)*lean-Math.sin(h)*.20,(r.scooterModel?1.62:1.83)+Math.min(.035,speed*.002)*Math.sin(sim*8),player.z+Math.sin(h)*lean+Math.cos(h)*.20];
+        const back=r.scooterModel ? .34 : .20,eye=[player.x+Math.cos(h)*lean-Math.sin(h)*back,(r.scooterModel?1.66:1.83)+Math.min(.035,speed*.002)*Math.sin(sim*8),player.z+Math.sin(h)*lean+Math.cos(h)*back];
         cam={eye,look:[eye[0]+Math.sin(h)*12,1.1,eye[2]-Math.cos(h)*12],heading:h};cameraFov=76;
       }
       if(intro){
@@ -1420,7 +1430,7 @@
       for(const p of localActors){if(p.nightOnly&&night<.48||Math.hypot(p.x-player.x,p.z-player.z)>36)continue;const i=p.index%crowdLooks.length,info=crowdNear[i];info.far=npcModels[i];renderLocal(p,info,paused?0:dt,qualityScale,night);}
       // Parked vehicles in the market district.
       for(const t of streetParked)if(Math.hypot(t.x-player.x,t.z-player.z)<100)renderVehicle(t,2,0,0,night,qualityScale);
-      if(!inCar){r.draw(shadowModel,parked.x,.171,parked.z,-parked.yaw);parked.vehicle=vehicleChoice;renderVehicle(parked,paint,0,0,night,qualityScale,true);r.draw(footShadowModel,player.x,.171,player.z,-player.yaw);drawWalking(player);}else{r.draw(shadowModel,player.x,.171,player.z,-player.yaw);if(riding&&!intro&&r.scooterModel){renderVehicle(player,paint,0,paused?0:dt,night,qualityScale,true);r.draw(riderArms,player.x,.15,player.z,-player.yaw);}else if(riding&&!intro){const yaw=-player.yaw,steer=reduced?0:(player.steer||0)*.08;r.draw(cockpit.body,player.x,.15,player.z,yaw+steer);const z=-.63,angle=lerp(-PI*.8,PI*.8,clamp(speed/18,0,1));r.draw(cockpit.needle,player.x+Math.sin(yaw)*z,1.632,player.z+Math.cos(yaw)*z,yaw-angle);}else renderVehicle(player,race?.color??paint,0,paused?0:dt,night,qualityScale,true);}
+      if(!inCar){r.draw(shadowModel,parked.x,.171,parked.z,-parked.yaw);parked.vehicle=vehicleChoice;renderVehicle(parked,paint,0,0,night,qualityScale,true);r.draw(footShadowModel,player.x,.171,player.z,-player.yaw);drawWalking(player);}else{r.draw(shadowModel,player.x,.171,player.z,-player.yaw);if(riding&&!intro&&r.scooterModel){renderVehicle(player,paint,0,paused?0:dt,night,qualityScale,true);r.draw(riderArms,player.x,.15,player.z,-player.yaw,0,reduced?0:-(player.steer||0)*clamp(Math.abs(player.speed||0)*.007,0,.10));}else if(riding&&!intro){const yaw=-player.yaw,steer=reduced?0:(player.steer||0)*.08;r.draw(cockpit.body,player.x,.15,player.z,yaw+steer);const z=-.63,angle=lerp(-PI*.8,PI*.8,clamp(speed/18,0,1));r.draw(cockpit.needle,player.x+Math.sin(yaw)*z,1.632,player.z+Math.cos(yaw)*z,yaw-angle);}else renderVehicle(player,race?.color??paint,0,paused?0:dt,night,qualityScale,true);}
       if(race){const pts=pointsFor(race),g=pts[race.gate],prev=pts[(race.gate+pts.length-1)%pts.length],yaw=Math.atan2(g.x-prev.x,g.z-prev.z);r.draw(gate,g.x,.17,g.z,yaw);
         for(const b of bots){r.draw(shadowModel,b.x,.17,b.z,-b.yaw);renderVehicle(b,b.color,0,paused?0:dt,night,qualityScale);}
         for(const [id,b] of remotes){if(real-b.last>12000){remotes.delete(id);continue;}b.x=lerp(b.x,b.tx,Math.min(1,dt*11));b.z=lerp(b.z,b.tz,Math.min(1,dt*11));b.yaw+=Math.atan2(Math.sin(b.tyaw-b.yaw),Math.cos(b.tyaw-b.yaw))*Math.min(1,dt*11);b.vehicle='car';renderVehicle(b,b.color%carModels.length||1,0,dt,night,qualityScale);}
