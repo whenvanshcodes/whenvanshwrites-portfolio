@@ -1,6 +1,22 @@
 .vb-brand{--brand-ink:currentColor;--brand-accent:#c9f535;--brand-symbol:#17171c;display:inline-flex!important;flex:none;align-items:center;gap:9px;line-height:1!important;max-width:100%;white-space:nowrap;text-align:left;color:inherit;font-family:'Space Grotesk','DM Sans',sans-serif;text-transform:none;letter-spacing:0;margin:0!important;vertical-align:middle}
-.vb-brand-writes{--brand-accent:#f53f54;--brand-symbol:#fff8e9}.vb-symbol{display:grid!important;place-items:center;flex:none;width:38px;height:38px;background:var(--brand-accent);color:var(--brand-symbol)!important;font:800 20px/1 'Space Grotesk',sans-serif!important;letter-spacing:-.1em;transform:rotate(-5deg);border:1.5px solid #17171c;box-shadow:2px 2px 0 #17171c;margin:0!important}.vb-brand-writes .vb-symbol{font:700 49px/.82 'Fraunces',Georgia,serif!important;padding-top:8px;transform:rotate(-6deg)}
+.vb-symbol{display:grid!important;place-items:center;flex:none;width:38px;height:38px;background:var(--brand-accent);color:var(--brand-symbol)!important;font:800 20px/1 'Space Grotesk',sans-serif!important;letter-spacing:-.1em;transform:rotate(-5deg);border:1.5px solid #17171c;box-shadow:2px 2px 0 #17171c;margin:0!important}
 .vb-wordmark{display:grid!important;gap:2px;align-items:start;margin:0!important;line-height:1!important;color:inherit!important}.vb-when{display:block!important;font:700 8px/1 'DM Mono',monospace!important;letter-spacing:.18em!important;color:inherit!important;margin:0!important}.vb-vansh{font:800 17px/.97 'Space Grotesk','DM Sans',sans-serif!important;letter-spacing:-.085em!important;display:block!important;color:inherit!important;margin:0!important}.vb-vansh>span{font:inherit!important;letter-spacing:inherit!important;color:inherit!important;background:linear-gradient(transparent 66%,var(--brand-accent) 66%,var(--brand-accent) 93%,transparent 93%);margin:0!important;display:inline!important}
-.vb-brand-compact{gap:6px}.vb-brand-compact .vb-symbol{width:27px;height:27px;font-size:14px!important}.vb-brand-compact.vb-brand-writes .vb-symbol{font-size:34px!important;padding-top:5px}.vb-brand-compact .vb-vansh{font-size:12px!important}.vb-brand-compact .vb-when{font-size:7px!important}
+.vb-brand-compact{gap:6px}.vb-brand-compact .vb-symbol{width:27px;height:27px;font-size:14px!important}.vb-brand-compact .vb-vansh{font-size:12px!important}.vb-brand-compact .vb-when{font-size:7px!important}
 .folio-night .vb-brand-codes{--brand-accent:#ccfa49}.folio-night .vb-vansh>span{background:none;color:var(--brand-accent)!important}
-@media(max-width:420px){.vb-symbol{width:31px;height:31px;font-size:17px!important}.vb-brand-writes .vb-symbol{font-size:40px!important}.vb-vansh{font-size:14px!important}}
+@media(max-width:420px){.vb-symbol{width:31px;height:31px;font-size:17px!important}.vb-vansh{font-size:14px!important}}
+
+/* The writer's stamp: an unboxed, custom dip-pen W, with an editorial wordmark. */
+.vb-brand-writes{--brand-accent:#d92543;gap:8px}
+.folio-night .vb-brand-writes{--brand-accent:#ff6379}
+.vb-brand-writes .vb-writes-signature{display:block!important;flex:none;width:45px;height:45px;color:var(--brand-accent);overflow:visible;transition:transform .25s cubic-bezier(.2,.8,.2,1)}
+.vb-brand-writes:hover .vb-writes-signature{transform:rotate(-5deg)}
+.vb-brand-writes .vb-wordmark{gap:3px}
+.vb-brand-writes .vb-when{font:500 9px/1 'DM Mono',monospace!important;letter-spacing:.32em!important;text-transform:lowercase!important}
+.vb-brand-writes .vb-vansh{font:700 24px/.86 'Space Grotesk','DM Sans',sans-serif!important;letter-spacing:-.075em!important;text-transform:lowercase!important}
+.vb-brand-writes .vb-vansh>span{font:italic 600 25px/.86 'Fraunces',Georgia,serif!important;letter-spacing:-.055em!important;background:none!important;color:inherit!important}
+.vb-brand-writes .vb-vansh>i{color:var(--brand-accent);font:inherit;font-style:normal}
+.vb-brand-compact.vb-brand-writes .vb-writes-signature{width:32px;height:32px}
+.vb-brand-compact.vb-brand-writes .vb-vansh,.vb-brand-compact.vb-brand-writes .vb-vansh>span{font-size:16px!important}
+.vb-brand-compact.vb-brand-writes .vb-when{font-size:7px!important}
+@media(max-width:420px){.vb-brand-writes .vb-writes-signature{width:40px;height:40px}.vb-brand-writes .vb-vansh,.vb-brand-writes .vb-vansh>span{font-size:22px!important}}
+@media(prefers-reduced-motion:reduce){.vb-brand-writes .vb-writes-signature{transition:none}.vb-brand-writes:hover .vb-writes-signature{transform:none}}

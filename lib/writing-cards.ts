@@ -2,8 +2,18 @@ export type CardTheme='paper'|'ink'|'acid';
 export type CardInput={title:string;body:string;category:string;domain:string;selected:boolean};
 export type CardLayout={input:CardInput;titleRows:string[];titleSize:number;bodyTop:number;pages:string[][];lineHeight:number;fontSize:number;height:number};
 export const CARD_WIDTH=1080,CARD_HEIGHT=1350;
+/** Original dip-pen W signature. One vector master for the site and all export themes. */
+export const WRITES_MONOGRAM_PATHS=[
+ 'M4 20C12 12 20 15 23 27L30 51L43 23L49 49L69 8L78 3L76 16L53 63C51 67 47 67 45 62L41 42L27 65C25 70 21 69 19 63L11 33C10 27 8 23 4 20Z',
+ 'M15 75C34 69 56 69 76 62L75 66C57 73 36 77 15 78Z',
+] as const;
+function drawWritesMonogram(ctx:CanvasRenderingContext2D,x:number,y:number,size:number,ink:string){
+ ctx.save();ctx.translate(x,y);ctx.scale(size/80,size/80);ctx.fillStyle=ink;
+ for(const path of WRITES_MONOGRAM_PATHS)ctx.fill(new Path2D(path));
+ ctx.restore();
+}
 const PALETTES:Record<CardTheme,{bg:string;ink:string;accent:string;accentInk:string;rule:string}> = {
- paper:{bg:'#fff4df',ink:'#1c1816',accent:'#f63d55',accentInk:'#fff4df',rule:'#25201d'},
+ paper:{bg:'#fff4df',ink:'#1c1816',accent:'#d92543',accentInk:'#fff4df',rule:'#25201d'},
  ink:{bg:'#171a20',ink:'#f9f0dc',accent:'#fb5970',accentInk:'#15171b',rule:'#74717a'},
  acid:{bg:'#ccf641',ink:'#171a20',accent:'#171a20',accentInk:'#ccf641',rule:'#171a20'},
 };
@@ -74,19 +84,25 @@ export function drawCard(canvas:HTMLCanvasElement,layout:CardLayout,theme:CardTh
  const ctx=canvas.getContext('2d');if(!ctx)throw Error('Image creation is not supported in this browser.');
  const p=PALETTES[theme],{input,titleSize,titleRows,bodyTop,fontSize,lineHeight,pages,height}=layout;
  ctx.fillStyle=p.bg;ctx.fillRect(0,0,CARD_WIDTH,height);
- // Printed-zine corner marks and a single bright quotation block.
- ctx.fillStyle=p.accent;ctx.fillRect(0,0,23,height);ctx.fillRect(78,66,80,80);
- ctx.fillStyle=p.accentInk;ctx.font="700 99px 'Fraunces',Georgia,serif";ctx.textBaseline='top';ctx.fillText('“',91,48);
- ctx.fillStyle=p.ink;ctx.font='700 17px '+cardFonts.mono;ctx.fillText('WHEN',180,67);
- ctx.font='700 39px '+cardFonts.title;ctx.fillText('VANSHWRITES',180,86);
- ctx.font='400 18px '+cardFonts.mono;ctx.fillText(input.domain,180,133);
+ // Pen-stroke signature, editorial wordmark and website credit.
+ ctx.fillStyle=p.accent;ctx.fillRect(0,0,23,height);
+ drawWritesMonogram(ctx,78,61,87,p.accent);
+ ctx.textBaseline='top';ctx.fillStyle=p.ink;
+ ctx.font='500 17px '+cardFonts.mono;ctx.fillText('w h e n',182,63);
+ ctx.font='700 44px '+cardFonts.title;ctx.fillText('vansh',182,84);
+ const writesX=182+ctx.measureText('vansh').width-2;
+ ctx.font='italic 600 44px '+cardFonts.body;ctx.fillText('writes',writesX,84);
+ const dotX=writesX+ctx.measureText('writes').width;
+ ctx.fillStyle=p.accent;ctx.fillText('.',dotX,84);
+ ctx.fillStyle=p.ink;ctx.font='400 18px '+cardFonts.mono;ctx.fillText(input.domain,182,133);
  ctx.fillStyle=p.rule;ctx.fillRect(78,178,924,3);
  ctx.fillStyle=p.ink;ctx.font='700 '+titleSize+'px '+cardFonts.title;titleRows.forEach((row,i)=>drawText(ctx,row,82,208+i*(titleSize+10)));
  ctx.fillStyle=p.accent;ctx.fillRect(82,bodyTop-27,72,7);
  ctx.font='500 '+fontSize+'px '+cardFonts.body;ctx.fillStyle=p.ink;
  (pages[page]||[]).forEach((row,i)=>drawText(ctx,row,82,bodyTop+i*lineHeight));
  ctx.fillStyle=p.rule;ctx.fillRect(78,height-136,924,2);
- ctx.fillStyle=p.ink;ctx.font='700 24px '+cardFonts.title;ctx.fillText('VANSH BHATI',82,height-115);
+ drawWritesMonogram(ctx,82,height-118,30,p.accent);
+ ctx.fillStyle=p.ink;ctx.font='700 24px '+cardFonts.title;ctx.fillText('VANSH BHATI',121,height-115);
  ctx.font='400 20px '+cardFonts.mono;ctx.fillText(input.domain,82,height-75);
  ctx.textAlign='right';ctx.font='500 17px '+cardFonts.mono;
  ctx.fillText(input.selected?'SELECTED LINES':input.category.toUpperCase(),998,height-111);

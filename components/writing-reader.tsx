@@ -25,6 +25,7 @@ export default function WritingReader({title,body,category,domain,canonical}:Pro
     // Font loads are independent of image export; fall back to installed fonts if a remote font is blocked.
     if(document.fonts)await Promise.race([Promise.allSettled([
      document.fonts.load("700 65px 'Space Grotesk'",title),
+     document.fonts.load("italic 600 44px 'Fraunces'",'writes.'),
      document.fonts.load("500 43px 'Fraunces'",cardText.slice(0,120)),
      document.fonts.load("500 43px 'Noto Serif Devanagari'","लफ़्ज़ हिंदी"),
      document.fonts.load("500 20px 'DM Mono'",domain),
