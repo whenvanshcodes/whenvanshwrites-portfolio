@@ -21,6 +21,7 @@ export default function GaliLanding({onPlay,onBack,loading,error}:Props){
    <div className="gl-hero-art"><img src="/gali-assets/launch-cover.webp" alt="" fetchPriority="high" decoding="async" width={1672} height={941} onError={e=>{if(!e.currentTarget.src.endsWith('/landing-rajwada.webp'))e.currentTarget.src='/gali-assets/landing-rajwada.webp';}}/></div>
    <div className="gl-hero-shadow" aria-hidden="true"/><div className="gl-grain" aria-hidden="true"/>
    <header className="gl-nav"><a className="gl-nav-logo" href="/?game=1" aria-label="GALI home"><GaliLogo/></a><nav aria-label="Game landing navigation"><a href="#gali-gameplay">The game</a><a href="#gali-story">Why I built it</a></nav><a className="gl-back" href="/" onClick={e=>navigate(e,onBack)}>Portfolio <Arrow/></a></header>
+   <span className="gl-cover-caption">Illustrated cover</span>
    <div className="gl-hero-inner">
     <div className="gl-location"><span aria-hidden="true"/> Indore, Madhya Pradesh <span className="gl-location-divider" aria-hidden="true">/</span> India</div>
     <div className="gl-title-row"><h1 id="gali-launch-title">GALI<span aria-hidden="true">✳</span></h1></div>
@@ -31,7 +32,7 @@ export default function GaliLanding({onPlay,onBack,loading,error}:Props){
     <p className="gl-hero-note">Free to play <span>·</span> No download <span>·</span> Keyboard &amp; touch</p>
     {error&&<p className="gl-error" role="alert">{error}</p>}
    </div>
-   <div className="gl-hero-bottom"><a href="#gali-gameplay" className="gl-scroll"><span aria-hidden="true">↓</span> Explore the streets</a><span>Cover illustration · Actual game captures below</span></div>
+   <div className="gl-hero-bottom"><a href="#gali-gameplay" className="gl-scroll"><span aria-hidden="true">↓</span> Explore the streets</a><span>Actual game captures below</span></div>
   </section>
   <section className="gl-gameplay gl-wrap" id="gali-gameplay" aria-labelledby="gali-gameplay-title">
    <div className="gl-section-head"><div><p className="gl-overline">The playable city</p><h2 id="gali-gameplay-title">Your Indore.<br/>Your <em>rules.</em></h2></div><p>There’s no checklist to finish. Just a city, a few friends to challenge, and the freedom to take the long way home.</p></div>

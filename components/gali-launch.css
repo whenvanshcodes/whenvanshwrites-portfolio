@@ -11,7 +11,7 @@
 .gl-grain{z-index:-1;opacity:.14;background:repeating-linear-gradient(0deg,transparent 0 4px,#06060422 4px 5px)}
 .gl-nav{width:100%;display:flex;align-items:center;justify-content:space-between;gap:20px;padding:23px 0;position:relative;border-bottom:1px solid #ffffff4a}
 .gl-nav-logo{display:inline-flex;align-items:center}
-.gl-logo{display:inline-flex;align-items:center;gap:4px;line-height:1;font:700 31px/1 var(--gl-display);letter-spacing:-.1em;color:var(--gl-text)}
+.gl-logo{display:inline-flex;align-items:center;gap:4px;line-height:1;font:700 31px/1 var(--gl-display);letter-spacing:-.065em;color:var(--gl-text)}
 .gl-logo>span:last-child{font-size:19px;color:var(--gl-accent);letter-spacing:0;align-self:start;margin-top:2px}
 .gl-nav nav{display:flex;gap:clamp(18px,3vw,45px);font-size:13px;font-weight:600}
 .gl-nav nav a,.gl-back{padding:8px 0}
@@ -22,7 +22,7 @@
 .gl-location>span:first-child,.gl-capture-label i{width:7px;height:7px;flex:none;background:var(--gl-accent);border-radius:50%;box-shadow:0 0 12px #d8fb5689}
 .gl-location-divider{color:#8d8a79}
 .gl-title-row{display:flex;align-items:center;margin:8px 0 0}
-.gl-title-row h1{font:700 clamp(116px,16vw,240px)/.84 var(--gl-display);letter-spacing:-.115em;color:var(--gl-paper);position:relative;text-shadow:0 5px 40px #0004;white-space:nowrap;padding-right:.38em}
+.gl-title-row h1{font:700 clamp(116px,16vw,240px)/.84 var(--gl-display);letter-spacing:-.06em;color:var(--gl-paper);position:relative;text-shadow:0 5px 40px #0004;white-space:nowrap;padding-right:.38em}
 .gl-title-row h1>span{font-size:.31em;color:var(--gl-accent);position:absolute;right:-.02em;top:.08em;letter-spacing:0;line-height:1;animation:gl-star-reveal 1.2s .25s both cubic-bezier(.2,.7,.2,1)}
 .gl-hero-line{font:600 clamp(25px,4.2vw,60px)/1.02 var(--gl-display);letter-spacing:-.06em;margin:13px 0 7px!important}
 .gl-hero-hindi{font:500 clamp(18px,2.5vw,31px)/1.5 IndoriLanding,'Nirmala UI',sans-serif;color:#ffcb9e;margin:0 0 21px!important}
@@ -132,3 +132,27 @@
 @media(max-width:650px){.gl-hero{min-height:100svh}.gl-nav{gap:10px;padding:16px 0}.gl-nav-logo .gl-logo{font-size:28px}.gl-nav nav{gap:14px;font-size:12px}.gl-nav nav>a:first-child{display:none}.gl-back{font-size:11px;gap:5px}.gl-hero-art img{object-position:64% 20%}.gl-hero-shadow{background:linear-gradient(90deg,#11120fc7,#1714116d),linear-gradient(0deg,#101211 0%,#101211dc 27%,#10121124 67%,#15130f50 100%)}.gl-hero-inner{max-width:100%;padding:clamp(125px,26svh,220px) 0 27px;justify-content:end}.gl-location{font-size:10px;gap:6px}.gl-title-row h1{font-size:clamp(104px,26vw,158px)}.gl-hero-line{font-size:clamp(28px,8vw,43px)}.gl-hero-hindi{font-size:23px;margin-bottom:15px!important}.gl-description{font-size:15px;margin-bottom:21px!important;max-width:410px}.gl-actions{gap:12px 19px}.gali-launch .gl-play{font-size:16px;min-width:177px;min-height:53px;padding:12px 15px}.gl-hero-note{font-size:10px;gap:7px}.gl-hero-bottom>span{max-width:155px;text-align:right;font-size:10px}.gl-hero-bottom{padding-bottom:17px;gap:12px}.gl-scroll{font-size:10px;gap:6px}.gl-scroll>span{width:23px;height:23px;font-size:14px}.gl-section-head{align-items:start;flex-direction:column;gap:20px}.gl-section-head h2,.gl-story h2{font-size:clamp(49px,11vw,75px)}.gl-section-head>p{font-size:14px}.gl-scene-main{aspect-ratio:1.42}.gl-capture-label{top:10px;left:10px;padding:6px 8px;font-size:9px}.gl-scene-aside{padding:12px}.gl-scene-picker button{padding:6px;gap:7px}.gl-scene-picker button strong{font-size:13px}.gl-scene-picker button small{font-size:9px}.gl-scene-picker button>span:last-child{display:none}.gl-modes,.gl-decisions{grid-template-columns:1fr}.gl-modes article,.gl-modes article:first-child,.gl-modes article:last-child{padding:19px 0;border-right:0;border-bottom:1px solid var(--gl-line)}.gl-modes article:last-child{border-bottom:0}.gl-modes h3{font-size:21px}.gl-modes p{font-size:14px}.gl-story-inner{grid-template-columns:1fr;gap:30px}.gl-story-signature{margin-top:24px}.gl-story-copy{gap:16px}.gl-story-copy p{font-size:15px}.gl-story-copy .gl-story-lead{font-size:25px}.gl-decisions article,.gl-decisions article:first-child,.gl-decisions article:last-child{padding:22px 0;border-right:0;border-bottom:1px solid var(--gl-line)}.gl-decisions article:last-child{border-bottom:0}.gl-architecture{margin-top:25px;padding:17px}.gl-architecture-head{align-items:start;flex-direction:column;gap:6px;margin-bottom:14px}.gl-flow{grid-template-columns:1fr;gap:5px}.gl-flow-arrow{transform:rotate(90deg);animation:none;font-size:22px}.gl-node{min-height:86px;padding:12px 15px}.gl-node b{font-size:22px}.gl-online{flex-wrap:wrap;gap:8px}.gl-online .gl-text-link{margin-left:46px}.gl-final-background{background-position:60% 55%}.gl-footer{flex-wrap:wrap;gap:16px}.gl-footer>p{order:3;flex-basis:100%;text-align:left}.gl-footer>a:last-child{font-size:11px}}
 @media(max-width:360px){.gl-nav nav{display:none}.gl-hero-inner{padding-top:105px}.gl-title-row h1{font-size:92px}.gl-hero-hindi{font-size:20px}.gl-hero-note{font-size:9px;gap:5px}.gl-scene-picker{grid-template-columns:1fr}.gl-scene-picker button{grid-template-columns:85px 1fr}}
 @media(prefers-reduced-motion:reduce){.gali-launch *{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+
+.gl-cover-caption{position:absolute;top:100px;right:var(--gl-pad);padding:7px 10px;background:#121411bc;color:#f5f1e8;border:1px solid #ffffff42;font:400 10px/1.3 var(--gl-mono);letter-spacing:.03em;z-index:1}
+@media(min-width:651px) and (max-height:800px){
+ .gl-hero{min-height:max(625px,100svh)}
+ .gl-hero-inner{padding:24px 0 20px}
+ .gl-title-row h1{font-size:clamp(104px,13vw,185px)}
+ .gl-hero-line{font-size:clamp(28px,3.5vw,46px);margin:9px 0 5px!important}
+ .gl-hero-hindi{font-size:clamp(18px,2.25vw,26px);margin-bottom:13px!important}
+ .gl-description{font-size:15px;line-height:1.6;margin-bottom:20px!important;max-width:450px}
+ .gl-hero-note{margin-top:11px!important}
+ .gl-hero-bottom{padding:9px 0 15px}
+ .gl-nav{padding:17px 0}
+ .gl-cover-caption{top:80px}
+}
+@media(min-width:651px) and (max-height:680px){
+ .gl-hero-inner{padding:15px 0 14px}
+ .gl-title-row h1{font-size:clamp(94px,11.5vw,156px)}
+ .gl-hero-line{font-size:clamp(27px,3vw,40px)}
+ .gl-hero-hindi{font-size:22px;margin-bottom:10px!important}
+ .gl-description{margin-bottom:17px!important;line-height:1.5}
+ .gali-launch .gl-play{min-height:51px;padding-block:12px}
+ .gl-hero-bottom{padding:8px 0 12px}
+}
+@media(max-width:650px){.gl-cover-caption{top:71px;right:var(--gl-pad);font-size:9px}}
