@@ -69,6 +69,7 @@ export async function isOwner(request: Request): Promise<boolean> {
     const validIds = new Set([
       'e627b0de-81a8-435e-8099-1b396a0432b7',
       '3429db72-4b59-438b-8755-34705258318d',
+      '99a2693c-1486-4479-8056-6b7566408b2c',
       process.env.SUPABASE_OWNER_USER_ID,
       process.env.OWNER_USER_ID,
     ].filter(Boolean));
