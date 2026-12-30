@@ -181,3 +181,35 @@ html.gali-playing,body.gali-playing{overflow:hidden!important;overscroll-behavio
 /* Cinematic art direction — a subtle optical vignette, no costly DOM blur or letterboxing. */
 #gali-game[data-visuals="cinematic"] .gali-vignette{background:radial-gradient(ellipse at 50% 43%,transparent 39%,#281b1833 84%,#11192560 100%),linear-gradient(180deg,#2b252d30,transparent 20%,transparent 78%,#181a2160)}
 #gali-game[data-visuals="cinematic"][data-night="true"] .gali-vignette{background:radial-gradient(ellipse at 50% 44%,transparent 36%,#11172b3d 85%,#080c1d77 100%),linear-gradient(180deg,#0b132b22,transparent 21%,transparent 77%,#0b102858)}
+
+/* INDORE IN MOTION — the welcome is two clear play choices, with optional activities below. */
+#gali-game .gali-welcome{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+#gali-game .gali-welcome h3,#gali-game .gali-welcome p,#gali-game .gali-welcome .gali-start,#gali-game .gali-welcome .gali-explore-entry,#gali-game .gali-welcome>button:last-child{grid-column:1/-1}
+#gali-game .gali-welcome h3{font-size:clamp(26px,4vw,36px);line-height:1;letter-spacing:-.06em}
+#gali-game .gali-welcome p{margin:3px 0 12px;color:#E1D7C8}
+#gali-game .gali-welcome>button{margin:0!important;min-height:44px}
+#gali-game .gali-welcome .gali-start{background:linear-gradient(135deg,#FFDB99,#F5B657);color:#30231B;border-color:#FFE7BA;box-shadow:0 3px 0 #7B502A}
+#gali-game .gali-welcome .gali-explore-entry{background:#FFFFFF10;color:#FFF3DE;border-color:#E9CFA36B;font-weight:750}
+#gali-game .gali-welcome .gali-clean-entry,#gali-game .gali-welcome .gali-night-entry{font-size:12px;padding:10px 7px}
+
+/* A short, fully in-engine opening; no video download or new dependency. */
+#gali-game .gali-intro{position:absolute;inset:0;z-index:15;display:flex;flex-direction:column;justify-content:space-between;overflow:hidden;pointer-events:none;color:#fff5dc;background:linear-gradient(180deg,#151b1dda,transparent 21%,transparent 68%,#131a1ce8)}
+#gali-game .gali-intro::before,#gali-game .gali-intro::after{content:"";position:absolute;height:7%;left:0;right:0;background:#121a1c;z-index:-1}
+#gali-game .gali-intro::before{top:0}#gali-game .gali-intro::after{bottom:0}
+#gali-game .gali-intro-top{margin:clamp(26px,5vh,64px) clamp(20px,5vw,96px);display:flex;align-items:center;justify-content:space-between;letter-spacing:.16em}
+#gali-game .gali-intro-top>div{font-size:clamp(30px,5.5vw,72px);font-weight:950;letter-spacing:-.085em;line-height:1}
+#gali-game .gali-intro-top>div span{color:#f6c363}#gali-game .gali-intro-top small{font:700 11px/1.4 system-ui;letter-spacing:.14em}
+#gali-game .gali-intro-bottom{display:flex;align-items:end;justify-content:space-between;gap:18px;padding:0 clamp(20px,5vw,96px) clamp(32px,8vh,96px)}
+#gali-game .gali-intro-caption{display:grid;gap:7px;animation:gali-caption .65s ease both}
+#gali-game .gali-intro-caption>span{color:#f3bf63;font-size:10px;font-weight:800;letter-spacing:.22em}
+#gali-game .gali-intro-caption strong{font-size:clamp(23px,4.5vw,58px);line-height:1;font-weight:900;letter-spacing:-.045em;text-shadow:0 4px 28px #151818cc}
+#gali-game .gali-intro-caption small{font-size:12px;letter-spacing:.04em;color:#e7dac7}
+#gali-game .gali-intro-skip{pointer-events:auto;flex:none;background:#151d20be;border:1px solid #f4e7cf80;color:#fff0d6;padding:12px 18px;border-radius:5px;font-weight:700;cursor:pointer}
+#gali-game .gali-intro-skip span{margin-left:8px;color:#f3bf63}
+#gali-game[data-intro=true] :is(.gali-top,.gali-objective,.gali-bottom,.gali-action,.gali-touch,#gali-race-hud,#gali-waypoint,.gali-toast,#gali-countdown){visibility:hidden}
+#gali-game #gali-waypoint[data-direction=edge]{background:#26393ce8;color:#ffda81;border-color:#d3aa5c;border-radius:4px;box-shadow:0 3px 12px #101a1eb0;max-width:94vw;font-size:12px}
+#gali-game[data-riding=scooter] .gali-drive-hud{background:#152529cd}
+#gali-game .gali-scooter-entry{border-color:#cfb276}
+@keyframes gali-caption{from{transform:translateY(10px);opacity:0}to{transform:translateY(0);opacity:1}}
+@media(max-width:620px){#gali-game .gali-intro-top small{font-size:8px;max-width:108px;text-align:right}#gali-game .gali-intro-bottom{padding-bottom:32px}#gali-game .gali-intro-skip{padding:9px 10px;font-size:11px}#gali-game .gali-menu .gali-scooter-shortcut span{display:none}#gali-game #gali-waypoint[data-direction=edge]{font-size:10px;padding:6px 8px}}
+@media(prefers-reduced-motion:reduce){#gali-game .gali-intro-caption{animation:none}}
