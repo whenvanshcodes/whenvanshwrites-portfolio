@@ -1,0 +1,6 @@
+const assert=require('node:assert/strict');
+(async()=>{const m=await import('../lib/portfolio-lab.ts');const {DatabaseSync}=require('node:sqlite');
+assert.equal(m.riceScore(m.riceInitial[0]),320);assert.equal(m.riceScore({...m.riceInitial[0],effort:2}),640);
+assert.equal(m.experiment(10,12,10000).significant,true);assert.equal(m.experiment(10,10,10000).significant,false);assert.equal(m.experiment(0,1,100).lift,null);
+assert.deepEqual(m.funnelCounts(1000,60,50,50),[1000,600,300,150]);assert.equal(m.businessModel(500,1000,10,50,100).net,40000);
+const db=new DatabaseSync(':memory:');db.exec('CREATE TABLE sessions (id INTEGER PRIMARY KEY, channel TEXT, product TEXT, activated INTEGER, checkout INTEGER, purchased INTEGER, amount INTEGER, is_returning INTEGER)');const ins=db.prepare('INSERT INTO sessions VALUES (?, ?, ?, ?, ?, ?, ?, ?)');for(const row of m.sessionRows)ins.run(row.id,row.channel,row.product,row.activated,row.checkout,row.purchased,row.amount,row.returning);for(const q of m.queries)assert.ok(db.prepare(q.sql).all().length,q.id);const f=db.prepare(m.queries.find(q=>q.id==='funnel').sql).get();assert.equal(f.visitors,120);assert(f.visitors>=f.activated&&f.activated>=f.checkout&&f.checkout>=f.orders);db.close();console.log('PASS: RICE, A/B, business model, funnel, 5 real read-only SQLite queries and 120 synthetic sessions.');})();

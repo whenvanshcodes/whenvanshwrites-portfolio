@@ -1,0 +1,26 @@
+/** Pure, deterministic calculations for the portfolio's illustrative experiments. */
+export type RiceItem={id:string;name:string;reach:number;impact:number;confidence:number;effort:number};
+export const riceInitial: RiceItem[]=[
+ {id:'onboarding',name:'Simpler onboarding',reach:800,impact:2,confidence:80,effort:4},
+ {id:'reminder',name:'Booking reminders',reach:500,impact:3,confidence:90,effort:3},
+ {id:'dashboard',name:'Analytics dashboard',reach:300,impact:2,confidence:70,effort:5},
+ {id:'profile',name:'Profile customisation',reach:650,impact:1,confidence:60,effort:4}
+];
+export function riceScore(x:RiceItem){return x.reach*x.impact*x.confidence/100/Math.max(.1,x.effort);}
+export function experiment(a:number,b:number,n:number){const pa=a/100,pb=b/100,p=(pa+pb)/2,se=Math.sqrt(p*(1-p)*2/Math.max(1,n));const z=se?(pb-pa)/se:0;return {lift:a?((b-a)/a)*100:null,delta:b-a,significant:Math.abs(z)>=1.96,z,aConversions:Math.round(n*pa),bConversions:Math.round(n*pb)};}
+export function businessModel(price:number,visitors:number,conversion:number,retention:number,cac:number){const acquired=Math.round(visitors*conversion/100),revenue=acquired*price,spend=acquired*cac,retained=Math.round(acquired*retention/100);return {acquired,revenue,spend,retained,net:revenue-spend,nextRevenue:retained*price};}
+export function funnelCounts(visitors:number,activation:number,checkout:number,purchase:number){const counts=[visitors,Math.round(visitors*activation/100)];counts.push(Math.round(counts[1]*checkout/100));counts.push(Math.round(counts[2]*purchase/100));return counts;}
+export const queries=[
+ {id:'channels',name:'Acquisition by channel',sql:'SELECT channel, COUNT(*) AS visitors, SUM(purchased) AS purchases, ROUND(100.0 * SUM(purchased) / COUNT(*), 1) AS conversion_pct FROM sessions GROUP BY channel ORDER BY purchases DESC;'},
+ {id:'revenue',name:'Revenue by product',sql:'SELECT product, COUNT(*) AS orders, SUM(amount) AS revenue FROM sessions WHERE purchased = 1 GROUP BY product ORDER BY revenue DESC;'},
+ {id:'funnel',name:'Conversion funnel',sql:'SELECT COUNT(*) AS visitors, SUM(activated) AS activated, SUM(checkout) AS checkout, SUM(purchased) AS orders FROM sessions;'},
+ {id:'retention',name:'Returning customer rate',sql:'SELECT channel, ROUND(100.0 * SUM(is_returning) / COUNT(*), 1) AS returning_pct FROM sessions GROUP BY channel ORDER BY returning_pct DESC;'},
+ {id:'preview',name:'Sample sessions',sql:'SELECT id, channel, product, purchased, amount FROM sessions ORDER BY id LIMIT 8;'}
+] as const;
+export const sessionRows=Array.from({length:120},(_,i)=>{const channel=['Organic','Referral','Paid','Direct'][i%4],product=['Workshop','City walk','Game night'][(i*7)%3],activated=(i*17%100)<(62+i%4*5)?1:0,checkout=activated&&(i*23%100)<65?1:0,purchased=checkout&&(i*13%100)<73?1:0,amount=purchased?[349,499,699][(i*7)%3]:0,returning=(i*19%100)<(24+i%4*7)?1:0;return {id:i+1,channel,product,activated,checkout,purchased,amount,returning};});
+export const scenarios=[
+ {problem:'Checkout abandonment is increasing.',options:[{action:'Investigate the funnel',result:'Compare step-level conversion by device, channel and payment status. Check sample size and instrumentation.',next:'Identify the largest credible drop-off, then run a targeted experiment.'},{action:'Interview recent users',result:'Recruit users who abandoned checkout and ask them to walk through the task. Look for trust, unclear costs or usability friction.',next:'Triangulate interview themes with funnel data before changing checkout.'},{action:'Roll out a redesign immediately',result:'A full redesign creates multiple simultaneous changes and makes attribution difficult.',next:'Instead define a hypothesis, isolate one change and measure conversion plus refund rate.'}]},
+ {problem:'A startup has dozens of feature requests.',options:[{action:'Use RICE and customer segments',result:'Estimate reach, impact, confidence and effort, then compare dependencies and strategic fit.',next:'Select the smallest valuable slice and agree on acceptance criteria.'},{action:'Map the underlying workflow',result:'Separate requested solutions from the business problems users are trying to solve.',next:'Validate the opportunity with stakeholders, not just the loudest requester.'},{action:'Build the most popular feature',result:'Votes alone can overlook effort, existing workarounds and the needs of smaller segments.',next:'Check value and feasibility before committing the roadmap.'}]},
+ {problem:'A weekly operational report takes hours.',options:[{action:'Map the data and handoffs',result:'Identify inputs, sources of truth, owners, manual checks and failure points.',next:'Automate the repeatable steps with exception handling and a human review.'},{action:'Prototype a metric dashboard',result:'Define metrics with stakeholders, verify source consistency and build a narrow prototype.',next:'Compare time spent and error rates before and after the pilot.'},{action:'Automate everything now',result:'Automation can amplify unclear rules and inconsistent source records.',next:'Document business rules first; use staged delivery and audit trails.'}]}
+];
+export const roleNames={product:'Product management',data:'Data analysis',business:'Business analysis'} as const;

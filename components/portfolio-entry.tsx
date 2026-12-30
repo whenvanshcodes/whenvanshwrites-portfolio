@@ -7,6 +7,7 @@ import './portfolio-studio.css';
 import './portfolio-career.css';
 import './portfolio-cinema.css';
 import './portfolio-playground.css';
+import './portfolio-lab.css';
 type Mode='professional'|'landing'|'fun';
 type WorkProps={active:boolean;onExplore:()=>void;onChoose:()=>void};
 type VillageProps={onReady?:()=>void;onError?:()=>void;onExit:()=>void};
