@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import { notFound, permanentRedirect } from 'next/navigation';
 import { ArchiveShell } from '../../../components/archive-shell';
+import {ArchiveLinkShare} from '../../../components/archive-link-share';
 import { getPhotoSeries } from '../../../lib/public-archive';
 import { absolute, entryPath, entrySlug, findEntry, description, displayDate, dateISO, safeJsonLd } from '../../../lib/archive-seo';
 export const dynamic='force-dynamic';
@@ -12,9 +13,9 @@ export async function generateMetadata(props:Props):Promise<Metadata>{
 }
 export default async function PhotoDetail(props:Props){
   const {s,slug}=await resolve(props);const path=entryPath('photography',s);if(slug!==entrySlug(s))permanentRedirect(path);
-  return <ArchiveShell active="photography"><article className="archive-article"><a className="archive-back" href="/photography">← All photo series</a><h1>{s.title}</h1><p className="archive-meta">{s.photos.length} photographs · <time dateTime={dateISO(s.created_at)}>{displayDate(s.created_at)}</time> · Vansh Bhati</p>
+  return <ArchiveShell active="photography"><article className="archive-article archive-photo-detail"><a className="archive-back" href="/photography">← All photo series</a><header className="archive-detail-hero"><div className="archive-detail-top"><span>{s.photos.length} photographs</span><time dateTime={dateISO(s.created_at)}>{displayDate(s.created_at)}</time></div><h1>{s.title}</h1><span className="archive-detail-author">PHOTOGRAPHY BY VANSH BHATI</span></header><ArchiveLinkShare title={s.title} url={absolute(path)}/>
   {s.description&&<p className="archive-deck" style={{whiteSpace:'pre-wrap'}}>{s.description}</p>}
-  <div className="archive-photos">{s.photos.map((p,i)=><figure key={p.id}><a href={p.url}><img src={p.url} alt={p.caption||s.title+' — photograph '+(i+1)+' by Vansh Bhati'} loading={i===0?'eager':'lazy'}/></a>{p.caption&&<figcaption>{p.caption}</figcaption>}</figure>)}</div>
+  <div className="archive-photos">{s.photos.map((p,i)=><figure key={p.id}><div className="archive-frame-head"><span>FRAME {String(i+1).padStart(2,'0')}</span><a href={p.url} target="_blank" rel="noreferrer">View full image ↗</a></div><a href={p.url} target="_blank" rel="noreferrer"><img src={p.url} alt={p.caption||s.title+' — photograph '+(i+1)+' by Vansh Bhati'} loading={i===0?'eager':'lazy'}/></a><figcaption><span>{p.caption||s.title}</span><span>© VANSH BHATI</span></figcaption></figure>)}</div>
   <script type="application/ld+json" dangerouslySetInnerHTML={{__html:safeJsonLd({'@context':'https://schema.org','@type':'ImageGallery',name:s.title,description:s.description,url:absolute(path),datePublished:dateISO(s.created_at),creator:{'@type':'Person',name:'Vansh Bhati'},associatedMedia:s.photos.map(p=>({'@type':'ImageObject',contentUrl:absolute(p.url),caption:p.caption||s.title,creator:{'@type':'Person',name:'Vansh Bhati'}}))})}}/>
   <div className="archive-byline"><img src="/vansh-portrait.webp" alt="Vansh Bhati" loading="lazy"/><div><strong>Vansh Bhati</strong><div>More from <a href="/photography">the photo archive</a>.</div></div></div></article></ArchiveShell>;
 }

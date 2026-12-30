@@ -183,3 +183,5 @@
 .entry-public-links{display:flex;justify-content:center;flex-wrap:wrap;gap:8px 23px;padding:12px 0 4px;font:600 13px/1.5 "DM Sans",sans-serif}.entry-public-links a{color:inherit;text-decoration:underline;text-underline-offset:4px}.entry-public-links a:hover{color:var(--pg-cobalt)}
 
 
+
+.entry-brand-pair{display:flex;align-items:center;gap:22px;flex-wrap:wrap}.entry-brand-pair a{display:block;color:inherit;text-decoration:none}.entry-brand-pair a:focus-visible{outline:2px solid currentColor;outline-offset:4px}.folio-playground .folio-masthead .folio-wordmark{flex-shrink:0}.folio-playground .studio-creative .vb-brand{margin:3px 0!important}.folio-playground .folio-masthead{gap:20px}.folio-playground .folio-masthead nav{flex-wrap:wrap}@media(max-width:600px){.entry-brand-pair{gap:8px}.entry-brand-pair>a{display:none}.folio-playground .folio-masthead .folio-wordmark{margin:4px 0 6px}}

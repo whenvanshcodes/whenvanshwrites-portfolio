@@ -1,0 +1,20 @@
+const assert=require('node:assert/strict');
+(async()=>{
+ const {sourceLines,selectLineRange,wrapCardText,paginateRows,layoutCard,zipImages,shareFilename}=await import('../lib/writing-cards.ts');
+ assert.deepEqual(sourceLines('first\r\nsecond\rthird'),['first','second','third']);
+ assert.equal(selectLineRange('a\nb\nc\nd',2,3),'b\nc');
+ assert.equal(selectLineRange('a\nb',99,199),'b');
+ const measure=s=>Array.from(s).length;
+ assert.deepEqual(wrapCardText('abc def\n\nghi',measure,4),['abc','def','','ghi']);
+ const long='abcdefghijklmnopqrst';
+ assert.equal(wrapCardText(long,measure,3).join(''),long);
+ const hindi='लफ़्ज़';assert.equal(wrapCardText(hindi,measure,1).join(''),hindi);
+ assert.deepEqual(paginateRows(['a','b','','c','d'],2),[['a','b'],['','c'],['d']]);
+ const layout=layoutCard({font:'',measureText:s=>({width:s.length*25})},{title:'A long poem',body:Array(120).fill('one line').join('\n'),category:'Poem',domain:'example.com',selected:false});
+ assert.equal(layout.pages.flat().length,120);assert.ok(layout.pages.length>1);
+ const single=layoutCard({font:'',measureText:s=>({width:s.length*20})},{title:'A poem',body:Array(30).fill('one line').join('\n'),category:'Poem',domain:'example.com',selected:false},true);assert.equal(single.pages.length,1);assert.ok(single.height>1350);
+ assert.ok(shareFilename('मेरी कहानी',1,'jpg',true).endsWith('-02.jpg'));
+ const zip=await zipImages([{name:'one.png',blob:new Blob(['abc'])},{name:'two.jpg',blob:new Blob(['xyz'])}]);const view=new DataView(await zip.arrayBuffer());
+ assert.equal(view.getUint32(0,true),0x04034b50);assert.equal(view.getUint32(view.byteLength-22,true),0x06054b50);assert.equal(view.getUint16(view.byteLength-14,true),2);
+ console.log('Writing card selection, Unicode wrapping, pagination and ZIP tests passed.');
+})().catch(e=>{console.error(e);process.exit(1)});
