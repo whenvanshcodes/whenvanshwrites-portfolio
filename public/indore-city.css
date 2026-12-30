@@ -177,3 +177,7 @@ html.gali-playing,body.gali-playing{overflow:hidden!important;overscroll-behavio
 #gali-game .gali-simple-record{padding:10px 12px;background:#FFFFFF0B;border-radius:7px;color:#F6CE85}
 #gali-game .gali-welcome h3{margin-top:2px}#gali-game .gali-welcome>p{margin:6px 0 19px}
 #gali-game .gali-objective{min-width:165px}#gali-game .gali-objective small{color:#CCEBD2;opacity:.91}
+
+/* Cinematic art direction — a subtle optical vignette, no costly DOM blur or letterboxing. */
+#gali-game[data-visuals="cinematic"] .gali-vignette{background:radial-gradient(ellipse at 50% 43%,transparent 39%,#281b1833 84%,#11192560 100%),linear-gradient(180deg,#2b252d30,transparent 20%,transparent 78%,#181a2160)}
+#gali-game[data-visuals="cinematic"][data-night="true"] .gali-vignette{background:radial-gradient(ellipse at 50% 44%,transparent 36%,#11172b3d 85%,#080c1d77 100%),linear-gradient(180deg,#0b132b22,transparent 21%,transparent 77%,#0b102858)}

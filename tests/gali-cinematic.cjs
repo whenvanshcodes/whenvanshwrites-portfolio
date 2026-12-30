@@ -1,0 +1,24 @@
+const assert=require('node:assert/strict');
+const fs=require('node:fs');
+const vm=require('node:vm');
+vm.runInThisContext(fs.readFileSync('public/indore-city.js','utf8'));
+const g=global.IndoreCity;
+const scenery=cinematic=>[g.cityMesh(cinematic),...g.districtMeshes(cinematic).map(c=>c.mesh),g.nightMarketMesh(cinematic)];
+const triangles=meshes=>meshes.reduce((n,m)=>n+m.data.length/30+m.facades.length*2+m.foliage.length*4,0);
+const classic=scenery(false),painted=scenery(true),baseline=triangles(classic),after=triangles(painted);
+assert(after<baseline*.40,'painted scenery must remove at least 60% of environment triangles');
+const count=painted.reduce((n,m)=>n+m.facades.length,0);
+assert(count>=150,'all districts use the painted atlas');
+assert(painted.some(m=>m.foliage.length>0),'lightweight foliage is used');
+for(const m of painted){
+ assert(m.data.length%30===0&&m.data.every(Number.isFinite));
+ for(const f of m.facades){assert([0,1,2,3].includes(f.tile));assert(f.points.length===4&&f.points.flat().every(Number.isFinite));}
+ const parts=g.partitionMesh(m);assert.equal(triangles(parts),triangles([m]),'partition must not drop scenery');
+ assert.equal(parts.reduce((n,p)=>n+p.facades.length,0),m.facades.length);
+ assert.equal(parts.reduce((n,p)=>n+p.foliage.length,0),m.foliage.length);
+}
+const atlas=fs.readFileSync('public/gali-assets/indore-facades.webp');
+assert.equal(atlas.toString('ascii',0,4),'RIFF');assert.equal(atlas.toString('ascii',8,12),'WEBP');assert(atlas.length<350*1024,'compact shared atlas');
+const renderer=fs.readFileSync('lib/indore-renderer.js','utf8');
+assert.match(renderer,/quadGeometry/);assert.match(renderer,/buildSigns/);assert.match(renderer,/facadeAtlas/);
+console.log('PASS cinematic scenery: '+baseline.toLocaleString()+' → '+after.toLocaleString()+' triangles ('+Math.round(100*(1-after/baseline))+'% fewer), '+count+' facade planes, '+Math.round(atlas.length/1024)+' KiB atlas, partition integrity.');
