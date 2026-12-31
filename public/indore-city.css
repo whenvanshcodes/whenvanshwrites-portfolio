@@ -249,3 +249,6 @@ html.gali-playing,body.gali-playing{overflow:hidden!important;overscroll-behavio
 #gali-game #gali-reticle[data-hit=true]{color:#9ef6ac}
 #gali-game .gali-weapon-controls [hidden],#gali-game #gali-reticle[hidden]{display:none!important}
 @media(max-width:700px),(pointer:coarse){#gali-game .gali-weapon-controls{max-width:150px}#gali-game .gali-weapon-buttons button{font-size:9px;padding:6px 7px;min-height:30px}#gali-game #gali-weapon{font-size:9px;padding:5px 6px}}
+
+#gali-game #gali-fire,#gali-game #gali-aim{touch-action:none}
+#gali-game #gali-reticle[data-hit=true]{color:#ffda7c}

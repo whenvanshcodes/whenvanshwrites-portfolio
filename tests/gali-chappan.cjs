@@ -13,7 +13,12 @@ assert(g.inArcade(p));assert.equal(g.arcadeHit(p,0),1);assert.equal(g.arcadeHit(
 assert.equal(g.arcadeHit(p,0,g.arcadeTargets.map((t,i)=>({...t,until:i===1?123:0}))),-1,'knocked-down target cannot score again');
 assert.equal(g.arcadeHit({...p,vehicle:'scooter'},0),-1);assert.equal(g.arcadeHit(g.spawn(),0),-1);assert.equal(g.arcadeHit({x:84.3,z:-8,vehicle:'walk'},0),-1);
 assert(!g.drivableAt(p.x,p.z,1.06));
-assert(g.weapons.length===2&&g.weapons.every(w=>w.cooldown>0&&w.capacity>0));
+assert(g.weapons.length===2&&g.weapons[0].automatic&&g.weapons.every(w=>w.cooldown>0&&w.capacity>0));
+assert.deepEqual(g.arenaHit(p,0,0,g.arenaRivals,g.arcadeTargets),{kind:'rival',index:1});
+assert.equal(g.arenaHit(p,0,.45,g.arenaRivals,g.arcadeTargets),null,'vertical aiming matters');
+assert.equal(g.arenaHit({...p,vehicle:'car'},0,0,g.arenaRivals,g.arcadeTargets),null);
+assert.equal(g.arenaHit(g.spawn(),0,0,g.arenaRivals,g.arcadeTargets),null);
+assert(g.arenaRivalMesh().data.every(Number.isFinite));
 for(let i=0;i<g.weapons.length;i++)assert(g.blasterMesh(i).data.length>0&&g.blasterMesh(i).data.every(Number.isFinite));
 for(const active of [true,false])assert(g.arcadeTargetMesh(active).data.every(Number.isFinite));
 const scene=g.districtMeshes(true).find(c=>c.x===75&&c.z===-22).mesh;
@@ -28,26 +33,37 @@ const ctx=new Proxy({},{get:(o,k)=>o[k]??(()=>{}),set:(o,k,v)=>(o[k]=v,true)});
 function node(id){if(!nodes.has(id))nodes.set(id,{id,width:142,height:142,clientWidth:900,clientHeight:600,dataset:{},style:{},hidden:false,textContent:'',getContext:()=>ctx,closest:()=>node('parent'),focus(){},addEventListener(k,f){handlers.set(id+':'+k,f);},removeEventListener(k){handlers.delete(id+':'+k);}});return nodes.get(id);}
 let pending=null,clock=1,seq=0;
 global.window={matchMedia:()=>({matches:false}),addEventListener(k,f){handlers.set('window:'+k,f);},removeEventListener(k){handlers.delete('window:'+k);}};
-global.document={hidden:false,activeElement:null,addEventListener(){},removeEventListener(){}};
+global.document={hidden:false,activeElement:null,pointerLockElement:null,addEventListener(k,f){handlers.set('document:'+k,f);},removeEventListener(k){handlers.delete('document:'+k);},exitPointerLock(){this.pointerLockElement=null;handlers.get('document:pointerlockchange')?.();}};
 global.localStorage={getItem:()=>null,setItem(){}};
 global.devicePixelRatio=1;global.requestAnimationFrame=f=>{pending=f;return ++seq;};global.cancelAnimationFrame=()=>{pending=null;};
 global.IndoreRender={createRenderer:()=>({cinematic:true,hasPhotoHorizon:true,makeSign(){},upload:m=>({n:m.data.length}),draw(m,...v){assert(m&&v.every(Number.isFinite));},begin(){},end(){},dispose(){}})};
 const game=g.mount({dataset:{},querySelector:s=>node(s.slice(1)),querySelectorAll:()=>[]},{onNotice:s=>notices.push(s)});
 const realNow=Date.now;Date.now=()=>200000+clock;
 function run(n=1){for(let i=0;i<n;i++){assert(pending);let fn=pending;pending=null;clock+=100;fn(clock);}}
+function mouse(name,event={}){handlers.get('gali-canvas:'+name)({pointerType:'mouse',button:0,pointerId:1,clientX:450,clientY:300,preventDefault(){},...event});}
 function key(k,up=false){handlers.get('window:'+(up?'keyup':'keydown'))({key:k,preventDefault(){}});}
 function walk(k,condition,limit){key(k);for(let i=0;i<limit&&condition(game.state());i++)run();key(k,true);run(3);}
 try{
- run(2);assert.match(node('gali-weapon').textContent,/Pulse pistol · Equipped/);
- key('g');run();assert(node('gali-fire').hidden);
- key('q');run();assert(notices.some(s=>s.includes('GALI Arcade')));
+ run(2);assert.match(node('gali-weapon').textContent,/GALI rifle · Equipped/);
+ mouse('pointerdown');mouse('pointerup');key('g');run();assert(node('gali-fire').hidden);
+ key('q');run();assert(notices.some(s=>s.includes('GALI Arena')));
  walk('s',p=>p.z<71.7,255);walk('a',p=>p.x>-10.55,28);
- const at=game.state();assert(g.inArcade({...at,vehicle:'walk'}),'accessible arcade: '+JSON.stringify(at));
+ const at=game.state();assert(g.inArcade({...at,vehicle:'walk'}),'accessible arena: '+JSON.stringify(at));
  key('q');run(2);assert(!node('gali-fire').hidden,'aim mode enabled');
- assert.match(node('gali-weapon').textContent,/8\/8/);
- key('g');run(1);assert.match(node('gali-weapon').textContent,/7\/8 · Hits 1/);
- key('x');run();assert.match(node('gali-weapon').textContent,/8\/8/);
- key('2');run();assert.match(node('gali-weapon').textContent,/Foam repeater · 16\/16/);
- walk('s',p=>p.z<77,30);run();assert(node('gali-fire').hidden,'cannot fire outside arcade');key('g');run();assert.match(node('gali-weapon').textContent,/Equipped/);
- console.log('PASS controller: default blaster, walk to practice area, aim, score a target, reload, switch and suppress firing outside the practice area.');
+ assert.match(node('gali-weapon').textContent,/24\/24/);
+ const rival=g.rivalPose(g.arenaRivals[1],(clock-101)/1000),yaw=Math.atan2(rival.x-at.x,at.z-rival.z);
+ mouse('pointermove',{movementX:yaw/.0028,movementY:0});run();
+ // Browser pointer-lock acquisition, automatic fire while pressed, and release.
+ node('gali-canvas').requestPointerLock=()=>{document.pointerLockElement=node('gali-canvas');handlers.get('document:pointerlockchange')();return Promise.resolve();};
+ mouse('pointerdown');run(6);assert.equal(document.pointerLockElement,node('gali-canvas'));
+ const weapon=node('gali-weapon').textContent;
+ assert.match(weapon,/GALI rifle · (?:1[0-9]|2[0-2])\/24/);
+ assert.match(weapon,/1 KOs/,'aligned original opponent defeated');
+ mouse('pointerup');run(6);assert.equal(node('gali-weapon').textContent,weapon,'release stops automatic fire');
+ key('r');run();assert.match(node('gali-weapon').textContent,/24\/24/);
+ key('2');run();assert.match(node('gali-weapon').textContent,/Pulse pistol · 8\/8/);
+ document.exitPointerLock();run();assert(node('gali-reticle').hidden,'pointer lock loss exits aim');
+ walk('s',p=>p.z<77,30);run();assert(node('gali-fire').hidden,'cannot fire outside arena');mouse('pointerdown');mouse('pointerup');key('g');run();assert.match(node('gali-weapon').textContent,/Equipped/);
+ console.log('PASS controller: rifle pre-equipped, mouse look and pointer-lock acquisition, hold/release automatic fire, simulated opponent elimination, reload, switch and firing isolated to arena.');
+
 }finally{game.dispose();Date.now=realNow;}
