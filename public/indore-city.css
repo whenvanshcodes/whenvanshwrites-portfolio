@@ -285,3 +285,8 @@ html.gali-playing,body.gali-playing{overflow:hidden!important;overscroll-behavio
 #gali-game[data-riding=car] .gali-walk-label,#gali-game[data-riding=scooter] .gali-walk-label{display:none}
 #gali-game[data-riding=car] .gali-drive-label,#gali-game[data-riding=scooter] .gali-drive-label{display:inline}
 @media(max-width:700px),(pointer:coarse){#gali-game #gali-weapon-photo{width:min(81vw,560px);right:-7%;bottom:-1%;max-height:55%}#gali-game #gali-police{font-size:9px;padding:6px 8px;max-width:90vw;white-space:normal;text-align:center}}
+
+/* Living-city HUD: restrained and screen-sized. */
+#gali-game #gali-event{position:absolute;top:calc(50% - 105px);left:50%;transform:translateX(-50%);z-index:2;background:#17353de8;border:1px solid #ffd58b44;border-radius:5px;color:#ffe9b8;padding:5px 10px;letter-spacing:.045em;text-transform:uppercase;font-weight:750;font-size:10px;pointer-events:none;white-space:nowrap}
+#gali-game .gali-pedals [data-city-key="crouch"]{font-size:11px}
+@media(max-width:700px),(pointer:coarse){#gali-game #gali-event{top:calc(50% - 96px);font-size:9px;padding:4px 7px}#gali-game .gali-pedals{flex-wrap:wrap;justify-content:flex-end;max-width:172px}}

@@ -29,7 +29,7 @@ const social=Array.from({length:2},()=>({lobbies:[],starts:[],remote:[],reaction
 const socialCb=i=>({onLobby:l=>social[i].lobbies.push(l),onStart:r=>social[i].starts.push(r),onRemote:(id,s)=>social[i].remote.push({id,s}),onLeave(){},onError:s=>social[i].errors.push(s)});
 const socialCode=api.newRoomCode(),socialHost=await api.connectRaceRoom(socialCode,true,socialCb(0)),socialGuest=await api.connectRaceRoom(socialCode,false,socialCb(1));await new Promise(r=>setTimeout(r,5));
 await socialHost.start(1,'scooter',true);assert(social.every(r=>r.starts[0].cruise===true&&r.starts[0].course==='scooter'));assert.equal(social[0].starts[0].id,social[1].starts[0].id);
-socialGuest.sendState({raceId:social[1].starts[0].id,x:65,z:-55,yaw:0,speed:2,lap:0,gate:0,finish:0});assert.equal(social[0].remote.length,1);
+socialGuest.sendState({raceId:social[1].starts[0].id,x:65,z:-55,yaw:0,speed:2,lap:0,gate:0,finish:0,vehicle:'walk',crouch:.75,jumpY:.4});assert.equal(social[0].remote.length,1);assert.equal(social[0].remote[0].s.vehicle,'walk');assert.equal(social[0].remote[0].s.crouch,.75);assert.equal(social[0].remote[0].s.jumpY,.4);
 socialGuest.close();socialHost.close();
 console.log('PASS 3-client mocked Realtime: room presence, shared scooter course, synchronized start/roster, player states, reactions and close; direct no-timer group cruise. Render pixel budget and ranking validated.');
 })().catch(e=>{console.error(e);process.exitCode=1;});

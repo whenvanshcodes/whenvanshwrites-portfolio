@@ -102,5 +102,9 @@ try{
  assert(notices.some(s=>s.includes('Poha Gali')));
  game.setMusic(false);game.setMusic(true);key('c');run(2);key('c',true);
  assert(g.inPoha(game.state()));
+ key('f');run(2);key('f',true);assert.equal(game.state().vehicle,'walk');
+ key('a');run(4);key('a',true);run(2);key('w');for(let i=0;i<18&&game.state().x< -56.5;i++)run();key('w',true);run(2);
+ key('e');run(2);key('e',true);assert(game.tasteFood('food-poha-2'),'actual food counter serves the nearby walking player: '+JSON.stringify(game.state())+' prompt: '+node('gali-interact').textContent);
+ assert.equal(game.gameProgress().foodTasted,1);assert(JSON.parse(saved.get('gali-progress-v4')).tasted.includes('food-poha-2'));
  console.log('PASS: playable scooter spawn, HUD, movement, horn action, coin persistence and restart');
 }finally{game.dispose();}

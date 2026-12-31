@@ -48,3 +48,8 @@ No models, textures, characters, or interface elements were taken from Gali Gali
 - Original GALI fictional carbine with natural two-handed first-person pose, generated with ImageGen, alpha-cropped and resized to 960-pixel WebP. The game overlays it only when aiming that equipment; lower-ready third-person posing and the other equipment use original game geometry.
 - Five original fictional police patrol characters in handmade, generic khaki uniform meshes. They patrol existing walking routes and give non-combat safety warnings when nearby. No actual police insignia, name or likeness is reproduced.
 - Edge-triggered Space jump while walking and unchanged Space brake while driving, plus touch-control labels and independent crowd simulation time.
+
+## GALI 14 — Living city
+- Reuses original resident rigs, street geometry and festival meshes. Adds original lightweight crate, carton, bin, puddle and neighbourhood event geometry using the existing mesh renderer; no additional textures, music, or third-party assets.
+- Thirty complimentary fictional food counter interactions with original Indori-style text and optional browser Hindi speech. Crowd reactions and time-limited fictional, non-combat arcade patrol encounters share existing lightweight movement and collision helpers.
+- Room-code free roam now includes walking, jumping, crouching and switching vehicles; city events, food diary, weather and props are local to each player's simulation.

@@ -11,7 +11,7 @@ assert(game.streetLifeActors().length>=30,'street-life population expanded');
 for(let i=1;i<game.countryRoad.length;i++){const a=game.countryRoad[i-1],b=game.countryRoad[i];for(let t=0;t<=1;t+=.025){assert(game.clearAt(a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t,1.6),'Gulawat scenic lane remains traversable');}}
 for(const p of game.destinations){assert(Number.isFinite(p.doorX)&&Number.isFinite(p.doorZ));assert(game.clearAt(p.doorX,p.doorZ,.54),p.id+' must be reachable on foot');}
 for(const n of game.characters)assert(n.line&&n.voice&&n.reply&&!n.quest);
-for(const id of Object.keys(game.snacks))assert(game.characters.some(n=>n.id===id));
+for(const id of Object.keys(game.snacks))assert(game.destinations.some(n=>n.id===id&&(n.kind==='npc'||n.kind==='shop')));
 const cleaned=[];assert.equal(game.nearestLitter(game.spawn(),cleaned).id,'clean1');
 assert(!game.collectLitter(game.spawn(),cleaned,'clean1'),'out of range');
 for(const item of [...game.litter].reverse()){const here={...game.spawn(),x:item.x,z:item.z};assert(!game.collectLitter({...here,vehicle:'car'},cleaned,item.id),'must clean on foot');assert(game.collectLitter(here,cleaned,item.id),'can collect in any order');assert(!game.collectLitter(here,cleaned,item.id),'cannot collect twice');}

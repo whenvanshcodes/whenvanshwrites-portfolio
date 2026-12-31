@@ -75,7 +75,7 @@ try{
  for(let i=0;i<5;i++)mouse('pointermove',{movementX:-100,movementY:0});
  run();mouse('pointerdown');mouse('pointerup');run();
  assert.match(node('gali-weapon').textContent,/1 NPC defeats/,'fictional city character defeated');
- assert(notices.some(s=>s.includes('NPC defeated')));assert(!node('gali-police').hidden,'nearby original patrol reacts to disturbance');
+ assert(notices.some(s=>s.includes('NPC defeated')));assert(!node('gali-police').hidden,'nearby original patrol reacts to disturbance');assert.equal(game.state().policeLevel,1);
  key('x');run();assert.match(node('gali-weapon').textContent,/24\/24/);
  game.reset();run();
  walk('s',p=>p.z<71.7,255);walk('a',p=>p.x>-10.55,28);

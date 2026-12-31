@@ -1,6 +1,6 @@
 import { createClient } from '@supabase/supabase-js';
 
-export type RaceSnapshot = {raceId:string;x:number;z:number;yaw:number;speed:number;lap:number;gate:number;finish:number};
+export type RaceSnapshot = {raceId:string;x:number;z:number;yaw:number;speed:number;lap:number;gate:number;finish:number;vehicle?:'walk'|'scooter'|'auto'|'car'|'sport';jumpY?:number;crouch?:number};
 export type Racer = {id:string;role:'host'|'guest';joinedAt:number};
 export type RaceCourse = 'rajwada'|'scooter';
 export type RaceStart = {id:string;startAt:number;mode:'online';index:number;laps:number;course:RaceCourse;size:number;cruise?:boolean};
@@ -16,7 +16,7 @@ const numberIn=(n:unknown,min:number,max:number):n is number=>typeof n==='number
 function validSnapshot(s:unknown):s is RaceSnapshot {
   if(!s||typeof s!=='object')return false;
   const v=s as RaceSnapshot;
-  return validId(v.raceId)&&numberIn(v.x,-100,100)&&numberIn(v.z,-96,96)&&numberIn(v.yaw,-30,30)&&numberIn(v.speed,-50,50)&&numberIn(v.lap,0,3)&&Number.isInteger(v.lap)&&numberIn(v.gate,0,24)&&Number.isInteger(v.gate)&&numberIn(v.finish,0,3600000);
+  return validId(v.raceId)&&numberIn(v.x,-100,100)&&numberIn(v.z,-96,96)&&numberIn(v.yaw,-30,30)&&numberIn(v.speed,-50,50)&&numberIn(v.lap,0,3)&&Number.isInteger(v.lap)&&numberIn(v.gate,0,24)&&Number.isInteger(v.gate)&&numberIn(v.finish,0,3600000)&&(v.vehicle===undefined||['walk','scooter','auto','car','sport'].includes(v.vehicle))&&(v.jumpY===undefined||numberIn(v.jumpY,0,1))&&(v.crouch===undefined||numberIn(v.crouch,0,1));
 }
 export type RaceRoom={start:(laps:number,course:RaceCourse,cruise?:boolean)=>Promise<void>;sendState:(s:RaceSnapshot)=>void;react:(message:RaceReaction)=>void;close:()=>void};
 export async function connectRaceRoom(codeInput:string,host:boolean,callbacks:Callbacks):Promise<RaceRoom>{
