@@ -1,0 +1,23 @@
+const assert=require('node:assert/strict'),fs=require('node:fs'),vm=require('node:vm');
+vm.runInThisContext(fs.readFileSync('public/indore-city.js','utf8'));
+const g=global.IndoreCity,meshes=[g.cityMesh(true,true),...g.districtMeshes(true).map(d=>d.mesh)];
+const water=meshes.flatMap(m=>m.ground).filter(q=>q.tile==='water');
+assert.equal(water.length,g.nala.spans.length,'one continuous water surface per river span');
+for(const q of water){assert(q.points.every(p=>Math.abs(p[0]-g.nala.x)<g.nala.w/2&&p[1]>.10&&p[1]<.18));}
+const foliage=meshes.flatMap(m=>m.foliage);
+assert(foliage.some(t=>t.tile===3&&t.w<1),'flowering balcony planters have explicit art tile');
+const facade=meshes.flatMap(m=>m.facades).filter(f=>f.tile>=16&&f.tile<=19);
+assert(facade.length>35,'the new 2×2 facade atlas is visible across the map');
+const assets=['indore-horizon.webp','indore-quarter-facades.webp'].map(n=>fs.readFileSync('public/gali-assets/'+n));
+for(const b of assets)assert.equal(b.toString('ascii',8,12),'WEBP');
+assert(assets[0][20]&16,'matte sky is transparent');
+assert(assets.reduce((n,a)=>n+a.length,0)<920*1024,'replacement atlases fit the old download budget');
+const r=fs.readFileSync('lib/indore-renderer.js','utf8'),ui=fs.readFileSync('components/indore-game.tsx','utf8');
+assert.match(r,/waterSurface\(groundMats.water,false\)/);
+assert.match(r,/galiWindWeight/);
+assert.match(r,/distantMist/);
+assert.match(r,/cloudField\(cp\)/);
+assert.match(r,/const dream=\.64/);
+assert.match(r,/windStrength.value=reduced\?0/);
+assert.doesNotMatch(ui,/LookPicker|Somewhere in a Dream.*Malwa Memories/);
+console.log('PASS GALI 18: '+water.length+' river span surfaces, '+facade.length+' painted facade planes, '+Math.round(assets.reduce((n,a)=>n+a.length,0)/1024)+' KiB replacement art, animated foliage, single visual direction.');

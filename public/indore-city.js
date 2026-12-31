@@ -290,7 +290,7 @@
   function cricketShot(value){return value>=.66&&value<=.86?6:value>=.51&&value<=.95?2:0;}
   function cityPeriod(time,now,clock){
     if(['morning','day','evening','night'].includes(time))return time;
-    const hour=time==='local'?((now/3600000+5.5)%24+24)%24:(8+clock/600*24)%24;
+    const hour=time==='local'?((now/3600000+5.5)%24+24)%24:(7+clock/600*24)%24;
     return hour>=5.5&&hour<10?'morning':hour>=10&&hour<17?'day':hour>=17&&hour<20?'evening':'night';
   }
   function cityEventAt(time,env={}){
@@ -466,7 +466,7 @@
     // Photo textures ride directly on the world surface; UVs repeat in metres, not screen space.
     groundQuad(points,tile,metres){if(this.cinematic)this.ground.push({points:points.map(v=>this.transf(v)),tile,metres});}
     groundRect(x,y,z,w,d,tile,metres){this.groundQuad([[x-w/2,y,z-d/2],[x-w/2,y,z+d/2],[x+w/2,y,z+d/2],[x+w/2,y,z-d/2]],tile,metres);}
-    crown(x,y,z,w,h){this.foliage.push({center:this.transf([x,y,z]),w,h});}
+    crown(x,y,z,w,h,tile){this.foliage.push({center:this.transf([x,y,z]),w,h,tile});}
     group(x,z,yaw,fn){const prev=[this.tx,this.tz,this.angle];this.tx=x;this.tz=z;this.angle=yaw;fn();[this.tx,this.tz,this.angle]=prev;}
     transf(v){const c=Math.cos(this.angle),s=Math.sin(this.angle);return [v[0]*c+v[2]*s+this.tx,v[1],-v[0]*s+v[2]*c+this.tz];}
     tri(a,b,c,color,glow=0){
@@ -630,6 +630,7 @@
     const choice=Math.abs(Math.round(m.tx*3+m.tz*5))%4;
     if(tile===6&&Math.abs(m.tx)<100&&Math.abs(m.tz)<96)tile=19;
     else if((tile===1||tile===3||tile===4)&&m.tz<-42&&m.tx<25&&Math.abs(m.tx)<100&&h<10)tile=16+choice%2;
+    else if((tile===1||tile===3||tile===4)&&h<8.2&&Math.abs(m.tx)<100&&Math.abs(m.tz)<96&&choice===0)tile=16;
     else if(tile===1||tile===3){if(choice<3)tile=choice===0?8:choice===1?9:10;}else if(tile===2&&choice!==0)tile=11;
     m.box(0,.04,0,w,h,d,col);paintedWalls(m,w,d,h-.20,tile,facadeTints[Math.abs(Math.round(m.tx+m.tz))%facadeTints.length]);
     m.box(0,h+.04,0,w+.30,.25,d+.30,'#b49a80');
@@ -640,6 +641,8 @@
       m.box(0,h*.49,d/2+.13,w*.67,.095,.32,'#876b52');
       m.box(0,h*.94,d/2+.13,w*.92,.10,.29,'#aa9380');
       for(const x of [-w*.43,w*.43])m.box(x,.24,d/2+.04,.065,h*.91,.10,'#ad9583');
+      // Small flowering balcony planters add an actual 3D layer above the painted shopfronts.
+      if(h>4.8&&w>3.6){for(const side of [-1,1]){const x=side*w*.22,y=h*.49+.14,z=d/2+.24;m.box(x,y,z,.50,.24,.30,'#a56b56');m.crown(x,y+.24,z,.66,.62,3);}}
     }
     if(h>6){
       const seed=Math.abs(Math.round(m.tx*7+m.tz*13));
@@ -960,7 +963,8 @@
       const d=b-a,z=(a+b)/2;
       m.box(x,.027,z,nala.w,.055,d,'#435D56');
       m.box(x,.084,z,nala.w-.62,.022,d-.03,'#536F66');
-      for(let q=a+.35;q<b-.18;q+=.55){
+      if(m.cinematic)m.groundRect(x,.114,z,nala.w-.64,d-.05,'water',2.2);
+      if(!m.cinematic)for(let q=a+.35;q<b-.18;q+=.55){
         const shift=(rng()-.5)*2.5,len=.2+rng()*.7;
         if(m.cinematic)m.quad([x+shift-len/2,.11,q-.018],[x+shift-len/2,.11,q+.018],[x+shift+len/2,.11,q+.018],[x+shift+len/2,.11,q-.018],rng()>.5?'#759085':'#4D685C');else m.box(x+shift,.109,q,len,.004,.035,rng()>.5?'#759085':'#4D685C');
       }
@@ -1162,7 +1166,12 @@
       for(const z of [69.6,70.8])for(let x=85.7;x<88.1;x+=.55)m.cylinder(x,.27,z,.035,.52,'#886C4B',7);
       for(const z of [69.6,70.8])m.box(86.9,.78,z,2.5,.055,.055,'#967753');
       m.ellipsoid(78,.19,68,.75,.18,1.58,'#936F44',0,14,5);m.ellipsoid(78,.29,68,.54,.10,1.35,'#4F5042',0,12,4);m.box(78,.38,68,.9,.06,.23,'#BA9667');
-      for(let i=0;i<23;i++){const a=rnd()*TAU,r=Math.sqrt(rnd())*.82,x=81+Math.cos(a)*r*6.5,z=69.5+Math.sin(a)*r*6.6;m.cylinder(x,.185,z,.39,.035,'#72935b',8,.39);m.ellipsoid(x,.39,z,.23,.22,.23,i%3?'#e6a1ae':'#f0e6ce',0,8,5);}
+      for(let i=0;i<23;i++){const a=rnd()*TAU,r=Math.sqrt(rnd())*.82,x=81+Math.cos(a)*r*6.5,z=69.5+Math.sin(a)*r*6.6;
+        m.cylinder(x,.185,z,.39,.035,'#72935b',8,.39);
+        // Layered, pointed lotus petals replace the previous spherical flowers.
+        if(cinematic){for(let j=0;j<8;j++){const q=a+j*TAU/8,dx=Math.cos(q),dz=Math.sin(q),sx=-dz*.095,sz=dx*.095,base=[x,.25,z],tip=[x+dx*.30,.40+(j%2)*.035,z+dz*.30],edge=[x+dx*.15+sx,.31,z+dz*.15+sz],other=[x+dx*.15-sx,.31,z+dz*.15-sz];m.tri(base,edge,tip,i%3?'#efafc0':'#fff0dc');m.tri(base,tip,other,i%3?'#cf7f9d':'#ead0b4');}m.cylinder(x,.27,z,.064,.095,'#e9c26d',7,.048);}
+        else m.ellipsoid(x,.39,z,.23,.22,.23,i%3?'#e6a1ae':'#f0e6ce',0,8,5);
+      }
       for(const [x,z] of [[61,59],[86,51],[91,83],[61,81],[93,65],[55,70]])tree(m,x,z,1.2);
       m.group(87,72,PI/2,()=>{m.box(0,.15,-1,5,.35,3.2,'#c4ad82');for(let x=-2;x<=2;x+=.8)m.box(x,.50,-2.37,.08,.7,.08,'#986a48');m.box(0,1.20,-2.37,4.4,.1,.13,'#986a48');});
       for(let i=0;i<12;i++)m.ellipsoid(56+i*4,.31,92,1.3,.6,.65,'#78994f',0,8,4);
@@ -1644,7 +1653,7 @@
     gl.enable(gl.DEPTH_TEST);gl.depthFunc(gl.LEQUAL);const buffers=[];
     function upload(m){const b=gl.createBuffer();buffers.push(b);gl.bindBuffer(gl.ARRAY_BUFFER,b);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(m.data),gl.STATIC_DRAW);return {buffer:b,count:m.data.length/10};}
     function draw(m,x=0,y=0,z=0,yaw=0,pitch=0){gl.bindBuffer(gl.ARRAY_BUFFER,m.buffer);const sizes=[3,3,3,1],offsets=[0,12,24,36];for(let i=0;i<4;i++){gl.enableVertexAttribArray(attr[i]);gl.vertexAttribPointer(attr[i],sizes[i],gl.FLOAT,false,40,offsets[i]);}gl.uniform3f(u.uTranslate,x,y,z);gl.uniform2f(u.uRot,Math.cos(yaw),Math.sin(yaw));gl.uniform2f(u.uPitch,Math.cos(pitch),Math.sin(pitch));gl.drawArrays(gl.TRIANGLES,0,m.count);}
-    function begin(vp,eye,night,wet,_look,_fov,_quality,_light,style){gl.useProgram(program);const day=style==='dream'?[.79,.77,.91]:[.65,.76,.80],dark=style==='dream'?[.16,.16,.29]:[.11,.17,.27],sky=day.map((v,i)=>lerp(v,dark[i],night)).map((v,i)=>wet?lerp(v,[.39,.48,.52][i],.44):v);gl.viewport(0,0,canvas.width,canvas.height);gl.clearColor(...sky,1);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);gl.uniformMatrix4fv(u.uVP,false,vp);gl.uniform3fv(u.uEye,eye);gl.uniform3fv(u.uSky,sky);gl.uniform1f(u.uNight,night);gl.uniform1f(u.uFog,wet?1:.72);}
+    function begin(vp,eye,night,wet,_look,_fov,_quality,_light,style){gl.useProgram(program);const day=[.74,.78,.86],dark=[.14,.16,.28],sky=day.map((v,i)=>lerp(v,dark[i],night)).map((v,i)=>wet?lerp(v,[.39,.48,.52][i],.44):v);gl.viewport(0,0,canvas.width,canvas.height);gl.clearColor(...sky,1);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);gl.uniformMatrix4fv(u.uVP,false,vp);gl.uniform3fv(u.uEye,eye);gl.uniform3fv(u.uSky,sky);gl.uniform1f(u.uNight,night);gl.uniform1f(u.uFog,wet?1:.72);}
     return {gl,upload,draw,begin,dispose(){for(const b of buffers)gl.deleteBuffer(b);gl.deleteProgram(program);}};
   }
 
@@ -1736,7 +1745,7 @@
     return {eye,look,heading,fov:zoom};
   }
   function cityLight(time,now,sim=0){
-    const hour=time==='auto'?(8+sim/600*24)%24:((now/3600000+5.5)%24+24)%24;
+    const hour=time==='auto'?(7+sim/600*24)%24:((now/3600000+5.5)%24+24)%24;
     if(time==='day')return {night:0,gold:0,dawn:0};
     if(time==='night')return {night:1,gold:0,dawn:0};
     if(time==='evening')return {night:.16,gold:1,dawn:0};
@@ -1801,8 +1810,6 @@
   function validatedGhosts(value){
     const result={};for(const key of ['rajwada:1','scooter:1']){const g=value?.[key];if(g&&Number.isFinite(g.time)&&g.time>0&&validRideTrace(g.trace)&&g.trace[g.trace.length-1].t<=g.time+250)result[key]=g;}return result;
   }
-  function normalizeLook(value){return value==='dream'?'dream':'malwa';}
-  function savedLook(){try{return normalizeLook(localStorage.getItem('gali-look-v1'));}catch{return 'malwa';}}
   function readSaved(){try{const v=JSON.parse(localStorage.getItem('gali-progress-v4')||'{}');return {coins:Number.isFinite(v.coins)?Math.max(0,v.coins):0,passport:Array.isArray(v.passport)?[...new Set(v.passport.filter(id=>cityPassport.some(p=>p.id===id)))]:[],deliveries:Number.isFinite(v.deliveries)?clamp(Math.floor(v.deliveries),0,999999):0,autoTrips:Number.isFinite(v.autoTrips)?clamp(Math.floor(v.autoTrips),0,999999):0,cricketBest:Number.isFinite(v.cricketBest)?clamp(v.cricketBest,0,36):0,coinBest:v.coinCourseVersion===2&&Number.isFinite(v.coinBest)&&v.coinBest>0?v.coinBest:null,coinCourseVersion:2,tasted:Array.isArray(v.tasted)?[...new Set(v.tasted.filter(id=>typeof id==='string'&&snacks[id]))]:[],done:Array.isArray(v.done)?v.done:[],words:Array.isArray(v.words)?v.words:[],records:v.records&&typeof v.records==='object'?v.records:{},ghosts:validatedGhosts(v.ghosts),cleaned:[...new Set(Array.isArray(v.cleaned)?v.cleaned.filter(id=>litter.some(p=>p.id===id)):[])]};}catch{return {coins:0,passport:[],deliveries:0,autoTrips:0,cricketBest:0,coinBest:null,coinCourseVersion:2,tasted:[],done:[],words:[],records:{},ghosts:{},cleaned:[]};}}
   const controlKeys={w:'up',arrowup:'up',s:'down',arrowdown:'down',a:'left',arrowleft:'left',d:'right',arrowright:'right',' ':'brake',shift:'boost',z:'crouch'};
   function mount(host,hooks={}){
@@ -1993,7 +2000,7 @@
     const weaponModels=weapons.map((_,i)=>r.upload(blasterMesh(i))),targetModels=[r.upload(arcadeTargetMesh(true)),r.upload(arcadeTargetMesh(false))],rivalModel=r.upload(arenaRivalMesh()),arcadeFx={flash:r.upload(arcadeFxMesh('flash')),bolt:r.upload(arcadeFxMesh('bolt')),spark:r.upload(arcadeFxMesh('spark'))};
     const audio=gameAudio(),reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     let mountBlend=null,replay=null;
-    let vehicleChoice='car',paint=0,plateText='',outfit=0,player=spawn(),parked=initialParking(),keys=new Set(),touch=new Set(),cameraYaw=0,pitch=.25,orbit=0,cam=null,race=null,bots=[],remotes=new Map(),last=0,sim=0,raf=0,paused=false,disposed=false,drag=null,lastBroadcast=0,lastHud=0,lastCount=null,waypoint='',dirty=true,found=new Set(),save=readSaved(),cleanAssist=false,soundEnabled=false,env={time:'auto',weather:'clear',festival:false,festivalTheme:'rangpanchami',radio:false,quality:'auto',look:savedLook()},lastVoice=-20,photoRequested=false,pauseAt=0,talking=null,voicePlayer=null,lastOrbit=0,lastImpact=-1000,frameMs=16.7,qualityScale=1,frames=0,intro=null,lastPedestrianNotice=-1000;
+    let vehicleChoice='car',paint=0,plateText='',outfit=0,player=spawn(),parked=initialParking(),keys=new Set(),touch=new Set(),cameraYaw=0,pitch=.25,orbit=0,cam=null,race=null,bots=[],remotes=new Map(),last=0,sim=0,raf=0,paused=false,disposed=false,drag=null,lastBroadcast=0,lastHud=0,lastCount=null,waypoint='',dirty=true,found=new Set(),save=readSaved(),cleanAssist=false,soundEnabled=false,env={time:'auto',weather:'clear',festival:false,festivalTheme:'rangpanchami',radio:false,quality:'auto'},lastVoice=-20,photoRequested=false,pauseAt=0,talking=null,voicePlayer=null,lastOrbit=0,lastImpact=-1000,frameMs=16.7,qualityScale=1,frames=0,intro=null,lastPedestrianNotice=-1000;
     let cityTags=0,lastTagNotice=-Infinity,weaponIndex=0,armed=true,ammo=weapons.map(w=>w.capacity),aiming=false,aimPitch=0,triggerHeld=false,mouseLocked=false,lockPending=false,intentionalUnlock=false,screenRecoil=0,visualShots=[],score=0,eliminations=0,lastShot=-Infinity,flashUntil=0,lastDry=-Infinity,targets=arcadeTargets.map(t=>({...t,until:0})),rivals=arenaRivals.map(t=>({...t,px:t.x,pz:t.z,until:0,downAt:0}));
     let cityJob=null,peaceful=false,worldClock=0,period='morning',coinRun=null,policeAlertUntil=0,policeHeat={level:0,remaining:0,contact:0},incidentAt=-Infinity,lastAlarm=-Infinity,aimSince=-Infinity,eventClock=0,breakCount=0;
     const coinHud=$('gali-coin-hud'),coinHudCount=$('gali-coin-count'),coinHudTime=$('gali-coin-time');
@@ -2094,7 +2101,7 @@
       if(!save.tasted.includes(id)){save.tasted.push(id);saveProgress();reportProgress();}
       audio.chime();hooks.onNotice?.(snacks[id].name+' · '+snacks[id].line+' · Food diary '+save.tasted.length+'/'+Object.keys(snacks).length);stopTalk();redraw();return true;}
     function startNightTour(){if(race)return;stopTalk();player={...spawn(),x:-34,z:-62.5};parked={x:-32,z:-50,yaw:0};cameraYaw=0;cam=null;cleanAssist=false;waypoint='sarafa';clearKeys();setEnvironment({time:'night'});redraw();}
-    function setEnvironment(change){env={...env,...change,look:normalizeLook(change.look??env.look)};if(change.look!==undefined){try{localStorage.setItem('gali-look-v1',env.look);}catch{}}host.dataset.look=env.look;if(change.quality)qualityScale=change.quality==='battery'?.65:1;host.dataset.weather=env.weather;host.dataset.festival=env.festival?env.festivalTheme||'rangpanchami':'false';hooks.onEnvironment?.(env);redraw();}
+    function setEnvironment(change){env={...env,...change};host.dataset.look='malwa-dream';if(change.quality)qualityScale=change.quality==='battery'?.65:1;host.dataset.weather=env.weather;host.dataset.festival=env.festival?env.festivalTheme||'rangpanchami':'false';hooks.onEnvironment?.(env);redraw();}
     function vehicleModel(v,color=0){return v==='auto'?auto:v==='scooter'?scooter:v==='sport'?sportModels[color%sportModels.length]:carModels[color%carModels.length];}
     const introShots=[
       {duration:3.4,label:'RAJWADA · THE OLD CITY',from:[5,9,-43],to:[-2.5,4.5,-56],look:[0,6.4,-76]},
@@ -2589,7 +2596,7 @@
       const viewPlayer=replayPose||player;
       host.dataset.riding=riding?'scooter':inCar?'car':'walk';
       const actualFov=photoOverride||replayPose?cameraFov:w/h<1?Math.max(70,cameraFov):cameraFov,vp=mul(perspective(actualFov*PI/180,w/h,.15,300),lookAt(cam.eye,cam.look));
-      r.begin(vp,cam.eye,night,env.weather==='rain',cam.look,actualFov,qualityScale,light,env.look,reduced);for(const part of city)r.draw(part);
+      r.begin(vp,cam.eye,night,env.weather==='rain',cam.look,actualFov,qualityScale,light,'malwa-dream',reduced);for(const part of city)r.draw(part);
       for(const chunk of chunks)if(Math.hypot(chunk.x-viewPlayer.x,chunk.z-viewPlayer.z)<150||chunk.x===-35)for(const part of chunk.models)r.draw(part);
       if(night>.48&&Math.hypot(viewPlayer.x+34,viewPlayer.z+74)<110)for(const part of nightMarket)r.draw(part);
       if(env.festival&&Math.hypot(player.x,player.z+55)<95){const theme=env.festivalTheme||'rangpanchami';if(!festivals.has(theme))festivals.set(theme,uploadScenery(festivalMesh(theme,cinematic)));for(const part of festivals.get(theme))r.draw(part);}
@@ -2642,5 +2649,5 @@
     setEnvironment({});reportProgress();
     return {focus,setPaused,startActivity,stopActivity,stopTalk,startIntro,skipIntro,rideScooter,startCoinRun,setMusic:on=>audio.setMusic(on),startNightTour,startRace,endRace,continueCruise,setRemote,removeRemote,setWaypoint,startCleanup,resetCleanup,tasteFood,gameProgress,setEnvironment,setGarage,setPlate,setOutfit:i=>{outfit=clamp(Number(i)||0,0,2);redraw();},speak,capturePhoto,recordReplay,drawMap:canvas=>map(canvas,true),setSound:on=>{soundEnabled=on;audio.set(on);if(!on){if(voicePlayer){voicePlayer.pause();voicePlayer=null;}window.speechSynthesis?.cancel();}},state,reset(){if(race)return;stopActivity();coinRun=null;stopAim();stopTalk();for(const p of [...characters,...pedestrians,...localActors])delete p.reaction;hornUntil=0;clearPatrol();player=spawn();for(const p of breakables)p.brokenAt=null;mountBlend=null;parked=initialParking();divertTraffic(traffic,trafficRoutes);cameraYaw=0;cam=null;waypoint='';cleanAssist=false;clearKeys();redraw();},dispose(){stopAim();releaseMouse();cancelReplay();disposed=true;for(const p of characters)delete p.reaction;cancelAnimationFrame(raf);clearKeys();listeners.forEach(fn=>fn());window.speechSynthesis?.cancel();stopTalk();physics?.dispose();audio.dispose();signs?.dispose();r.dispose();}};
   }
-  root.IndoreCity={normalizeLook,obstacleIndex,cityPeriod,cityJobStops,cityPassport,cricketPitch,jobStopReached,cricketShot,places,destinations,characters,cityInfill,countryRoad,districts,litter,snacks,nearestLitter,collectLitter,courses,roads,bounds,vehicles,spawn,step,jumpStep,civilianAlarm,policeHeatStep,patrolApproach,shopPoints,streetProps,cityEventAt,clearAt,drivableAt,roadDistance,surfaceGrip,marketCarts,nightCarts,trafficRoutes,raceTrafficRoutes,divertTraffic,walkPaths,bodyDiscs,bodyContact,moveBody,loopPath,pathPose,cameraLimit,obstacles,nearest,project,perspective,lookAt,mul,cityMesh,districtMeshes,nightMarketMesh,partitionMesh,circuit,GRID,checkpoint,racePosition,raceAhead,renderSize,checkpointGuide,pedestrianHit,pedestrianReactionPose,advancePedestrianReaction,canCollideWithPerson,isDefeated,visiblePerson,opponentStep,streetVehicle,carSkinColors,wheelMesh,namedPersonParts,namedPersonMesh,personGesture,pedestrianStep,streetLifeActors,cityLight,festivalMesh,photoFraming,validRideTrace,rideSample,validatedGhosts,parkedBicycle,chappanZone,chappanShops,arcadeZone,arcadeTargets,weapons,arenaRivals,rivalPose,arenaHit,cityPulseHit,cityPulseReaction,cityPulseVisual,inArcade,arcadeHit,blasterMesh,arenaRivalMesh,arcadeTargetMesh,arcadeVisual,arcadeFxMesh,pohaZone,pohaRoute,pohaCoins,pohaSpawn,pohaCoinMesh,pohaShops,pohaIslands,nala,nalaObstacles,inPoha,collectPoha,pedestrianYield,mount};
+  root.IndoreCity={obstacleIndex,cityPeriod,cityJobStops,cityPassport,cricketPitch,jobStopReached,cricketShot,places,destinations,characters,cityInfill,countryRoad,districts,litter,snacks,nearestLitter,collectLitter,courses,roads,bounds,vehicles,spawn,step,jumpStep,civilianAlarm,policeHeatStep,patrolApproach,shopPoints,streetProps,cityEventAt,clearAt,drivableAt,roadDistance,surfaceGrip,marketCarts,nightCarts,trafficRoutes,raceTrafficRoutes,divertTraffic,walkPaths,bodyDiscs,bodyContact,moveBody,loopPath,pathPose,cameraLimit,obstacles,nearest,project,perspective,lookAt,mul,cityMesh,districtMeshes,nightMarketMesh,partitionMesh,circuit,GRID,checkpoint,racePosition,raceAhead,renderSize,checkpointGuide,pedestrianHit,pedestrianReactionPose,advancePedestrianReaction,canCollideWithPerson,isDefeated,visiblePerson,opponentStep,streetVehicle,carSkinColors,wheelMesh,namedPersonParts,namedPersonMesh,personGesture,pedestrianStep,streetLifeActors,cityLight,festivalMesh,photoFraming,validRideTrace,rideSample,validatedGhosts,parkedBicycle,chappanZone,chappanShops,arcadeZone,arcadeTargets,weapons,arenaRivals,rivalPose,arenaHit,cityPulseHit,cityPulseReaction,cityPulseVisual,inArcade,arcadeHit,blasterMesh,arenaRivalMesh,arcadeTargetMesh,arcadeVisual,arcadeFxMesh,pohaZone,pohaRoute,pohaCoins,pohaSpawn,pohaCoinMesh,pohaShops,pohaIslands,nala,nalaObstacles,inPoha,collectPoha,pedestrianYield,mount};
 })(globalThis);

@@ -67,3 +67,7 @@ No models, textures, characters, or interface elements were taken from Gali Gali
 
 ## GALI 17 — Malwa Memories / Somewhere in a Dream
 - Two original colour grades, atmospheric palettes, time-of-day lighting and procedural motes, using existing assets. No added imagery, music, texture downloads or fullscreen post-processing targets. Motes use one adaptive point batch; reduced-motion mode disables them.
+
+## GALI 18 — Malwa, Somewhere in a Dream
+- Replaced (not added) two existing WebP atlases with original ImageGen art: handcrafted carved Malwa shopfronts and village homes, plus three transparent matte-painted panoramas of old-city streets, modern neighbourhoods and rural Malwa hills. Both use the existing UV-mapped geometry and two skyline rings; no new asset requests.
+- Procedural sky banks, warm sun and moon, animated canopy tips, actual lotus petal geometry, and a lightweight water shader for the Khan Nala and Gulawat. The water uses an approximate sky/environment reflection, not screen-space or ray-traced reflection. Existing time, weather and adaptive device tiers remain independent.

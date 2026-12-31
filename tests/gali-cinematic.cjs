@@ -19,7 +19,7 @@ for(const m of painted){
  assert.equal(parts.reduce((n,p)=>n+p.ground.length,0),m.ground.length);
  for(const q of m.ground)assert(q.points.length===4&&q.points.flat().every(Number.isFinite)&&q.metres>0);
 }
-const ground=painted.flatMap(m=>m.ground);assert(ground.length>30);assert.deepEqual([...new Set(ground.map(q=>q.tile))].sort(),['asphalt','concrete','dust','grass','lotus','pavers','sandstone']);
+const ground=painted.flatMap(m=>m.ground);assert(ground.length>30);assert.deepEqual([...new Set(ground.map(q=>q.tile))].sort(),['asphalt','concrete','dust','grass','lotus','pavers','sandstone','water']);
 const atlas=fs.readFileSync('public/gali-assets/indore-facades.webp');
 assert.equal(atlas.toString('ascii',0,4),'RIFF');assert.equal(atlas.toString('ascii',8,12),'WEBP');assert(atlas.length<350*1024,'compact shared atlas');
 const renderer=fs.readFileSync('lib/indore-renderer.js','utf8');
