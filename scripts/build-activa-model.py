@@ -45,6 +45,7 @@ def loft(name,rings,m,n=20):
     return o
 # 12-inch front / 10-inch rear wheels, broad round apron and short wheelbase.
 for y,r in [(-.64,.244),(.64,.26)]:
+    before=set(bpy.context.scene.objects)
     bpy.ops.mesh.primitive_torus_add(major_segments=24,minor_segments=9,location=(0,y,r),major_radius=r-.049,minor_radius=.049,rotation=(0,math.pi/2,0))
     finish(bpy.context.object,rubber);bpy.context.object.name='Commuter tyre'
     tube('Alloy wheel rim',(-.065,y,r),(.065,y,r),r-.077,silver,24)
@@ -53,6 +54,7 @@ for y,r in [(-.64,.244),(.64,.26)]:
         theta=a*math.tau/5
         for x in [-.072,.072]:
             tube('Radial alloy spoke',(x,y,r),(x,y+math.cos(theta)*(r-.105),r+math.sin(theta)*(r-.105)),.015,black,6)
+    for o in set(bpy.context.scene.objects)-before: o['wheel_group']='front' if y>0 else 'rear'
 # Unibody rear bodywork and broad step-through floorboard.
 loft('Rounded commuter rear cowl',[(-.93,.07,.57,.08),(-.86,.235,.59,.21),(-.68,.31,.62,.25),(-.40,.33,.63,.25),(-.15,.28,.61,.22),(.07,.19,.48,.10),(.16,.06,.42,.04)],blue)
 loft('Under seat side fairing',[(-.89,.1,.48,.04),(-.80,.26,.49,.10),(-.43,.29,.46,.12),(-.13,.235,.43,.09),(.25,.22,.34,.07)],black)
@@ -91,12 +93,14 @@ rounded('Rear mudguard',(0,-.84,.31),(.29,.10,.36),black,.045)
 rounded('Number plate',(0,-.91,.43),(.23,.025,.092),white,.007)
 tube('Exhaust silencer',(.235,-.82,.30),(.235,-.28,.29),.065,black,14)
 tube('Exhaust heat shield',(.28,-.76,.31),(.28,-.35,.315),.042,silver,12)
-# Join per material, keeping the traffic render under ten material batches.
-for m in materials.values():
-    objs=[o for o in bpy.context.scene.objects if o.type=='MESH' and o.data.materials and o.data.materials[0]==m]
-    if not objs:continue
-    bpy.ops.object.select_all(action='DESELECT')
-    for o in objs:o.select_set(True)
-    bpy.context.view_layer.objects.active=objs[0];bpy.ops.object.join();bpy.context.object.name=m.name
-    bpy.ops.object.transform_apply(location=True,rotation=True,scale=True)
+# Batch by material and moving part, so the actual wheel geometry can rotate.
+for group in ['body','front','rear']:
+    for m in materials.values():
+        objs=[o for o in bpy.context.scene.objects if o.type=='MESH' and o.data.materials and o.data.materials[0]==m and o.get('wheel_group','body')==group]
+        if not objs:continue
+        bpy.ops.object.select_all(action='DESELECT')
+        for o in objs:o.select_set(True)
+        bpy.context.view_layer.objects.active=objs[0];bpy.ops.object.join()
+        bpy.context.object.name=group+'__'+m.name
+        bpy.ops.object.transform_apply(location=True,rotation=True,scale=True)
 bpy.ops.export_scene.gltf(filepath=os.path.abspath('public/gali-assets/indore-activa.glb'),export_format='GLB',export_yup=True,export_materials='EXPORT')

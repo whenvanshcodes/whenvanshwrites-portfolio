@@ -12,7 +12,7 @@ const detailed=g.namedPersonParts(p).body.data;assert(detailed.length>fallback&&
 const lib=fs.readFileSync('lib/indore-renderer.js','utf8');assert(lib.includes('new GLTFLoader()')&&lib.includes('scooterModel')&&lib.includes('streetTexture'));
 assert(fs.readFileSync('public/gali-assets/ASSET-CREDITS.md','utf8').includes('CC BY 4.0'));
 const modern=fs.readFileSync('public/gali-assets/indore-activa.glb');assert.equal(modern.toString('ascii',0,4),'glTF');assert.equal(modern.readUInt32LE(8),modern.length);assert(modern.length<350*1024);
-const model=JSON.parse(modern.toString('utf8',20,20+modern.readUInt32LE(12)));assert(model.meshes.length<=10&&model.meshes.length>=5);
+const model=JSON.parse(modern.toString('utf8',20,20+modern.readUInt32LE(12)));assert(model.meshes.length<=16&&model.meshes.length>=5);
 let size=modern.length;for(const n of ['activa-cockpit','ground-asphalt','ground-concrete','ground-sandstone','ground-dust']){const b=fs.readFileSync('public/gali-assets/'+n+'.webp');assert.equal(b.toString('ascii',0,4),'RIFF');assert.equal(b.toString('ascii',8,12),'WEBP');if(n==='activa-cockpit'){assert.equal(b.toString('ascii',12,16),'VP8X');assert(b[20]&16,'cockpit contains alpha channel');}size+=b.length;}
 assert(size<1050*1024,'new model and five photo assets remain under 1050 KiB');assert.match(lib,/setCockpit/);assert.match(lib,/groundMats/);assert.match(lib,/indore-activa.glb/);console.log('PASS: Activa-style model with '+model.meshes.length+' material batches and transparent photo cockpit + four road textures ('+Math.round(size/1024)+' KiB combined).');
 let cityBytes=0;

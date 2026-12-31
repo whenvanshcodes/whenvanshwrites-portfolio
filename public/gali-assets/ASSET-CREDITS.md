@@ -53,3 +53,9 @@ No models, textures, characters, or interface elements were taken from Gali Gali
 - Reuses original resident rigs, street geometry and festival meshes. Adds original lightweight crate, carton, bin, puddle and neighbourhood event geometry using the existing mesh renderer; no additional textures, music, or third-party assets.
 - Thirty complimentary fictional food counter interactions with original Indori-style text and optional browser Hindi speech. Crowd reactions and time-limited fictional, non-combat arcade patrol encounters share existing lightweight movement and collision helpers.
 - Room-code free roam now includes walking, jumping, crouching and switching vehicles; city events, food diary, weather and props are local to each player's simulation.
+
+## GALI 15 — Street film
+- Original generated photographic Indore-inspired merchant, jewellery, food-shop and rural elevations, packed as a single WebP atlas. Original artistic reconstruction, not a survey or copied game environment.
+- Original 28-second, gentle instrumental Ride Home theme generated with Sound and encoded as a compact MP3. Existing city voices and ambience retained.
+- Original scooter mesh rebuilt with independently rotating wheel assemblies, retaining its existing materials; near-field animation and low-detail traffic variants share the same art direction.
+- Cinematic lighting, textured streets, rig gestures, alternate weather, collision grid and optional activities are engine-side improvements.

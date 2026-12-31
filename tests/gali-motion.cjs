@@ -88,4 +88,9 @@ game.startRace({id:'cruise',mode:'online',cruise:true,index:0,size:2,laps:1,star
 key('f');run(3);assert.equal(game.state().vehicle,'walk','friends may dismount');
 key('z');run(12);assert(game.state().crouch>.9);key('z',true);run(12);
 game.setRemote('friend',{raceId:'cruise',x:0,z:49,yaw:0,speed:2,vehicle:'walk',jumpY:.3,crouch:.5,lap:0,gate:0,finish:0,color:1});run(10);
-key('f');run(4);assert.equal(game.state().vehicle,'scooter','friends may remount');game.endRace();run(4);game.dispose();assert(frames>100&&draws>1000&&spriteDraws>0);console.log('PASS: '+frames+' controller frames across free-roam, vehicles, night, race, and dispose (renderer double; no GPU benchmark).');
+key('f');run(4);assert.equal(game.state().vehicle,'scooter','friends may remount');game.endRace();run(4);
+game.reset();run(3);assert(game.startActivity('home'));run(12);assert.match(node('gali-objective').textContent,/RIDE HOME/);assert.equal(game.state().vehicle,'scooter');
+game.stopActivity();game.setEnvironment({quality:'battery',weather:'rain'});run(12);assert.equal(host.dataset.weather,'rain');
+assert(game.startCoinRun());run(6);assert(game.startActivity('delivery'));run(8);assert.match(node('gali-objective').textContent,/NASHTA DELIVERY/);
+assert(game.startActivity('auto'));run(8);assert.equal(game.state().vehicle,'auto');assert.match(node('gali-objective').textContent,/AUTO RIDE/);
+game.stopActivity();assert(game.startActivity('cricket'));run(4);assert.match(node('gali-objective').textContent,/GULLY CRICKET/);game.stopActivity();game.dispose();assert(frames>100&&draws>1000&&spriteDraws>0);console.log('PASS: '+frames+' controller frames across free-roam, vehicles, night, race, and dispose (renderer double; no GPU benchmark).');

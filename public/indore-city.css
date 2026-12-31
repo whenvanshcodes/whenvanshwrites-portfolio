@@ -290,3 +290,19 @@ html.gali-playing,body.gali-playing{overflow:hidden!important;overscroll-behavio
 #gali-game #gali-event{position:absolute;top:calc(50% - 105px);left:50%;transform:translateX(-50%);z-index:2;background:#17353de8;border:1px solid #ffd58b44;border-radius:5px;color:#ffe9b8;padding:5px 10px;letter-spacing:.045em;text-transform:uppercase;font-weight:750;font-size:10px;pointer-events:none;white-space:nowrap}
 #gali-game .gali-pedals [data-city-key="crouch"]{font-size:11px}
 @media(max-width:700px),(pointer:coarse){#gali-game #gali-event{top:calc(50% - 96px);font-size:9px;padding:4px 7px}#gali-game .gali-pedals{flex-wrap:wrap;justify-content:flex-end;max-width:172px}}
+
+/* GALI 15: compact activity selector and in-world cricket timing. */
+#gali-game .gali-activity-intro{border-left:3px solid #ffc77d;padding:2px 0 2px 11px;margin:0 0 14px}
+#gali-game .gali-activity-intro>strong{font-size:19px;letter-spacing:-.025em}
+#gali-game .gali-activity-intro p{margin:4px 0;color:#c7d8d5;font-size:12px}
+#gali-game .gali-activity-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:5px 0 13px}
+#gali-game .gali-activity-grid button{background:#182e34;border:1px solid #ffffff26;border-radius:8px;color:#fff3dd;text-align:left;padding:12px 10px;display:flex;flex-direction:column;gap:5px;min-height:93px;cursor:pointer}
+#gali-game .gali-activity-grid button:hover,#gali-game .gali-activity-grid button:focus-visible{background:#28474b;border-color:#ffd286}
+#gali-game .gali-activity-grid button>span{font-size:19px;line-height:1}
+#gali-game .gali-activity-grid button>strong{font-size:14px;line-height:1.2}
+#gali-game .gali-activity-grid button>small{color:#b8ceca;font-size:10px;line-height:1.36}
+#gali-game #gali-cricket-meter{position:absolute;left:50%;top:64%;transform:translateX(-50%);width:min(260px,70vw);height:14px;border:1px solid #e6ce9f;background:#1a3036de;border-radius:3px;z-index:5;pointer-events:none}
+#gali-game .gali-cricket-zone{position:absolute;left:66%;width:20%;inset-block:0;background:#f6c46f}
+#gali-game #gali-cricket-needle{position:absolute;top:-4px;bottom:-4px;width:3px;background:#fff;box-shadow:0 0 5px #fff;left:0}
+#gali-game #gali-cricket-meter span{position:absolute;top:24px;left:0;right:0;text-align:center;font-size:10px;color:#ffe4ac;font-weight:800;letter-spacing:.08em;text-shadow:0 1px 5px #111}
+#gali-game #gali-cricket-meter[hidden]{display:none}
