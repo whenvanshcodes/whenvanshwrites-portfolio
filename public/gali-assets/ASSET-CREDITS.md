@@ -20,3 +20,8 @@ No models, textures, characters, or interface elements were taken from Gali Gali
 
 - **Shopfront atlas**: original generated fictional nashta, jewellery, chaat and kirana shops, compressed to WebP and mapped onto the street-level geometry. The interiors are photo-textured scenery rather than separately enterable rooms.
 - **Festival decorations and radio lines**: original geometry, writing and browser-synthesized speech for GALI. Existing audio credits remain unchanged.
+
+
+## GALI Chappan update
+- Chappan Dukan: original compact pedestrian market interpretation, using existing original shopfront textures, ochre-yellow awnings, 14 compressed-scale storefronts, food signs, paving, free-standing street name signs, planters and seating. Architectural reference: Madhya Pradesh Urban Development & Housing Department, Smart Cities Mission e-book, 56 Dukaan project; not a survey or literal storefront inventory. https://ugconclave.mp.gov.in/ebook/udebook/pdf/Smart%20Cities%20Mission%20-%20English.pdf#page=8
+- GALI Arcade: fictional, original foam blaster and geometric target models; lightweight mesh geometry and existing Web Audio tone effects. Target practice is separate from the real-inspired neighbourhoods.
