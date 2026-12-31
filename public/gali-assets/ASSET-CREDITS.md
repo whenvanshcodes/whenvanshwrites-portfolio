@@ -29,3 +29,7 @@ No models, textures, characters, or interface elements were taken from Gali Gali
 - GALI Arena: original fictional rifle-style and pistol meshes, non-graphic simulated robot opponents and procedural arcade sound effects. Mouse/pointer-lock and touch controls operate inside the separate game-only arena; no civilian weapon damage or multiplayer combat.
 
 - GALI mouse-look update: pointer lock on direct Play/Resume interaction when supported, drag/touch fallback, original synthesized arcade shot audio, short cosmetic glowing bolts, flash and spring-damped visual recoil in the game-only arena. No real weapon recordings or real-world ballistic modelling.
+
+## Poha Loop
+- Original compact Indore-inspired scooter loop, decorative food island, shopfront signage, procedural coin meshes and pedestrian yield animations. Existing original compressed texture atlases reused. Layout and assets are independent of other scooter games.
+- Original 32-second instrumental background score generated using Sound, lightly faded at the loop seam and transcoded to compact mono MP3. Existing procedural horn, coin chime, and engine ambience are mixed under/over the score in the browser.
