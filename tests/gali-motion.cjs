@@ -30,6 +30,24 @@ for(const p of actors){assert(g.clearAt(p.x,p.z,.44));if(!p.nightOnly)assert(g.r
 const path=g.walkPaths[0],p={...g.pathPose(path,4),path,distance:4,pace:1.2,index:0,phase:0,speed:0};
 for(let i=0;i<1000;i++){const old={...p};g.pedestrianStep(p,1/60,i/60,{x:100,z:100},[]);assert(Math.hypot(old.x-p.x,old.z-p.z)<.04,'no pedestrian teleport');}
 const old={...p};for(let i=0;i<60;i++)g.pedestrianStep(p,1/60,20,{x:p.x,z:p.z},[]);assert.deepEqual([p.x,p.z],[old.x,old.z]);assert.equal(p.activity,'yield');
+
+// Jump is edge-triggered, lands normally, continues to honor vehicle brake and walls.
+const jumper=g.spawn();let peak=0;
+for(let i=0;i<90;i++){g.step(jumper,new Set(['brake']),1/60);peak=Math.max(peak,jumper.jumpY);}
+assert(peak>.60&&peak<.9);assert.equal(jumper.jumpY,0,'holding Space does not repeatedly jump');
+g.step(jumper,new Set(),1/60);g.step(jumper,new Set(['brake']),1/60);assert(jumper.jumpY>0,'release then press again jumps');
+const scooter={...g.spawn(),vehicle:'scooter',speed:4,vz:-4};g.step(scooter,new Set(['brake']),1/60);assert.equal(scooter.jumpY,0);assert(scooter.speed<4);
+// Nearby opposite-direction walkers used to deadlock on tight parallel lanes.
+const narrow=g.loopPath([[0,16],[0,26],[.65,26],[.65,16]],.25);
+const makeWalker=(distance,index)=>({...g.pathPose(narrow,distance),path:narrow,distance,index,pace:1.05,phase:0,speed:0});
+const a=makeWalker(3,0),b=makeWalker(narrow.total-3.65,1),initial=a.distance;
+for(let i=0;i<120;i++){g.pedestrianStep(a,1/60,i/60,{x:90,z:90,vehicle:'walk'},[],[a,b]);g.pedestrianStep(b,1/60,i/60,{x:90,z:90,vehicle:'walk'},[],[a,b]);}
+assert(a.distance>initial+1.2,'opposite walking lane no longer blocks movement');
+const officer=g.namedPersonMesh({shirt:'#ae996d',skin:'#aa754f',style:'police'},true);
+assert(officer.data.length>0&&officer.data.every(Number.isFinite));
+assert.notDeepEqual(officer.data,g.namedPersonMesh({shirt:'#ae996d',skin:'#aa754f',style:'shirt'},true).data,'uniform is not just a civilian shirt');
+assert(fs.statSync('public/gali-assets/arcade-carbine-hands.webp').size<150*1024);
+console.log('PASS: edge-triggered jumping, vehicle braking, opposing walking lanes, original patrol uniform, compact photo HUD.');
 assert(fs.statSync('public/gali-assets/indore-market-ambience.mp3').size<125*1024);
 const renderer=fs.readFileSync('lib/indore-renderer.js','utf8');assert.match(renderer,/new T\.InstancedMesh/);assert.match(renderer,/instanceMatrix\*galiPosition/);assert.match(renderer,/const grades=/);
 console.log('PASS: 6 vehicle classes, distinct body silhouettes, steerable wheels, compact meshes, 16 character LODs, gestures, '+actors.length+' market actors, continuous pedestrian behaviour, instanced renderer and compact ambience.');

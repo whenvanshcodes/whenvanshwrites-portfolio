@@ -275,3 +275,13 @@ html.gali-playing,body.gali-playing{overflow:hidden!important;overscroll-behavio
 #gali-game .gali-skin-grid strong,#gali-game .gali-skin-grid small{display:block;line-height:1.18}
 #gali-game .gali-skin-grid strong{font-size:11px;color:#fff3da}
 #gali-game .gali-skin-grid small{font-size:9px;color:#b9c8c7;margin-top:4px}
+
+/* GALI 13: one transparent original aiming sprite, never intercepts controls. */
+#gali-game #gali-weapon-photo{position:absolute;right:0;bottom:-2%;width:min(55vw,730px);height:auto;max-height:65%;object-fit:contain;object-position:right bottom;z-index:1;pointer-events:none;transform-origin:75% 95%;filter:drop-shadow(0 5px 12px #17222938);user-select:none}
+#gali-game[data-night=true] #gali-weapon-photo{filter:brightness(.58) saturate(.72) drop-shadow(0 3px 12px #0006)}
+#gali-game #gali-police{position:absolute;top:calc(50% - 61px);left:50%;transform:translateX(-50%);z-index:3;background:#1e3138e8;border:1px solid #e4c98f;color:#ffe6ae;border-radius:5px;padding:7px 12px;font-size:11px;font-weight:800;white-space:nowrap;pointer-events:none}
+#gali-game .gali-walk-label{display:inline}
+#gali-game .gali-drive-label{display:none}
+#gali-game[data-riding=car] .gali-walk-label,#gali-game[data-riding=scooter] .gali-walk-label{display:none}
+#gali-game[data-riding=car] .gali-drive-label,#gali-game[data-riding=scooter] .gali-drive-label{display:inline}
+@media(max-width:700px),(pointer:coarse){#gali-game #gali-weapon-photo{width:min(81vw,560px);right:-7%;bottom:-1%;max-height:55%}#gali-game #gali-police{font-size:9px;padding:6px 8px;max-width:90vw;white-space:normal;text-align:center}}

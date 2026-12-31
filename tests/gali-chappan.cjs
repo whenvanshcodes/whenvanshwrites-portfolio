@@ -38,7 +38,7 @@ for(const active of [true,false])assert(g.arcadeTargetMesh(active).data.every(Nu
 const scene=g.districtMeshes(true).find(c=>c.x===75&&c.z===-22).mesh;
 assert(scene.facades.filter(f=>f.tile===12||f.tile===14).length>=14);
 const src=fs.readFileSync('components/indore-game.tsx','utf8');
-for(const id of ['gali-weapon','gali-aim','gali-fire','gali-reload','gali-swap','gali-reticle'])assert(src.includes('id="'+id+'"'));
+for(const id of ['gali-weapon-photo','gali-police','gali-weapon','gali-aim','gali-fire','gali-reload','gali-swap','gali-reticle'])assert(src.includes('id="'+id+'"'));
 console.log('PASS: Chappan plaza: 14 collidable food shops, walkable corridors, no traffic intrusion; distinct game-only arcade, two equipment meshes and range-limited target hits.');
 // Exercise the controller in a renderer double: default equipment, navigation, aim, hit,
 // ammo/reload and switch, and temporary city NPC pulse reactions.
@@ -53,6 +53,7 @@ global.devicePixelRatio=1;global.requestAnimationFrame=f=>{pending=f;return ++se
 global.IndoreRender={createRenderer:()=>({cinematic:true,hasPhotoHorizon:true,makeSign(){},upload:m=>({n:m.data.length}),draw(m,...v){assert(m&&v.every(Number.isFinite));},begin(){},end(){},dispose(){}})};
 const host={dataset:{},querySelector:s=>node(s.slice(1)),querySelectorAll:()=>[]};
 node('gali-canvas').requestPointerLock=()=>{document.pointerLockElement=node('gali-canvas');handlers.get('document:pointerlockchange')();return Promise.resolve();};
+node('gali-weapon-photo').complete=true;node('gali-weapon-photo').naturalWidth=960;
 const game=g.mount(host,{onNotice:s=>notices.push(s)});
 const realNow=Date.now;Date.now=()=>200000+clock;
 function run(n=1){for(let i=0;i<n;i++){assert(pending);let fn=pending;pending=null;clock+=100;fn(clock);}}
@@ -60,7 +61,9 @@ function mouse(name,event={}){handlers.get('gali-canvas:'+name)({pointerType:'mo
 function key(k,up=false){handlers.get('window:'+(up?'keyup':'keydown'))({key:k,preventDefault(){}});}
 function walk(k,condition,limit){key(k);for(let i=0;i<limit&&condition(game.state());i++)run();key(k,true);run(3);}
 try{
- run(2);assert.match(node('gali-weapon').textContent,/GALI rifle · Equipped/);
+ run(2);assert(node('gali-weapon-photo').hidden,'normal walking keeps the third-person view');
+ key(' ');run(3);assert(game.state().jumpY>.4,'Space jumps in the real controller');key(' ',true);run(9);assert.equal(game.state().jumpY,0);
+ assert.match(node('gali-weapon').textContent,/GALI rifle · Equipped/);
  assert.equal(host.dataset.mouseLocked,'false','no lock before explicit play');
  game.setPaused(true);game.setPaused(false);run();
  assert.equal(host.dataset.mouseLocked,'true','Play/Resume captures mouse by default');
@@ -68,11 +71,11 @@ try{
  assert(game.state().x>g.spawn().x+.15,'mouse look controls walking direction without dragging');
  game.reset();run();
  game.setPaused(true);assert.equal(host.dataset.mouseLocked,'false','menu returns cursor');game.setPaused(false);run();assert.equal(host.dataset.mouseLocked,'true');
- key('q');run();assert(!node('gali-fire').hidden);
+ key('q');run();assert(!node('gali-fire').hidden);assert(!node('gali-weapon-photo').hidden,'loaded first-person photo appears while aimed');assert.equal(host.dataset.weaponPhoto,'true');
  for(let i=0;i<5;i++)mouse('pointermove',{movementX:-100,movementY:0});
  run();mouse('pointerdown');mouse('pointerup');run();
  assert.match(node('gali-weapon').textContent,/1 NPC defeats/,'fictional city character defeated');
- assert(notices.some(s=>s.includes('NPC defeated')));
+ assert(notices.some(s=>s.includes('NPC defeated')));assert(!node('gali-police').hidden,'nearby original patrol reacts to disturbance');
  key('x');run();assert.match(node('gali-weapon').textContent,/24\/24/);
  game.reset();run();
  walk('s',p=>p.z<71.7,255);walk('a',p=>p.x>-10.55,28);
@@ -89,8 +92,8 @@ try{
  assert.match(weapon,/1 KOs/,'aligned original opponent defeated');
  mouse('pointerup');run(6);assert.equal(node('gali-weapon').textContent,weapon,'release stops automatic fire');
  key('r');run();assert.match(node('gali-weapon').textContent,/24\/24/);
- key('2');run();assert.match(node('gali-weapon').textContent,/Pulse pistol · 8\/8/);
- document.exitPointerLock();run();assert(node('gali-reticle').hidden,'pointer lock loss exits aim');
+ key('2');run();assert(node('gali-weapon-photo').hidden,'other equipment keeps its own 3D model');assert.match(node('gali-weapon').textContent,/Pulse pistol · 8\/8/);
+ document.exitPointerLock();run();assert(node('gali-weapon-photo').hidden);assert(node('gali-reticle').hidden,'pointer lock loss exits aim');
  walk('s',p=>p.z<77,30);run();assert(node('gali-fire').hidden,'lowered equipment after leaving arcade');mouse('pointerdown');mouse('pointerup');run();assert.match(node('gali-weapon').textContent,/NPC defeats/);key('q');run();assert(node('gali-fire').hidden);
  console.log('PASS controller: default mouse capture on resume, unlocked menu, free mouse-look, rifle pre-equipped, automatic firing, simulated opponent defeat, reload, switch, separate arcade scoring and non-graphic fictional NPC defeats.');
 

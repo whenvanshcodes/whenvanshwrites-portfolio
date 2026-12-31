@@ -43,3 +43,8 @@ No models, textures, characters, or interface elements were taken from Gali Gali
 ## GALI 12 — Crowd fix
 - Poha Loop walking and customer positions adjusted away from the scooter line; pedestrians reserve clear space, step aside and wait for vehicles to pass. Original Indori-style complaints are written for the game and use optional browser Hindi speech synthesis.
 - Original fictional arcade shot sound generated with Sound, trimmed, leveled and compressed to a small MP3. Non-graphic fictional NPC knockdowns and defeat/despawn with neighborhood-based respawn; original game-only arena scoring stays separate.
+
+## GALI 13 — Street patrol and jump
+- Original GALI fictional carbine with natural two-handed first-person pose, generated with ImageGen, alpha-cropped and resized to 960-pixel WebP. The game overlays it only when aiming that equipment; lower-ready third-person posing and the other equipment use original game geometry.
+- Five original fictional police patrol characters in handmade, generic khaki uniform meshes. They patrol existing walking routes and give non-combat safety warnings when nearby. No actual police insignia, name or likeness is reproduced.
+- Edge-triggered Space jump while walking and unchanged Space brake while driving, plus touch-control labels and independent crowd simulation time.
