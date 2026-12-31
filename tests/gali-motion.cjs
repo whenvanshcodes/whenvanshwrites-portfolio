@@ -12,6 +12,10 @@ for(const type of ['car','sport','auto','scooter','bus','waste']){
   for(const w of m.wheels)assert(count(g.wheelMesh(w.r))<300);
 }
 assert.notDeepEqual(g.streetVehicle('car','#D9D8CC',0).parts[0].data,g.streetVehicle('car','#D9D8CC',2).parts[0].data,'distinct hatchback and SUV silhouettes');
+const skins=g.carSkinColors.map((color,i)=>g.streetVehicle('car',color,0,i));
+assert.equal(skins.length,6);
+for(const model of skins){const meshes=[...model.parts,model.head,model.brake,...model.indicators];assert(meshes.every(m=>m.data.every(Number.isFinite)));assert(meshes.reduce((n,m)=>n+count(m),0)<1600);}
+assert.notDeepEqual(skins[0].parts[0].data,skins[3].parts[0].data,'wrap geometry changes with skin');
 for(const p of g.characters){
   const hi=g.namedPersonMesh(p),lo=g.namedPersonMesh(p,true);
   assert(count(lo)<count(hi)*.4,'far actors reduce geometry by at least 60%');

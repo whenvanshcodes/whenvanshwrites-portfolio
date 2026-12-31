@@ -33,3 +33,9 @@ No models, textures, characters, or interface elements were taken from Gali Gali
 ## Poha Loop
 - Original compact Indore-inspired scooter loop, decorative food island, shopfront signage, procedural coin meshes and pedestrian yield animations. Existing original compressed texture atlases reused. Layout and assets are independent of other scooter games.
 - Original 32-second instrumental background score generated using Sound, lightly faded at the loop seam and transcoded to compact mono MP3. Existing procedural horn, coin chime, and engine ambience are mixed under/over the score in the browser.
+
+## GALI 11 — Street edition
+- Original close-up scooter and car horn sound effects generated using Sound, clipped from one original take, leveled, and compressed into small mono MP3s. Browser-generated horn tones remain as a fallback.
+- Six original car finishes, rebuilt procedural body/wheel-arch meshes, reflective materials, LEDs/trim and original roof/side stripe designs. No third-party vehicle model or game skins are used.
+- More sculpted rooftops and terraces use the existing generated facade atlas; full geometry remains local and lightweight.
+- City-wide fictional pulse tag temporarily startles simulated NPCs; no graphic injuries or lethal civilian damage. Arena opponent scoring remains separate and multiplayer remains racing/cruising only.
