@@ -12,7 +12,7 @@ assert(count>=150,'all districts use the painted atlas');
 assert(painted.some(m=>m.foliage.length>0),'lightweight foliage is used');
 for(const m of painted){
  assert(m.data.length%30===0&&m.data.every(Number.isFinite));
- for(const f of m.facades){assert([0,1,2,3,4,5,6,8,9,10,11].includes(f.tile));assert(f.points.length===4&&f.points.flat().every(Number.isFinite));}
+ for(const f of m.facades){assert([0,1,2,3,4,5,6,8,9,10,11,12,13,14,15].includes(f.tile));assert(f.points.length===4&&f.points.flat().every(Number.isFinite));}
  const parts=g.partitionMesh(m);assert.equal(triangles(parts),triangles([m]),'partition must not drop scenery');
  assert.equal(parts.reduce((n,p)=>n+p.facades.length,0),m.facades.length);
  assert.equal(parts.reduce((n,p)=>n+p.foliage.length,0),m.foliage.length);

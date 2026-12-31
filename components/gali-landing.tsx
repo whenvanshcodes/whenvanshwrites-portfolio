@@ -41,8 +41,8 @@ export default function GaliLanding({onPlay,onBack,loading,error}:Props){
     <div className="gl-scene-aside"><p className="gl-overline">Explore the world</p><div className="gl-scene-picker" aria-label="Choose a gameplay screenshot">{scenes.map((s,i)=><button key={s.name} type="button" aria-pressed={scene===i} onClick={()=>setScene(i)}><img src={s.image} alt="" width={1100} height={660} loading="lazy" decoding="async"/><span><small>{s.time}</small><strong>{s.name}</strong></span><Arrow/></button>)}</div><p className="gl-scene-description" aria-live="polite">{selected.description}</p></div>
    </div>
    <div className="gl-modes">
-    <article><span className="gl-mode-icon gl-race" aria-hidden="true">↗</span><div><h3>Race the city.</h3><p>Race a scooter or car solo, create a room for up to six riders, and keep cruising with friends after the finish. Online mode is experimental.</p></div></article>
-    <article><span className="gl-mode-icon gl-roam" aria-hidden="true">☾</span><div><h3>Take the long way.</h3><p>Ride first person, walk, meet Indori characters, visit Rajwada, or wander through Sarafa and Gulawat.</p></div></article>
+    <article><span className="gl-mode-icon gl-race" aria-hidden="true">↗</span><div><h3>Race the city.</h3><p>Race solo, challenge your personal ghost, or create a six-rider room for a race or a peaceful ride to Apna Adda. Online mode is experimental.</p></div></article>
+    <article><span className="gl-mode-icon gl-roam" aria-hidden="true">☾</span><div><h3>Take the long way.</h3><p>Ride first person, explore photographic shopfronts and three festival atmospheres, follow real Indore time, or frame a city postcard.</p></div></article>
     <article><span className="gl-mode-icon gl-clean" aria-hidden="true">♻</span><div><h3>Leave it better.</h3><p>Pick up litter whenever you feel like it. A small playful nod to Indore’s culture of cleanliness.</p></div></article>
    </div>
   </section>

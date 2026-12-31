@@ -15,3 +15,8 @@ No models, textures, characters, or interface elements were taken from Gali Gali
 - All original artwork is independent of the referenced games. The GALI city is an interpreted, condensed layout, not an exact map.
 
 - **Photographic city horizon**: original AI-generated transparent matte painting of old Indore-inspired streets, modern neighbourhoods and the Malwa countryside. Two fixed, parallax-separated perimeter rings use one WebP atlas. Authored for GALI, not sourced from another game.
+
+## GALI 5.0 — A Love Letter to Indore
+
+- **Shopfront atlas**: original generated fictional nashta, jewellery, chaat and kirana shops, compressed to WebP and mapped onto the street-level geometry. The interiors are photo-textured scenery rather than separately enterable rooms.
+- **Festival decorations and radio lines**: original geometry, writing and browser-synthesized speech for GALI. Existing audio credits remain unchanged.

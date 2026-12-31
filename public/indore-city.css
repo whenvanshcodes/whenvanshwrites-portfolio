@@ -107,7 +107,7 @@ html.gali-playing,body.gali-playing{overflow:hidden!important;overscroll-behavio
 #gali-game .gali-weather,#gali-game .gali-festival{position:absolute;inset:0;pointer-events:none;display:none;z-index:1}
 #gali-game[data-weather="rain"] .gali-weather{display:block;opacity:.26;background-image:repeating-linear-gradient(110deg,transparent 0 17px,#d8e5eb70 18px,transparent 20px 36px);background-size:38px 95px;animation:gali-rain .44s linear infinite}
 @keyframes gali-rain{from{background-position:0 -95px}to{background-position:-38px 95px}}
-#gali-game[data-festival="true"] .gali-festival{display:block;background:radial-gradient(ellipse at 10% 78%,#ef5e8036,transparent 35%),radial-gradient(ellipse at 87% 34%,#c8ae4b4f,transparent 34%),radial-gradient(ellipse at 50% 12%,#b264e83a,transparent 31%);animation:gali-colors 4s ease-in-out infinite alternate}
+#gali-game[data-festival="rangpanchami"] .gali-festival{display:block;background:radial-gradient(ellipse at 10% 78%,#ef5e8036,transparent 35%),radial-gradient(ellipse at 87% 34%,#c8ae4b4f,transparent 34%),radial-gradient(ellipse at 50% 12%,#b264e83a,transparent 31%);animation:gali-colors 4s ease-in-out infinite alternate}
 @keyframes gali-colors{from{opacity:.5;transform:translateY(8px)}to{opacity:1;transform:translateY(-8px)}}
 #gali-game .gali-top,#gali-game .gali-objective,#gali-game .gali-bottom,#gali-game .gali-action,#gali-game .gali-touch,#gali-game #gali-race-hud,#gali-game #gali-countdown,#gali-game #gali-waypoint,#gali-game .gali-toast{z-index:2}
 #gali-game .gali-wallet{position:absolute;top:186px;left:24px;z-index:2;padding:6px 11px;font-weight:850;font-size:12px;color:#ffdc7e;background:#1c373be6;border:1px solid #ddc16655;border-radius:7px;box-shadow:0 3px 12px #0e202133}
@@ -155,7 +155,7 @@ html.gali-playing,body.gali-playing{overflow:hidden!important;overscroll-behavio
 #gali-game .gali-photo{display:block;width:100%;max-height:350px;object-fit:contain;border-radius:8px;background:#132c31}
 #gali-game .gali-download{display:block;text-align:center;margin:12px auto;padding:10px;text-decoration:none!important;background:#375456;border:1px solid #78998f;border-radius:8px}
 @media (max-width:700px),(pointer:coarse){#gali-game .gali-wallet{top:138px;left:12px;font-size:10px;padding:4px 8px}#gali-game .gali-objective:has(.gali-mission-status)+.gali-wallet{top:155px}#gali-game .gali-objective{max-width:52vw}#gali-game .gali-objective strong{white-space:nowrap;max-width:45vw;overflow:hidden;text-overflow:ellipsis}#gali-game .gali-welcome h3{font-size:23px}#gali-game .gali-menu button{padding:6px 7px}#gali-game .gali-full-map{max-height:230px}}
-@media(prefers-reduced-motion:reduce){#gali-game[data-weather="rain"] .gali-weather,#gali-game[data-festival="true"] .gali-festival{animation:none}}
+@media(prefers-reduced-motion:reduce){#gali-game[data-weather="rain"] .gali-weather,#gali-game[data-festival="rangpanchami"] .gali-festival{animation:none}}
 /* GALI 3.0: minimal cinematic HUD and non-modal street conversation. */
 #gali-game{--glass:rgba(18,22,24,.85);--ink:#f4f2e9;--accent:#ffcb76;background:#9cbed2}
 #gali-game .gali-vignette{background:linear-gradient(180deg,#14232b48,transparent 19%,transparent 74%,#0e141b68)}
@@ -227,3 +227,9 @@ html.gali-playing,body.gali-playing{overflow:hidden!important;overscroll-behavio
 #gali-game .gali-reactions button{padding:7px 8px;min-height:31px;font-size:11px;border-radius:14px;background:#193337dc;border:1px solid #d6c08465}
 #gali-game .gali-route-replay{width:100%;height:auto;display:block;border-radius:10px;margin:10px 0 16px}
 @media(max-width:700px),(pointer:coarse){#gali-game .gali-reactions{right:10px;top:202px;max-width:160px;gap:4px}#gali-game .gali-reactions button{font-size:9px;min-height:28px;padding:4px 7px}}
+
+/* GALI 5 — frame a photograph while the simulation is paused. */
+#gali-game .gali-photo-controls{display:grid;grid-template-columns:1fr 1fr;gap:4px 14px;margin:14px 0}
+#gali-game .gali-photo-controls .gali-label{position:relative;margin:5px 0}
+#gali-game .gali-photo-controls .gali-label span{position:absolute;right:0;color:#ffca76;font-variant-numeric:tabular-nums}
+#gali-game .gali-photo-controls input[type=range]{width:100%;padding:0;accent-color:#ffce7e;margin:9px 0;min-height:24px;background:transparent}
