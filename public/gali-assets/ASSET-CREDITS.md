@@ -64,3 +64,6 @@ No models, textures, characters, or interface elements were taken from Gali Gali
 - Original ImageGen photographic 2×2 canopy atlas (neem, banyan, peepal-inspired and flowering gulmohar-inspired crowns), exported as one alpha WebP. Four triangles per crown and a six-sided photo-textured trunk, with the previous low-detail fallback retained.
 - Original ImageGen square grass, interlocking sidewalk pavers, bark and weathered plaster materials; cropped into 512-pixel WebP textures. All new art is original art direction, not photographs of surveyed Indore.
 - Road micro-normal and roughness maps are generated locally in the renderer. Updated ambient contact shading, outdoor lighting and materials use the existing Three.js pipeline. A throttled small rear-camera target supplies the existing cockpit mirror lenses on eligible graphics tiers, and the dial needle tracks actual speed. Low-power tiers retain the original static mirror glass.
+
+## GALI 17 — Malwa Memories / Somewhere in a Dream
+- Two original colour grades, atmospheric palettes, time-of-day lighting and procedural motes, using existing assets. No added imagery, music, texture downloads or fullscreen post-processing targets. Motes use one adaptive point batch; reduced-motion mode disables them.

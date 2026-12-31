@@ -56,14 +56,23 @@ console.log('PASS: 6 vehicle classes, distinct body silhouettes, steerable wheel
 const nodes=new Map(),handlers=new Map(),storage=new Map(),events=[];
 const ctx2=new Proxy({}, {get(o,k){return k in o?o[k]:(()=>{});},set(o,k,v){o[k]=v;return true;}});
 function node(id){if(!nodes.has(id))nodes.set(id,{id,width:142,height:142,clientWidth:1024,clientHeight:640,dataset:{},style:{},textContent:'',hidden:false,getContext:()=>ctx2,closest:()=>node('parent'),focus(){},addEventListener(k,f){handlers.set(id+':'+k,f);},removeEventListener(k){handlers.delete(id+':'+k);}});return nodes.get(id);}
-const host={dataset:{},querySelector:s=>node(s.slice(1)),querySelectorAll:()=>[]};let pending=null,seq=0,draws=0,frames=0,clock=10,cockpitVisible=false,spriteDraws=0;
+const host={dataset:{},querySelector:s=>node(s.slice(1)),querySelectorAll:()=>[]};let pending=null,seq=0,draws=0,frames=0,clock=10,cockpitVisible=false,spriteDraws=0,renderLook=null,envLook=null;
 global.window={matchMedia:()=>({matches:false}),addEventListener(k,f){handlers.set('window:'+k,f);},removeEventListener(k){handlers.delete('window:'+k);}};
 global.document={hidden:false,activeElement:null,addEventListener(k,f){handlers.set('document:'+k,f);},removeEventListener(k){handlers.delete('document:'+k);}};
 global.localStorage={getItem:k=>storage.get(k)||null,setItem:(k,v)=>storage.set(k,v)};
 global.devicePixelRatio=1;global.requestAnimationFrame=f=>{pending=f;return ++seq;};global.cancelAnimationFrame=()=>{pending=null;};
-global.IndoreRender={photoPeople:true,humanHead:JSON.parse(fs.readFileSync('public/gali-assets/indore-human-head.json','utf8')),createRenderer:()=>({cinematic:true,makePersonSprite:tile=>({sprite:true,tile}),hasPhotoCockpit:true,setCockpit(visible,steer,speed){assert(Number.isFinite(steer)&&Number.isFinite(speed));cockpitVisible=visible;},makeSign(){},upload:m=>({count:m.data.length}),draw(m,...v){assert(m&&v.every(Number.isFinite),'finite visible actor transform');draws++;if(m.sprite)spriteDraws++;},begin(){},end(){frames++;},dispose(){}})};
-const game=g.mount(host,{onNPC:id=>events.push(id),onIntroShot:id=>events.push(id),onIntroEnd:()=>events.push('intro-end'),onError:err=>{throw Error(err)}});
+global.IndoreRender={photoPeople:true,humanHead:JSON.parse(fs.readFileSync('public/gali-assets/indore-human-head.json','utf8')),createRenderer:()=>({cinematic:true,makePersonSprite:tile=>({sprite:true,tile}),hasPhotoCockpit:true,setCockpit(visible,steer,speed){assert(Number.isFinite(steer)&&Number.isFinite(speed));cockpitVisible=visible;},makeSign(){},upload:m=>({count:m.data.length}),draw(m,...v){assert(m&&v.every(Number.isFinite),'finite visible actor transform');draws++;if(m.sprite)spriteDraws++;},begin(...args){renderLook=args[8];},end(){frames++;},dispose(){}})};
+storage.set('gali-look-v1','dream');
+const game=g.mount(host,{onEnvironment:e=>{envLook=e.look;},onNPC:id=>events.push(id),onIntroShot:id=>events.push(id),onIntroEnd:()=>events.push('intro-end'),onError:err=>{throw Error(err)}});
 function run(n,ms=16.667){for(let i=0;i<n;i++){assert(pending,'frame scheduled');const f=pending;pending=null;clock+=ms;f(clock);}}
+assert.equal(host.dataset.look,'dream','restore saved visual style');
+assert.equal(envLook,'dream');run(2);assert.equal(renderLook,'dream','dream reaches renderer');
+game.setEnvironment({look:'malwa'});run(2);assert.equal(host.dataset.look,'malwa');assert.equal(envLook,'malwa');assert.equal(renderLook,'malwa');assert.equal(storage.get('gali-look-v1'),'malwa');
+game.setEnvironment({look:'dream',weather:'rain'});run(2);assert.equal(renderLook,'dream');assert.equal(host.dataset.weather,'rain');
+game.setEnvironment({weather:'clear'});run(2);assert.equal(renderLook,'dream','weather does not reset look');
+game.setEnvironment({look:'invalid'});run(2);assert.equal(renderLook,'malwa','unknown style falls back safely');
+assert.equal(g.normalizeLook(undefined),'malwa');assert.equal(g.normalizeLook('dream'),'dream');
+console.log('PASS GALI 17: stored look restored, both visual styles delivered to renderer, weather independent, invalid look normalized.');
 function key(k,up=false){handlers.get('window:'+(up?'keyup':'keydown'))({key:k,preventDefault(){}});}
 // A checkpoint behind the driver is never presented as 'straight'.
 assert.equal(g.checkpointGuide({x:0,z:-60,yaw:0},{x:0,z:-46}).direction,'TURN AROUND');
