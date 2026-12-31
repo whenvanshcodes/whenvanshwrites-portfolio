@@ -7,7 +7,7 @@ assert(g.cityLight('local',instant(13)).gold>.8,'18:30 IST golden hour');
 assert.equal(g.cityLight('morning',0).dawn,1);
 const appearance=[...g.cityMesh(true,true).facades,...g.districtMeshes(true).flatMap(c=>c.mesh.facades)];
 assert(appearance.filter(f=>f.tile>=12).length>=35,'photographic storefronts across districts');
-assert.equal(new Set(appearance.filter(f=>f.tile>=12).map(f=>f.tile)).size,8,'all 8 shop and quarter tiles');
+assert.equal(new Set(appearance.filter(f=>f.tile>=12&&f.tile<20).map(f=>f.tile)).size,8,'all 8 shop and quarter tiles');
 const image=fs.readFileSync('public/gali-assets/indore-shopfronts.webp');assert.equal(image.toString('ascii',8,12),'WEBP');assert(image.length<420*1024);
 for(const theme of ['rangpanchami','diwali','ganesh']){const mesh=g.festivalMesh(theme);assert(mesh.data.length>0&&mesh.data.length/30<2000&&mesh.data.every(Number.isFinite));}
 const adda=g.destinations.find(p=>p.id==='adda');assert(adda&&g.clearAt(adda.x,adda.z,.54)&&g.marketCarts.some(c=>c.district==='adda'));

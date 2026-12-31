@@ -306,3 +306,18 @@ html.gali-playing,body.gali-playing{overflow:hidden!important;overscroll-behavio
 #gali-game #gali-cricket-needle{position:absolute;top:-4px;bottom:-4px;width:3px;background:#fff;box-shadow:0 0 5px #fff;left:0}
 #gali-game #gali-cricket-meter span{position:absolute;top:24px;left:0;right:0;text-align:center;font-size:10px;color:#ffe4ac;font-weight:800;letter-spacing:.08em;text-shadow:0 1px 5px #111}
 #gali-game #gali-cricket-meter[hidden]{display:none}
+
+/* GALI 16 — quiet optical HUD. Expand controls instead of obscuring the cockpit. */
+#gali-game .gali-control-help{position:relative;pointer-events:auto;align-self:flex-end;color:#f9f1e5;text-align:center}
+#gali-game .gali-control-help summary{cursor:pointer;list-style:none;border-radius:20px;padding:6px 12px;background:#161d21ad;border:1px solid #fff8e12e;font-size:10px;font-weight:760;letter-spacing:.03em}
+#gali-game .gali-control-help summary::-webkit-details-marker{display:none}
+#gali-game .gali-control-help summary span{color:#e3c89a;font-weight:560;margin-left:5px}
+#gali-game .gali-control-help[open] .gali-keyboard{position:absolute;bottom:35px;left:50%;transform:translateX(-50%);width:min(490px,65vw);max-width:none;min-height:35px;box-shadow:0 6px 18px #0005;background:#171d21e8;border:1px solid #fff8e12e}
+#gali-game .gali-menu button{background:#1d2527c7;border-color:#f3e6d226;box-shadow:0 2px 7px #0003}
+#gali-game .gali-menu .gali-clean-shortcut{background:#27493be0;color:#c9edcf}
+#gali-game .gali-objective{background:#191e21c7;border-color:#eadbc52b;padding:8px 11px}
+#gali-game .gali-drive-hud{background:transparent!important;box-shadow:none!important}
+#gali-game .gali-boost{background:#1c2428ba}
+#gali-game #gali-waypoint[data-direction=edge]{border-color:#dfc38d80;background:#1d282bd7}
+@media(min-width:701px) and (pointer:fine){#gali-game .gali-top{padding:16px 20px}#gali-game .gali-objective{top:114px}#gali-game .gali-map-button{width:124px}#gali-game #gali-minimap{width:114px;height:114px}}
+@media(max-width:700px),(pointer:coarse){#gali-game .gali-control-help{display:none}#gali-game .gali-menu button{min-height:36px;padding:7px 7px}#gali-game .gali-objective{padding:7px 9px}}

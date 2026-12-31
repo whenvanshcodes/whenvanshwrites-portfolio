@@ -59,3 +59,8 @@ No models, textures, characters, or interface elements were taken from Gali Gali
 - Original 28-second, gentle instrumental Ride Home theme generated with Sound and encoded as a compact MP3. Existing city voices and ambience retained.
 - Original scooter mesh rebuilt with independently rotating wheel assemblies, retaining its existing materials; near-field animation and low-detail traffic variants share the same art direction.
 - Cinematic lighting, textured streets, rig gestures, alternate weather, collision grid and optional activities are engine-side improvements.
+
+## GALI 16 — Optics
+- Original ImageGen photographic 2×2 canopy atlas (neem, banyan, peepal-inspired and flowering gulmohar-inspired crowns), exported as one alpha WebP. Four triangles per crown and a six-sided photo-textured trunk, with the previous low-detail fallback retained.
+- Original ImageGen square grass, interlocking sidewalk pavers, bark and weathered plaster materials; cropped into 512-pixel WebP textures. All new art is original art direction, not photographs of surveyed Indore.
+- Road micro-normal and roughness maps are generated locally in the renderer. Updated ambient contact shading, outdoor lighting and materials use the existing Three.js pipeline. A throttled small rear-camera target supplies the existing cockpit mirror lenses on eligible graphics tiers, and the dial needle tracks actual speed. Low-power tiers retain the original static mirror glass.
