@@ -27,3 +27,5 @@ No models, textures, characters, or interface elements were taken from Gali Gali
 - GALI Arcade: fictional, original foam blaster and geometric target models; lightweight mesh geometry and existing Web Audio tone effects. Target practice is separate from the real-inspired neighbourhoods.
 
 - GALI Arena: original fictional rifle-style and pistol meshes, non-graphic simulated robot opponents and procedural arcade sound effects. Mouse/pointer-lock and touch controls operate inside the separate game-only arena; no civilian weapon damage or multiplayer combat.
+
+- GALI mouse-look update: pointer lock on direct Play/Resume interaction when supported, drag/touch fallback, original synthesized arcade shot audio, short cosmetic glowing bolts, flash and spring-damped visual recoil in the game-only arena. No real weapon recordings or real-world ballistic modelling.

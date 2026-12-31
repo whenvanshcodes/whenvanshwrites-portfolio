@@ -19,6 +19,13 @@ assert.equal(g.arenaHit(p,0,.45,g.arenaRivals,g.arcadeTargets),null,'vertical ai
 assert.equal(g.arenaHit({...p,vehicle:'car'},0,0,g.arenaRivals,g.arcadeTargets),null);
 assert.equal(g.arenaHit(g.spawn(),0,0,g.arenaRivals,g.arcadeTargets),null);
 assert(g.arenaRivalMesh().data.every(Number.isFinite));
+assert.equal(g.arcadeVisual(g.spawn(),0,0,null),null,'no visual rounds on real-inspired streets');
+for(const yaw of [0,Math.PI/2,Math.PI,-Math.PI/2]){
+ const shot=g.arcadeVisual(p,yaw,.35,null);assert(shot&&!shot.hit);
+ for(const [x,y,z] of [shot.from,shot.to]){assert(Math.abs(x-g.arcadeZone.x)<g.arcadeZone.w/2);assert(Math.abs(z-g.arcadeZone.z)<g.arcadeZone.d/2);assert(Number.isFinite(y));}
+}
+assert(g.arcadeVisual(p,0,0,g.arenaRivals[1]).hit);
+for(const type of ['flash','bolt','spark'])assert(g.arcadeFxMesh(type).data.every(Number.isFinite));
 for(let i=0;i<g.weapons.length;i++)assert(g.blasterMesh(i).data.length>0&&g.blasterMesh(i).data.every(Number.isFinite));
 for(const active of [true,false])assert(g.arcadeTargetMesh(active).data.every(Number.isFinite));
 const scene=g.districtMeshes(true).find(c=>c.x===75&&c.z===-22).mesh;
@@ -37,7 +44,9 @@ global.document={hidden:false,activeElement:null,pointerLockElement:null,addEven
 global.localStorage={getItem:()=>null,setItem(){}};
 global.devicePixelRatio=1;global.requestAnimationFrame=f=>{pending=f;return ++seq;};global.cancelAnimationFrame=()=>{pending=null;};
 global.IndoreRender={createRenderer:()=>({cinematic:true,hasPhotoHorizon:true,makeSign(){},upload:m=>({n:m.data.length}),draw(m,...v){assert(m&&v.every(Number.isFinite));},begin(){},end(){},dispose(){}})};
-const game=g.mount({dataset:{},querySelector:s=>node(s.slice(1)),querySelectorAll:()=>[]},{onNotice:s=>notices.push(s)});
+const host={dataset:{},querySelector:s=>node(s.slice(1)),querySelectorAll:()=>[]};
+node('gali-canvas').requestPointerLock=()=>{document.pointerLockElement=node('gali-canvas');handlers.get('document:pointerlockchange')();return Promise.resolve();};
+const game=g.mount(host,{onNotice:s=>notices.push(s)});
 const realNow=Date.now;Date.now=()=>200000+clock;
 function run(n=1){for(let i=0;i<n;i++){assert(pending);let fn=pending;pending=null;clock+=100;fn(clock);}}
 function mouse(name,event={}){handlers.get('gali-canvas:'+name)({pointerType:'mouse',button:0,pointerId:1,clientX:450,clientY:300,preventDefault(){},...event});}
@@ -45,6 +54,13 @@ function key(k,up=false){handlers.get('window:'+(up?'keyup':'keydown'))({key:k,p
 function walk(k,condition,limit){key(k);for(let i=0;i<limit&&condition(game.state());i++)run();key(k,true);run(3);}
 try{
  run(2);assert.match(node('gali-weapon').textContent,/GALI rifle · Equipped/);
+ assert.equal(host.dataset.mouseLocked,'false','no lock before explicit play');
+ game.setPaused(true);game.setPaused(false);run();
+ assert.equal(host.dataset.mouseLocked,'true','Play/Resume captures mouse by default');
+ mouse('pointermove',{movementX:80,movementY:0});key('w');run(4);key('w',true);run(3);
+ assert(game.state().x>g.spawn().x+.15,'mouse look controls walking direction without dragging');
+ game.reset();run();
+ game.setPaused(true);assert.equal(host.dataset.mouseLocked,'false','menu returns cursor');game.setPaused(false);run();assert.equal(host.dataset.mouseLocked,'true');
  mouse('pointerdown');mouse('pointerup');key('g');run();assert(node('gali-fire').hidden);
  key('q');run();assert(notices.some(s=>s.includes('GALI Arena')));
  walk('s',p=>p.z<71.7,255);walk('a',p=>p.x>-10.55,28);
@@ -64,6 +80,6 @@ try{
  key('2');run();assert.match(node('gali-weapon').textContent,/Pulse pistol · 8\/8/);
  document.exitPointerLock();run();assert(node('gali-reticle').hidden,'pointer lock loss exits aim');
  walk('s',p=>p.z<77,30);run();assert(node('gali-fire').hidden,'cannot fire outside arena');mouse('pointerdown');mouse('pointerup');key('g');run();assert.match(node('gali-weapon').textContent,/Equipped/);
- console.log('PASS controller: rifle pre-equipped, mouse look and pointer-lock acquisition, hold/release automatic fire, simulated opponent elimination, reload, switch and firing isolated to arena.');
+ console.log('PASS controller: default mouse capture on resume, unlocked menu, free mouse-look, rifle pre-equipped, automatic firing, simulated opponent defeat, reload, switch and effects isolated to arena.');
 
 }finally{game.dispose();Date.now=realNow;}

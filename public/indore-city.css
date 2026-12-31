@@ -252,3 +252,9 @@ html.gali-playing,body.gali-playing{overflow:hidden!important;overscroll-behavio
 
 #gali-game #gali-fire,#gali-game #gali-aim{touch-action:none}
 #gali-game #gali-reticle[data-hit=true]{color:#ffda7c}
+
+/* Mouse lock is requested by Play / Resume, never by a background load. */
+#gali-game[data-mouse-locked=true],#gali-game[data-mouse-locked=true] *{cursor:none!important}
+#gali-game .gali-mouse-hint{display:none;position:absolute;z-index:4;left:50%;top:18%;transform:translateX(-50%);padding:7px 11px;background:#17343be8;color:#ffe9bb;border:1px solid #fff4d332;border-radius:7px;font-size:11px;font-weight:650;pointer-events:none;white-space:nowrap}
+#gali-game[data-mouse-supported=true][data-mouse-active=true][data-mouse-locked=false] .gali-mouse-hint{display:block}
+@media(pointer:coarse){#gali-game .gali-mouse-hint{display:none!important}}
