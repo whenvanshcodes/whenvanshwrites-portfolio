@@ -39,3 +39,7 @@ No models, textures, characters, or interface elements were taken from Gali Gali
 - Six original car finishes, rebuilt procedural body/wheel-arch meshes, reflective materials, LEDs/trim and original roof/side stripe designs. No third-party vehicle model or game skins are used.
 - More sculpted rooftops and terraces use the existing generated facade atlas; full geometry remains local and lightweight.
 - City-wide fictional pulse tag temporarily startles simulated NPCs; no graphic injuries or lethal civilian damage. Arena opponent scoring remains separate and multiplayer remains racing/cruising only.
+
+## GALI 12 — Crowd fix
+- Poha Loop walking and customer positions adjusted away from the scooter line; pedestrians reserve clear space, step aside and wait for vehicles to pass. Original Indori-style complaints are written for the game and use optional browser Hindi speech synthesis.
+- Original fictional arcade shot sound generated with Sound, trimmed, leveled and compressed to a small MP3. Non-graphic fictional NPC knockdowns and defeat/despawn with neighborhood-based respawn; original game-only arena scoring stays separate.

@@ -44,6 +44,40 @@ const jammed={x:-61.4,z:71.5,speed:1};
 assert(g.pedestrianYield(jammed,v,true,[],[{x:-61.4,z:71.5,w:10,d:10}]));
 assert.equal(jammed.reaction.kind,'alert','when no safe path exists, react in place');
 assert.equal(jammed.reaction.dx,0);
+
+// Guard against the original crowd pile-up for a full circuit, not only one coin.
+// Match the controller's walkers, customer positions and periodic avoidance scans.
+const population=g.walkPaths.flatMap((path,j)=>{
+  const count=Math.max(3,Math.min(8,Math.floor(path.total/6.7)));
+  return Array.from({length:count},(_,i)=>{const index=j*11+i,distance=(i+.34)*path.total/count;return {path,distance,pace:.82+(index%4)*.14,speed:0,phase:0,index,...g.pathPose(path,distance)};}).filter(g.inPoha);
+}).concat(g.streetLifeActors().filter(g.inPoha));
+assert(population.length>=55);
+const circuitBag=new Set();let blocking=0;
+for(let t=0;t<route.total/4+.25;t+=.05){
+  const rider={...g.pathPose(route,t*4),vehicle:'scooter',speed:4};
+  for(const walker of population)g.advancePedestrianReaction(walker,.05,rider);
+  if(Math.round(t/.05)%3===0)for(const walker of population.filter(w=>Math.hypot(w.x-rider.x,w.z-rider.z)<13).sort((a,b)=>Math.hypot(a.x-rider.x,a.z-rider.z)-Math.hypot(b.x-rider.x,b.z-rider.z)))g.pedestrianYield(walker,rider,true,population);
+  for(const walker of population){
+    if(walker.path)g.pedestrianStep(walker,.05,t,rider,[],population);
+    if(g.canCollideWithPerson(walker)&&g.bodyContact(rider,{...g.pedestrianReactionPose(walker),vehicle:'walk'}))blocking++;
+  }
+  g.collectPoha(rider,circuitBag);
+}
+assert.equal(circuitBag.size,40);
+assert.equal(blocking,0,'no crowd collision along the full coin line');
+const hold={x:-61.4,z:71.5,speed:1};assert(g.pedestrianYield(hold,v,true));
+for(let i=0;i<100;i++){g.advancePedestrianReaction(hold,.05,v);if(i%3===0)g.pedestrianYield(hold,v,true,[hold]);}
+assert.equal(hold.reaction.kind,'yield','NPC waits for the stopped scooter to pass');
+assert(Math.abs(g.pedestrianReactionPose(hold).x-v.x)>1.45);
+assert(g.pedestrianHit(hold,3,1,0,[],'scooter'),'a yielding NPC can fall on actual impact');
+assert(hold.reaction.fall);g.advancePedestrianReaction(hold,.7,v);assert(Math.abs(g.pedestrianReactionPose(hold).roll)>1);assert(!g.canCollideWithPerson(hold));
+for(let i=0;i<80;i++)g.advancePedestrianReaction(hold,.05,{...v,x:-80,z:84});
+assert(!hold.reaction,'fallen NPC gets back up after the rider leaves');
+const recovering={x:-61.4,z:71.5};assert(g.pedestrianYield(recovering,v,true,[],[{x:-61.4,z:71.5,w:10,d:10}]));assert.equal(recovering.reaction.kind,'alert');
+assert(g.pedestrianYield(recovering,v,true));assert.equal(recovering.reaction.kind,'yield','blocked NPC retries a free escape');
+assert(fs.statSync('public/gali-assets/arcade-shot.mp3').size<20000);
+console.log('PASS: full 40-coin path with '+population.length+' active market pedestrians, no crowd obstruction, stationary horn hold, scooter knockdown and recovery.');
+
 for(const horn of ['car','scooter'])assert(fs.statSync('public/gali-assets/'+horn+'-horn.mp3').size<20000);
 assert(fs.statSync('public/gali-assets/poha-loop-score.mp3').size<220000);
 console.log('PASS: 40 unique scooter coins, continuous clear route, horn and approaching scooter yielding, compact soundtrack');

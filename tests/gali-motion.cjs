@@ -54,10 +54,14 @@ assert.equal(g.checkpointGuide({x:0,z:-46,yaw:0},{x:-34,z:-46}).direction,'LEFT'
 assert.equal(g.checkpointGuide({x:0,z:-35,yaw:0},{x:0,z:-46}).direction,'STRAIGHT');
 assert(g.districts.find(d=>d.id==='heritage').x>g.districts.find(d=>d.id==='old').x);
 assert(g.destinations.find(d=>d.id==='sarafa').x<0);
-const human={x:0,z:16,speed:1};assert(g.pedestrianHit(human,7,1,0));assert(human.reaction.fall);human.reaction.time=.7;assert(Math.abs(g.pedestrianReactionPose(human).roll)>1);assert(!g.pedestrianHit(human,7,1,0));human.reaction.time=2.1;assert(Math.abs(g.pedestrianReactionPose(human).roll)<.001);
+const human={x:0,z:16,speed:1};assert(g.pedestrianHit(human,7,1,0));assert(human.reaction.fall);human.reaction.time=.7;assert(Math.abs(g.pedestrianReactionPose(human).roll)>1);assert(!g.pedestrianHit(human,7,1,0));human.reaction.time=human.reaction.duration;assert(Math.abs(g.pedestrianReactionPose(human).roll)<.001);
 const slow={x:0,z:18};assert(g.pedestrianHit(slow,1.2,1,0));assert(!slow.reaction.fall);
 let contacted=false;const car={x:0,z:20,yaw:0,vehicle:'car',vx:0,vz:-10,speed:10};
 g.moveBody(car,.4,[{x:0,z:16,vehicle:'walk',onHit:s=>{contacted=s>3.5;}}]);assert(contacted,'vehicle collision invokes pedestrian reaction');
+const scooterPed={x:0,z:16,speed:1},scooterBody={x:0,z:20,yaw:0,vehicle:'scooter',vx:0,vz:-6,speed:6};
+g.moveBody(scooterBody,.7,[{...scooterPed,vehicle:'walk',onHit:(s,nx,nz)=>{g.pedestrianHit(scooterPed,s,nx,nz,[],'scooter');return !!scooterPed.reaction?.fall;}}]);
+assert(scooterPed.reaction?.fall,'real contact solver triggers scooter fall');
+g.advancePedestrianReaction(scooterPed,.7,scooterBody);assert(!g.canCollideWithPerson(scooterPed),'fallen NPC does not leave an invisible roadblock');
 assert(game.startIntro());run(8);assert.equal(host.dataset.intro,'true');assert(events.some(x=>String(x).includes('RAJWADA')));game.skipIntro();assert(events.includes('intro-end'));assert(game.startIntro());run(115,100);if(pending)run(1,100);assert.equal(host.dataset.intro,'false');assert(events.some(x=>String(x).includes('SARAFA'))&&events.some(x=>String(x).includes('KRISHNAPURA')));game.setPaused(false);assert(game.rideScooter());run(40);assert.equal(host.dataset.riding,'scooter');assert(cockpitVisible);key('f');run(4);game.reset();run(2);assert(!cockpitVisible);
 run(4);key('e');run(4);game.stopTalk();key('f');run(4);for(const vehicle of ['car','sport','auto','scooter']){game.setGarage(vehicle,2);key('w');run(16);key('w',true);}
 game.startNightTour();run(8);assert.equal(host.dataset.night,'true');

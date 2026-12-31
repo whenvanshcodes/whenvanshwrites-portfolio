@@ -22,8 +22,8 @@ assert(g.arenaRivalMesh().data.every(Number.isFinite));
 assert.equal(g.arcadeVisual(g.spawn(),0,0,null),null,'arena graphics stay separate');
 const city={x:0,z:-52,vehicle:'walk'},citizen={x:0,z:-55,speed:1};
 const hit=g.cityPulseHit(city,0,0,[citizen]);assert(hit&&hit.actor===citizen);
-assert(g.cityPulseReaction(citizen,city));assert.equal(citizen.reaction.kind,'pulse');assert.equal(citizen.reaction.fall,false);
-assert.equal(g.cityPulseHit(city,0,0,[citizen]),null,'tagged NPC temporarily recovers');
+assert(g.cityPulseReaction(citizen,city));assert.equal(citizen.reaction.kind,'defeated');assert.equal(citizen.reaction.fall,true);g.advancePedestrianReaction(citizen,.6,city);assert(Math.abs(g.pedestrianReactionPose(citizen).roll)>1);assert(!g.canCollideWithPerson(citizen));g.advancePedestrianReaction(citizen,3,city);assert(!g.visiblePerson(citizen));g.advancePedestrianReaction(citizen,12,city);assert(g.isDefeated(citizen));
+assert.equal(g.cityPulseHit(city,0,0,[citizen]),null,'defeated NPC cannot score again');
 assert.equal(g.cityPulseHit({...city,vehicle:'car'},0,0,[{x:0,z:-55}]),null);
 assert.equal(g.cityPulseHit({x:0,z:-63,vehicle:'walk'},0,0,[{x:0,z:-73}]),null,'buildings block game pulses');
 assert(g.cityPulseVisual(city,0,0,hit.point).hit);
@@ -71,8 +71,8 @@ try{
  key('q');run();assert(!node('gali-fire').hidden);
  for(let i=0;i<5;i++)mouse('pointermove',{movementX:-100,movementY:0});
  run();mouse('pointerdown');mouse('pointerup');run();
- assert.match(node('gali-weapon').textContent,/1 pulse tags/,'fictional city character briefly tagged');
- assert(notices.some(s=>s.includes('NPC recovering')));
+ assert.match(node('gali-weapon').textContent,/1 NPC defeats/,'fictional city character defeated');
+ assert(notices.some(s=>s.includes('NPC defeated')));
  key('x');run();assert.match(node('gali-weapon').textContent,/24\/24/);
  game.reset();run();
  walk('s',p=>p.z<71.7,255);walk('a',p=>p.x>-10.55,28);
@@ -91,7 +91,7 @@ try{
  key('r');run();assert.match(node('gali-weapon').textContent,/24\/24/);
  key('2');run();assert.match(node('gali-weapon').textContent,/Pulse pistol · 8\/8/);
  document.exitPointerLock();run();assert(node('gali-reticle').hidden,'pointer lock loss exits aim');
- walk('s',p=>p.z<77,30);run();assert(node('gali-fire').hidden,'lowered equipment after leaving arcade');mouse('pointerdown');mouse('pointerup');run();assert.match(node('gali-weapon').textContent,/pulse tags/);key('q');run();assert(node('gali-fire').hidden);
- console.log('PASS controller: default mouse capture on resume, unlocked menu, free mouse-look, rifle pre-equipped, automatic firing, simulated opponent defeat, reload, switch, separate arcade scoring and recoverable fictional city pulse tags.');
+ walk('s',p=>p.z<77,30);run();assert(node('gali-fire').hidden,'lowered equipment after leaving arcade');mouse('pointerdown');mouse('pointerup');run();assert.match(node('gali-weapon').textContent,/NPC defeats/);key('q');run();assert(node('gali-fire').hidden);
+ console.log('PASS controller: default mouse capture on resume, unlocked menu, free mouse-look, rifle pre-equipped, automatic firing, simulated opponent defeat, reload, switch, separate arcade scoring and non-graphic fictional NPC defeats.');
 
 }finally{game.dispose();Date.now=realNow;}
