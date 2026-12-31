@@ -23,7 +23,7 @@ const colors=['#A83D31','#E2B43E','#457D80','#627CA9','#D9D8CC','#9186A0'];
 let loader:Promise<Engine>|null=null;
 function loadEngine(){
   const w=window as Window&{IndoreCity?:Engine;IndoreRender?:unknown};if(w.IndoreCity)return Promise.resolve(w.IndoreCity);
-  if(!loader)loader=(async()=>{try{const mod=await import('../lib/indore-renderer.js');w.IndoreRender=await mod.prepareIndore();}catch(e){console.warn('GALI enhanced graphics could not load',e);}return new Promise<Engine>((resolve,reject)=>{const s=document.createElement('script');s.src='/indore-city.js?v=gali-4-cinema-friends';s.async=true;s.onload=()=>{if(w.IndoreCity)resolve(w.IndoreCity);else{loader=null;s.remove();reject(Error('Game engine could not initialize.'));}};s.onerror=()=>{loader=null;s.remove();reject(Error('Game file failed to load.'));};document.head.appendChild(s);});})();
+  if(!loader)loader=(async()=>{try{const mod=await import('../lib/indore-renderer.js');w.IndoreRender=await mod.prepareIndore();}catch(e){console.warn('GALI enhanced graphics could not load',e);}return new Promise<Engine>((resolve,reject)=>{const s=document.createElement('script');s.src='/indore-city.js?v=gali-4-photo-horizon';s.async=true;s.onload=()=>{if(w.IndoreCity)resolve(w.IndoreCity);else{loader=null;s.remove();reject(Error('Game engine could not initialize.'));}};s.onerror=()=>{loader=null;s.remove();reject(Error('Game file failed to load.'));};document.head.appendChild(s);});})();
   return loader;
 }
 function linkStyle(){if(document.getElementById('gali-style'))return;const style=document.createElement('link');style.id='gali-style';style.rel='stylesheet';style.href='/indore-city.css?v=gali-4-cinema-friends';document.head.appendChild(style);}

@@ -13,3 +13,5 @@ No models, textures, characters, or interface elements were taken from Gali Gali
 - **Skinned residents**: CC0 MakeHuman hm08 clothing proxy and visible head/hands from the same source above; custom 15-bone game skeleton, joint weights, fabric UV projection, footwear and original animation (scripts/build-gali-resident.py). The body under clothing is not rendered. The high-resolution fictional portraits and fabric atlas are original generated assets. Existing sixteen identities remain available through the lower-detail atlas.
 - **New urban façades and asphalt**: original generated architecture references inspired by Indore, and a repeatable asphalt material. These are not surveyed or photographic reproductions of individual real buildings.
 - All original artwork is independent of the referenced games. The GALI city is an interpreted, condensed layout, not an exact map.
+
+- **Photographic city horizon**: original AI-generated transparent matte painting of old Indore-inspired streets, modern neighbourhoods and the Malwa countryside. Two fixed, parallax-separated perimeter rings use one WebP atlas. Authored for GALI, not sourced from another game.

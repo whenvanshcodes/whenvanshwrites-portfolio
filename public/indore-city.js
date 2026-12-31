@@ -578,7 +578,7 @@
     }
   }
   function bench(m,x,z){m.box(x,.52,z,2.3,.14,.62,'#865c46');m.box(x,.83,z-.26,2.3,.35,.14,'#865c46');for(const s of [-1,1])m.box(x+s*.82,0,z,.12,.52,.54,'#535b58');}
-  function cityMesh(cinematic=false){
+  function cityMesh(cinematic=false,photoHorizon=false){
     const m=new Mesh(cinematic),rnd=seedRandom(46);
     m.box(0,-.32,0,300,.30,300,'#9C9A6D');m.box(0,-.025,-5,202,.045,206,'#C1AC90');m.groundRect(0,.022,-5,202,206,'dust',3.6);
     for(const x of roads.vertical){const width=x===0?12:7;m.box(x,.025,-2,width+.9,.075,188,'#B2A79C');m.box(x,.095,-2,width,.028,188,cinematic?'#48515a':'#333A40');m.groundRect(x,.124,-2,width,188,'asphalt',3.1);for(const side of [-1,1])m.groundRect(x+side*(width/2+.225),.102,-2,.45,188,'dust',2.8);
@@ -623,13 +623,20 @@
       if(cinematic){m.box(0,.04,d/2+.16,w+.25,.18,.60,'#B6A58A');m.box(0,2.7,d/2+.14,w-.3,.28,.32,'#816A58');}
       else{for(let y=2.2;y<b.h-.4;y+=2.4)for(const q of [-.25,.25])windowFront(m,q*w,y,d/2+.05,1.05,1.2,'#B9A185');}
     });
-    // Beyond playable streets, continue the city silhouette rather than showing a bare map edge.
+    // Optional photographic skyline replaces the perimeter geometry. Keep the
+    // original textured fallback if the WebP could not load.
+    if(!photoHorizon){
     for(const side of [-1,1])for(let i=0;i<17;i++){
       const x=side*(108+(i%3)*4),z=-94+i*12,h=6+(i*7%13),w=9+(i%3)*2,d=8+(i%4);
       if(side>0&&z>37){tree(m,x,z,1.3);tree(m,x+side*9,z+4,1.15);continue;}
       m.group(x,z,side<0?PI/2:-PI/2,()=>{if(cinematic)paintedBlock(m,d,w,h,palette[i%palette.length],4);else m.box(0,.02,0,d,h,w,palette[i%palette.length]);});
     }
     for(let i=0;i<17;i++){const x=-96+i*12,z=106+(i%3)*4;if(x>50){tree(m,x,z,1.3);continue;}m.group(x,z,PI,()=>{if(cinematic)paintedBlock(m,9,8,5+(i*7%10),palette[(i+3)%palette.length],4);else m.box(0,.02,0,9,6+i%6,8,palette[i%palette.length]);});}
+    }else{
+      // A dusty textured shoulder hides the change from playable streets to scenery.
+      m.groundRect(0,-.015,-127,230,53,'dust',6.8);m.groundRect(-126,-.015,10,50,220,'dust',6.8);
+      m.groundRect(126,-.015,-31,50,146,'dust',6.8);m.groundRect(-29,-.015,125,144,48,'dust',6.8);
+    }
     // Sarafa-style street-food lane, chai carts, flower stalls and benches.
 
     for(const b of streetBenches.filter(b=>b.x<60))bench(m,b.x,b.z);
@@ -640,14 +647,15 @@
     // Landmark square, painted median plantings, low walls and regional sandstone details.
     for(const x of [-11,11]){for(let k=0;k<4;k++){m.cylinder(x,.25,-67+k*2.6,.19,1.2,'#d8a775',9);m.ellipsoid(x,1.6,-67+k*2.6,.27,.38,.27,'#d89359',0,10,5);}}
     for(let z=-47;z<=58;z+=7){if(roads.horizontal.every(a=>Math.abs(z-a)>4.9)){m.box(-6.9,.14,z,.34,.22,2.2,'#e7d8b6');m.box(6.9,.14,z,.34,.22,2.2,'#e7d8b6');}}
-    // Soft distant skyline adds depth without downloading a skybox or textures.
+    // Classic fallback for browsers where the skyline texture is unavailable.
+    if(!photoHorizon){
     const distant=['#acb7a7','#b5b6ab','#c6b7a7','#aebdc0','#c3bda8'];
     for(let i=0;i<22;i++){
       const x=-126+i*12+rnd()*3,z=-112-rnd()*17,h=5+rnd()*15,w=6+rnd()*4;
-      m.box(x,-.02,z,w,h,7+rnd()*4,distant[i%distant.length]);m.box(x,h-.1,z,w+.4,.25,8,'#c0b7a6');
-      if(i%3===0)m.box(x,h+.08,z,2.4,2.4,2.0,'#b3b7ac');
+      const d=7+rnd()*4;m.group(x,z,0,()=>{if(cinematic)paintedBlock(m,w,d,h,distant[i%distant.length],4);else{m.box(0,-.02,0,w,h,d,distant[i%distant.length]);m.box(0,h-.1,0,w+.4,.25,d,'#c0b7a6');}});
     }
-    for(let i=0;i<7;i++){const x=-110+i*33,z=-115-rnd()*22,y=22+rnd()*9;m.ellipsoid(x,y,z,8+rnd()*6,1.9+rnd()*1.2,3.6,'#e4e9df',0,10,5);m.ellipsoid(x+4,y+.65,z,5.1,2.25,3.7,'#e9eee5',0,10,5);}
+    }
+    // Shader-based sky supplies clouds; no more solid floating cloud polygons.
     return m;
   }
   function roadStrip(m,pts,w,col='#505f61'){
@@ -694,7 +702,7 @@
       // Street edge paving and bollards: keep center street clear for vehicles.
       for(const x of [-6.8,6.8])for(let z=-54;z<=-32;z+=.95)m.box(x,.16,z,.70,.14,.88,Math.round(z)%2?'#d1c7b5':'#b4aa9a');
 
-      for(let i=0;i<12;i++){const x=-24+i*4.4,z=-90-(i%3)*1.2;const h=8+i%4*2.4;m.box(x,.04,z,3.8,h,4.8,palette[i%palette.length]);m.box(x,h+.03,z,4.05,.28,5,'#a88b75');for(let y=2.5;y<h-1;y+=2.5)windowFront(m,x,y,2.5+z,1.35,1.55,'#be9f7d',true);}
+      for(let i=0;i<12;i++){const x=-24+i*4.4,z=-90-(i%3)*1.2,h=8+i%4*2.4;if(cinematic){m.group(x,z,0,()=>paintedBlock(m,3.8,4.8,h,palette[i%palette.length],1));continue;}m.box(x,.04,z,3.8,h,4.8,palette[i%palette.length]);m.box(x,h+.03,z,4.05,.28,5,'#a88b75');for(let y=2.5;y<h-1;y+=2.5)windowFront(m,x,y,2.5+z,1.35,1.55,'#be9f7d',true);}
     });
     // Doorways and irregular old market lanes around the real-inspired palace.
     make(-35,-73,m=>{
@@ -1170,7 +1178,7 @@
     const cinematic=!!r.cinematic;
     host.dataset.visuals=cinematic?'cinematic':'classic';
     const uploadScenery=m=>(cinematic?partitionMesh(m):[m]).map(part=>r.upload(part,true));
-    const city=uploadScenery(cityMesh(cinematic)),chunks=districtMeshes(cinematic).map(c=>({x:c.x,z:c.z,models:uploadScenery(c.mesh)})),nightMarket=uploadScenery(nightMarketMesh(cinematic)),cat=r.upload(catMesh()),avatars=['#9A4B30','#26796D','#C28D35','#A53C56','#D7C5A1','#375471'].map((color,i)=>{const parts=avatarMeshes(color,i%3,[9,6,2,7,11,5][i]);return {body:r.upload(parts.body),arm:r.upload(parts.arm),leg:r.upload(parts.leg)};});
+    const city=uploadScenery(cityMesh(cinematic,!!r.hasPhotoHorizon)),chunks=districtMeshes(cinematic).map(c=>({x:c.x,z:c.z,models:uploadScenery(c.mesh)})),nightMarket=uploadScenery(nightMarketMesh(cinematic)),cat=r.upload(catMesh()),avatars=['#9A4B30','#26796D','#C28D35','#A53C56','#D7C5A1','#375471'].map((color,i)=>{const parts=avatarMeshes(color,i%3,[9,6,2,7,11,5][i]);return {body:r.upload(parts.body),arm:r.upload(parts.arm),leg:r.upload(parts.leg)};});
     const carModels=['#A83D31','#E2B43E','#457D80','#627CA9','#D9D8CC','#9186A0'].map(color=>r.upload(vehicleMesh('car',color)));
     const sportModels=['#A83D31','#E2B43E','#457D80','#627CA9','#D9D8CC','#9186A0'].map(color=>{const m=vehicleMesh('car',color);for(let i=0;i<m.data.length;i+=10){m.data[i+1]*=.80;m.data[i+2]*=1.13;}m.box(0,1.03,1.65,1.7,.12,.28,'#34424b');return r.upload(m);});
     const auto=r.upload(vehicleMesh('auto')),scooter=r.upload(vehicleMesh('scooter','#df9446')),bus=r.upload(vehicleMesh('bus')),waste=r.upload(vehicleMesh('waste')),namedModels=new Map(characters.map(p=>[p.id,{far:r.upload(namedPersonMesh(p,true)),near:null}]));
