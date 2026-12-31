@@ -5,7 +5,7 @@ assert.equal(game.places.length,12);
 assert(game.destinations.length>=39&&game.characters.length===16&&game.litter.length===6&&game.courses.length===2);
 assert.equal(new Set(game.destinations.map(p=>p.id)).size,game.destinations.length);
 assert.equal(game.spawn().vehicle,'walk');
-assert(game.cityInfill.length>=25&&game.walkPaths.length>=18,'city has dense new structures and distributed walk paths');
+assert(game.cityInfill.length+game.pohaShops.length>=25&&game.walkPaths.length>=18,'city has dense new structures and distributed walk paths');
 for(const b of game.cityInfill)assert(!game.clearAt(b.x,b.z,.54),'new building consistently solid');
 assert(game.streetLifeActors().length>=30,'street-life population expanded');
 for(let i=1;i<game.countryRoad.length;i++){const a=game.countryRoad[i-1],b=game.countryRoad[i];for(let t=0;t<=1;t+=.025){assert(game.clearAt(a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t,1.6),'Gulawat scenic lane remains traversable');}}
